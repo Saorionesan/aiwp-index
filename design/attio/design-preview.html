@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIWP 官网设计体系 · Design System Preview</title>
+<meta name="description" content="从真实站点逆向测量的官网设计体系预览：色彩、字体、栅格、组件与动效。非 AIWP 正式官网。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="token.css">
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+<style>
+/* ============================================================
+   页面级样式（只做排版骨架，颜色与字号全部引用 token.css）
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body-cjk);
+  font-optical-sizing: var(--font-optical-sizing);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg { display: block; }
+
+::selection { background: var(--color-blue-100); color: var(--color-neutral-900); }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* 版面骨架 ------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+.framed { border-inline: 1px solid var(--border-subtle); }
+.band {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+.grid24 {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+}
+.col-main { grid-column: 2 / -2; }
+
+.spec-section { padding-block: var(--section-y) var(--space-20); }
+.spec-section--tight { padding-block: var(--space-16) var(--space-12); }
+
+/* 通用文字 ------------------------------------------------ */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--track-label);
+  font-weight: 400;
+}
+.num { font-variant-numeric: tabular-nums; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding-inline: 7px;
+  border-radius: var(--radius-md);
+  background: var(--bg-accent-soft);
+  color: var(--text-accent-strong);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip--neutral {
+  background: var(--bg-muted);
+  color: var(--text-tertiary);
+}
+.chip--dark {
+  background: var(--color-blue-900);
+  color: var(--color-blue-200);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: end;
+  margin-bottom: var(--space-12);
+}
+.section-head > .lead { grid-column: 2 / 17; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+.section-head > .aside { grid-column: 18 / -2; justify-self: end; text-align: right; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading-cjk);
+  letter-spacing: var(--track-cjk);
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: var(--measure-title);
+  text-wrap: balance;
+}
+.section-title .muted { color: var(--text-quaternary); font-weight: 500; } /* 40px，满足大字号 3:1 */
+section[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+.section-desc {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body-cjk);
+  color: var(--text-tertiary);
+  max-width: 36em;
+}
+
+/* 按钮 ---------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-out),
+              border-color var(--dur-slow) var(--ease-out),
+              background-color var(--dur-slow) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.btn:hover { transition-duration: var(--dur-instant); }
+.btn:active { transform: translateY(0.5px); }
+.btn-primary {
+  background: var(--color-neutral-850);
+  border-color: var(--color-neutral-600);
+  color: var(--color-neutral-50);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.btn-primary:hover { background: var(--color-neutral-800); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.16); }
+.btn-outline {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.btn-outline:hover { border-color: var(--text-tertiary); background: var(--bg-subtle); }
+.btn-outline-inverse {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--text-inverse);
+}
+.btn-outline-inverse:hover { border-color: rgba(255, 255, 255, 0.45); }
+.btn-inverse {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-neutral-900);
+}
+.btn-inverse:hover { background: var(--color-neutral-75); }
+.btn .arrow { transition: translate var(--dur-slower) var(--ease-out); }
+.btn:hover .arrow { translate: 2px 0; transition-duration: var(--dur-fast); }
+
+/* 顶部导航 ------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand-mark {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--color-neutral-900);
+  border-radius: 4px;
+  position: relative;
+  flex: none;
+}
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 1px;
+  background: var(--color-neutral-900);
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  right: -4px; top: 5px;
+  width: 4px; height: 4px;
+  border-radius: 999px;
+  background: var(--color-blue-500);
+}
+.brand-word {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  padding-left: 9px;
+  margin-left: 3px;
+  border-left: 1px solid var(--border-default);
+}
+.header-nav { display: flex; gap: 22px; margin-left: auto; }
+.header-nav a {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--dur-slow) var(--ease-out);
+}
+.header-nav a:hover { color: var(--text-primary); transition-duration: var(--dur-instant); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding-inline: 8px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+}
+
+/* Hero ---------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(520px, 86svh, 760px);
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: var(--gradient-hero-glow);
+  opacity: var(--gradient-hero-glow-opacity);
+}
+.hero-rule {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--pattern-rule-light);
+  opacity: 0.4;
+}
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--gradient-hero-veil);
+}
+.hero .wrap { flex: 1; display: flex; }
+.hero .grid24 { flex: 1; }
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(96px, 12svh, 152px) var(--space-12);
+  gap: var(--space-6);
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding-inline: 6px 12px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-1);
+}
+.hero-eyebrow .dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--color-green-500);
+  box-shadow: 0 0 0 3px rgba(15, 194, 123, 0.14);
+  margin-left: 4px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display-cjk);
+  letter-spacing: var(--track-cjk);
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 14em;
+  text-wrap: balance;
+}
+.hero-sub {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body-cjk);
+  color: var(--text-tertiary);
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.hero-meta {
+  margin-top: var(--space-10);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid rgba(16, 16, 16, 0.08);
+  padding-top: var(--space-5);
+}
+.hero-meta span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.02em;
+  color: var(--color-neutral-600);
+  padding-inline: 18px;
+  border-right: 1px solid rgba(16, 16, 16, 0.10);
+  line-height: 1.4;
+}
+.hero-meta span:last-child { border-right: 0; }
+.hero-meta b { font-weight: 500; color: var(--color-neutral-900); }
+
+/* 色彩 --------------------------------------------------- */
+.ramp { display: flex; border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; }
+.ramp-swatch { flex: 1; height: 76px; }
+.ramp-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-top: var(--space-10);
+}
+.color-panel { background: var(--bg-surface); padding: var(--space-6); }
+.color-panel h3 {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0;
+  margin-bottom: var(--space-1);
+}
+.color-panel .cap {
+  font-size: var(--fs-2xs);
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+.blue-row { display: flex; gap: 4px; margin-block: var(--space-4) var(--space-3); }
+.blue-row i { flex: 1; height: 34px; border-radius: 3px; }
+.tone-list { display: flex; flex-direction: column; gap: 1px; }
+.tone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 7px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.tone:last-child { border-bottom: 0; }
+.tone i { width: 12px; height: 12px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.tone b { margin-left: auto; font-weight: 400; color: var(--text-tertiary); }
+
+.dark-stack { display: flex; flex-direction: column; gap: 4px; margin-top: var(--space-4); }
+.dark-bar {
+  height: 34px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.02em;
+}
+
+.contrast {
+  margin-top: var(--space-10);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.contrast-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 92px 120px;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.contrast-row:last-child { border-bottom: 0; }
+.contrast-row.head {
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+.contrast-sample { font-family: var(--font-display); font-size: 17px; font-weight: 500; }
+.contrast-ratio { font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); }
+.contrast-note { font-size: var(--fs-2xs); color: var(--text-tertiary); }
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+.verdict::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--color-green-500); }
+.verdict.limit::before { background: var(--color-amber-500); }
+.verdict.no::before { background: var(--color-red-500); }
+
+/* 字体 --------------------------------------------------- */
+.type-row {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: var(--space-8);
+  align-items: baseline;
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.type-row:first-of-type { border-top: 1px solid var(--border-subtle); }
+.type-sample {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: var(--track-cjk);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.type-spec {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--text-tertiary);
+  text-align: right;
+  letter-spacing: 0.01em;
+}
+.type-spec b { color: var(--text-secondary); font-weight: 400; }
+.type-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  margin-right: 10px;
+}
+
+.lead-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-top: var(--space-12);
+}
+.lead-panel { background: var(--bg-surface); padding: var(--space-6); }
+.lead-panel .demo-line {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-primary);
+  max-width: 12em;
+  margin-block: 12px 20px;
+}
+.lead-panel.bad .demo-line { line-height: 1; }
+.lead-panel.good .demo-line { line-height: var(--lh-heading-cjk); }
+.lead-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; }
+.lead-tag.bad { color: var(--color-red-700); }
+.lead-tag.good { color: var(--text-accent-strong); }
+.lead-tag::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: currentColor; }
+.lead-note { font-size: var(--fs-2xs); color: var(--text-tertiary); line-height: 1.7; }
+
+/* 栅格 --------------------------------------------------- */
+.grid-viz {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  height: 128px;
+  align-items: stretch;
+  border-block: 1px solid var(--border-subtle);
+  padding-block: 14px;
+  margin-bottom: var(--space-4);
+}
+.grid-viz i {
+  position: relative;
+  background: var(--bg-muted);
+  border-radius: 2px;
+}
+.grid-viz i.span {
+  background: var(--color-blue-50);
+  box-shadow: inset 0 0 0 1px var(--color-blue-100);
+}
+.grid-viz i::after {
+  content: attr(data-col);
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translate(-50%, 100%);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-tertiary);
+  letter-spacing: 0;
+}
+.grid-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding-bottom: var(--space-6);
+}
+.grid-legend b { color: var(--text-secondary); font-weight: 400; }
+
+.frame-diagram {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-top: var(--space-8);
+}
+.frame-diagram > div {
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+.frame-diagram .fd-inner {
+  background: var(--bg-surface);
+  border-inline: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  align-items: stretch;
+  justify-content: center;
+}
+.fd-line { height: 8px; background: var(--bg-muted); border-radius: 2px; }
+.fd-line.w70 { width: 70%; }
+.fd-line.w45 { width: 45%; }
+.fd-line.dark { background: var(--color-neutral-900); height: 14px; width: 52%; }
+
+.spacing-scale { margin-top: var(--space-8); display: flex; flex-direction: column; gap: 7px; }
+.spacing-row { display: grid; grid-template-columns: 56px 1fr 52px; align-items: center; gap: 14px; }
+.spacing-row span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.spacing-row i { height: 10px; background: var(--color-blue-500); border-radius: 2px; opacity: .85; }
+
+.shape-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: var(--space-8); }
+.shape {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+.shape b { font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--text-secondary); letter-spacing: 0; }
+
+/* 组件规格框 ---------------------------------------------- */
+.spec {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-2);
+  margin-bottom: var(--space-8);
+}
+.spec-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px var(--space-4);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.spec-name { font-size: var(--fs-xs); font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.spec-name::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--color-blue-500); }
+.spec-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.spec-index { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.06em; }
+.spec-body { padding: var(--space-6); }
+.spec-body--flush { padding: 0; }
+.spec-body--subtle { background: var(--bg-subtle); }
+.spec-note {
+  font-size: var(--fs-2xs);
+  color: var(--text-tertiary);
+  line-height: 1.7;
+  margin-top: var(--space-3);
+}
+.component-block + .component-block { margin-top: var(--space-10); }
+.component-block > .block-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+.component-block > .block-cap b {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0;
+}
+
+/* 组件内的 Header 复刻 ------------------------------------- */
+.demo-header {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: 20px;
+  background: rgba(255,255,255,.95);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.demo-header .header-nav { margin-left: auto; gap: 18px; }
+
+/* Hero 组件缩样 -------------------------------------------- */
+.demo-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 64px 24px 52px;
+  text-align: center;
+  background: #fff;
+}
+.demo-hero .g {
+  position: absolute; inset: 0; z-index: -3;
+  background-image: var(--gradient-hero-glow);
+  opacity: .38;
+}
+.demo-hero .r {
+  position: absolute; inset: 0; z-index: -2;
+  background-image: var(--pattern-rule-light);
+  opacity: .4;
+}
+.demo-hero .v {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: var(--gradient-hero-veil);
+}
+.demo-hero h4 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.demo-hero p {
+  margin-top: 14px;
+  font-size: var(--fs-body);
+  color: var(--text-tertiary);
+}
+.demo-hero .hero-actions { margin-top: 28px; }
+
+/* 产品界面 ------------------------------------------------- */
+.pui {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow: hidden;
+}
+.pui-top {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.pui-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.pui-brand .mark { width: 13px; height: 13px; border-radius: 3px; background: var(--color-neutral-900); position: relative; }
+.pui-brand .mark::after { content: ""; position: absolute; inset: 4px; border-radius: 1px; background: #fff; }
+.pui-crumb { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-tertiary); }
+.pui-crumb i { font-style: normal; color: var(--text-tertiary); }
+.pui-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.tag-sample {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-default);
+  border-radius: 3px;
+  padding: 2px 5px;
+  background: var(--bg-subtle);
+}
+.avatar {
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--color-neutral-700);
+  color: var(--color-neutral-50);
+  font-size: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pui-body { display: grid; grid-template-columns: 190px minmax(0,1fr) 252px; min-height: 452px; }
+
+.pui-rail { border-right: 1px solid var(--border-subtle); background: var(--bg-subtle); padding: 12px 8px; }
+.rail-group {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  padding: 8px 10px 6px;
+}
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  position: relative;
+}
+.rail-item.is-active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: var(--shadow-1);
+}
+.rail-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 7px; bottom: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-blue-500);
+}
+.rail-item .ic { width: 12px; height: 12px; border: 1.2px solid currentColor; border-radius: 3px; opacity: .65; flex: none; }
+
+.pui-canvas {
+  padding: 18px 20px;
+  background-color: #fff;
+  background-image: radial-gradient(rgba(16,16,16,.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+  min-width: 0;
+}
+.canvas-head { display: flex; align-items: flex-start; gap: 12px; }
+.canvas-head h4 { font-size: 14px; font-weight: 600; color: var(--text-primary); letter-spacing: 0; }
+.canvas-head p { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+.live-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--color-green-500); box-shadow: 0 0 0 2.5px rgba(15,194,123,.14); }
+.pui-btn {
+  margin-left: auto;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-800);
+  color: var(--color-neutral-50);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--color-neutral-600);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 30px;
+}
+.node {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  box-shadow: var(--shadow-2);
+  min-height: 82px;
+}
+.node + .node::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 50%;
+  width: 26px;
+  height: 1px;
+  background: var(--border-strong);
+}
+.node + .node::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: calc(50% - 3px);
+  border-left: 4px solid var(--border-strong);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+.node-kind {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+.node-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-top: 6px; line-height: 1.3; letter-spacing: 0; }
+.node-meta { font-size: 10.5px; color: var(--text-tertiary); margin-top: 5px; }
+.node.is-live { border-color: var(--color-blue-300); box-shadow: 0 0 0 3px rgba(38,109,240,.08), var(--shadow-2); }
+.node.is-live .node-kind { color: var(--text-accent-strong); }
+
+.branch { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 26px; margin-top: 26px; }
+.branch span {
+  grid-column: span 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  background: rgba(255,255,255,.7);
+}
+.branch span:nth-child(1) { grid-column: 3; }
+.branch span:nth-child(2) { grid-column: 4; }
+.branch b { font-weight: 500; color: var(--text-primary); }
+.branch i { width: 5px; height: 5px; border-radius: 999px; background: var(--color-blue-500); font-style: normal; }
+
+.pui-log { border-left: 1px solid var(--border-subtle); padding: 16px 14px; }
+.log-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-tertiary); }
+.log-head b { font-weight: 500; color: var(--text-primary); font-size: 12px; }
+.log-row { padding-block: 9px; border-bottom: 1px solid var(--border-subtle); }
+.log-time { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.log-text { font-size: 11px; color: var(--text-secondary); margin-top: 3px; line-height: 1.5; }
+.log-text em { font-style: normal; color: var(--text-primary); font-weight: 500; }
+.log-stat { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-tertiary); margin-top: 4px; }
+
+/* Bento --------------------------------------------------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0,1fr));
+  gap: 1px;
+  background: var(--border-subtle);
+}
+.bento-cell {
+  background: var(--bg-surface);
+  padding: 22px;
+  min-height: 206px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+.bento-cell:hover { background: var(--bg-subtle); }
+.bento-cell:nth-child(-n+3) { grid-column: span 8; }
+.bento-cell:nth-child(n+4) { grid-column: span 6; }
+.bento-kicker { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; color: var(--text-tertiary); }
+.bento-cell h4 { font-size: 17px; font-weight: 600; color: var(--text-primary); line-height: 1.35; letter-spacing: 0; }
+.bento-cell p { font-size: 12.5px; color: var(--text-tertiary); line-height: 1.65; }
+.bento-art { margin-top: auto; padding-top: 16px; }
+
+.mini-flow { display: flex; align-items: center; gap: 6px; }
+.mini-node {
+  flex: 1;
+  height: 26px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  position: relative;
+}
+.mini-node::after { content: ""; position: absolute; inset: 8px 6px; background: var(--border-strong); border-radius: 1px; opacity: .5; }
+.mini-node.on { border-color: var(--color-blue-300); background: var(--color-blue-50); }
+.mini-node.on::after { background: var(--color-blue-300); opacity: .8; }
+.mini-wire { width: 12px; height: 1px; background: var(--border-strong); flex: none; }
+
+.rings { position: relative; height: 62px; }
+.rings span {
+  position: absolute;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  inset: 0 auto auto 0;
+}
+.rings span:nth-child(1) { width: 62px; height: 62px; background: var(--bg-muted); }
+.rings span:nth-child(2) { width: 62px; height: 62px; left: 26px; background: #fff; }
+.rings span:nth-child(3) { width: 62px; height: 62px; left: 52px; background: var(--color-blue-50); border-color: var(--color-blue-100); }
+.rings span:nth-child(4) { width: 62px; height: 62px; left: 78px; border-radius: 8px; background: #fff; }
+
+.plugs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.plug {
+  height: 30px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  background: var(--bg-subtle);
+}
+.plug.on { border-color: var(--color-blue-200); background: var(--color-blue-50); color: var(--text-accent-strong); }
+
+.audit { display: flex; flex-direction: column; gap: 6px; }
+.audit-row { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--text-tertiary); }
+.audit-row i { width: 6px; height: 6px; border-radius: 2px; background: var(--color-green-500); flex: none; }
+.audit-row em { font-style: normal; margin-left: auto; font-family: var(--font-mono); font-size: 9px; color: var(--text-tertiary); }
+
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 58px; }
+.bars i { flex: 1; background: var(--color-blue-100); border-radius: 2px 2px 0 0; }
+.bars i.hi { background: var(--color-blue-500); }
+
+.spark { width: 100%; height: 58px; }
+
+.trace { display: flex; flex-direction: column; gap: 5px; }
+.trace span { display: block; height: 7px; border-radius: 2px; background: var(--color-blue-100); }
+.trace span:last-child { background: var(--color-blue-500); }
+
+/* Stats & Quote ------------------------------------------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.stat { border-left: 2px solid var(--color-blue-500); padding-left: 18px; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat-num small { font-size: 15px; font-weight: 500; letter-spacing: 0; margin-left: 3px; color: var(--text-tertiary); }
+.stat-label { margin-top: 10px; font-size: 13px; color: var(--text-tertiary); line-height: 1.5; }
+
+.quote {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: var(--lh-body-cjk);
+  letter-spacing: 0;
+  color: var(--text-primary);
+  max-width: 32em;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.quote-attr { margin-top: var(--space-6); display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--text-tertiary); }
+.quote-attr::before { content: ""; width: 24px; height: 1px; background: var(--border-strong); }
+
+/* 卡片行 -------------------------------------------------- */
+.cardrow-mask {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 24px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 48px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 48px), transparent 100%);
+}
+.cardrow-mask::-webkit-scrollbar { display: none; }
+.cardrow { display: flex; gap: 1px; background: var(--border-subtle); }
+.card {
+  flex: 0 0 320px;
+  background: var(--bg-surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 190px;
+  scroll-snap-align: start;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+.card:hover { background: var(--bg-subtle); }
+.card-date { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.card h4 { font-size: 17px; font-weight: 500; color: var(--text-secondary); line-height: 1.4; letter-spacing: 0; }
+.card:hover h4 { color: var(--text-primary); }
+.card p { font-size: 12.5px; color: var(--text-tertiary); line-height: 1.65; }
+.card-more { margin-top: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-tertiary); }
+.card:hover .card-more { color: var(--text-accent-strong); }
+
+/* CTA ----------------------------------------------------- */
+.cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+.cta-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: var(--pattern-rule-dark);
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 50%, transparent 28%, #000 78%);
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 50%, transparent 28%, #000 78%);
+  pointer-events: none;
+}
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  background-image: var(--gradient-inverse-depth);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(72px, 9vw, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  text-align: center;
+}
+.cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: var(--lh-display-cjk);
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--text-inverse);
+  max-width: 14em;
+  text-wrap: balance;
+}
+.cta p { color: var(--text-inverse-muted); font-size: var(--fs-body); }
+
+/* Footer -------------------------------------------------- */
+.footer { background: var(--bg-page); }
+.footer-top { padding-block: var(--space-16) var(--space-12); display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-8); }
+.footer-brand { grid-column: span 4; display: flex; flex-direction: column; gap: 14px; }
+.footer-brand p { font-size: 12.5px; color: var(--text-tertiary); line-height: 1.7; max-width: 26em; }
+.footer-col { grid-column: span 2; }
+.footer-col h5 { font-size: 13px; font-weight: 400; color: var(--text-tertiary); margin: 0 0 12px; letter-spacing: 0; }
+.footer-col a { display: block; font-size: 13px; color: var(--text-secondary); line-height: 30px; transition: color var(--dur-fast) var(--ease-out); }
+.footer-col a:hover { color: var(--text-primary); }
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+/* 动效实验室 ---------------------------------------------- */
+.motion-lab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+.demo {
+  background: var(--bg-surface);
+  padding: 18px;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.demo h4 { font-size: 13px; font-weight: 600; color: var(--text-primary); letter-spacing: 0; }
+.demo p { font-size: 11.5px; color: var(--text-tertiary); line-height: 1.6; }
+.demo-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding-block: 8px; }
+.replay {
+  align-self: flex-start;
+  height: 26px;
+  padding-inline: 9px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.replay:hover { border-color: var(--border-strong); color: var(--text-primary); background: var(--bg-subtle); }
+
+.reveal-card {
+  width: 100%;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.reveal-card b { font-size: 12px; color: var(--text-primary); font-weight: 500; }
+.reveal-card span { font-size: 10.5px; color: var(--text-tertiary); font-family: var(--font-mono); }
+
+.demo .is-animating .reveal-card,
+.reveal-card.is-animating {
+  animation: blur-in 900ms var(--ease-out) both;
+}
+@keyframes blur-in {
+  from { opacity: 0; filter: blur(1.5px); transform: translateY(8px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+.stagger-demo { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+.stagger-demo i {
+  height: 12px;
+  border-radius: 2px;
+  background: var(--bg-muted);
+  display: block;
+}
+.stagger-demo i:nth-child(2) { width: 88%; }
+.stagger-demo i:nth-child(3) { width: 76%; }
+.stagger-demo i:nth-child(4) { width: 64%; }
+.stagger-demo i:nth-child(5) { width: 52%; }
+.stagger-demo.run i { animation: rise 600ms var(--ease-out) both; }
+.stagger-demo.run i:nth-child(1) { animation-delay: 0ms; }
+.stagger-demo.run i:nth-child(2) { animation-delay: 35ms; }
+.stagger-demo.run i:nth-child(3) { animation-delay: 70ms; }
+.stagger-demo.run i:nth-child(4) { animation-delay: 105ms; }
+.stagger-demo.run i:nth-child(5) { animation-delay: 140ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.hover-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.hover-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding-inline: 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  transition: border-color var(--dur-slow) var(--ease-out),
+              background-color var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out),
+              box-shadow var(--dur-slow) var(--ease-out);
+}
+.hover-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+  transition-duration: var(--dur-instant);
+}
+.hover-chip em { font-style: normal; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-tertiary); }
+
+.dur-list { display: flex; flex-direction: column; gap: 10px; }
+.dur-row { display: grid; grid-template-columns: 58px 1fr 56px; align-items: center; gap: 12px; }
+.dur-row span { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); }
+.dur-bar-wrap { height: 8px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; }
+.dur-bar-wrap i { display: block; height: 100%; background: var(--color-blue-500); border-radius: 999px; }
+
+.curves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; margin-top: var(--space-8); }
+.curve { background: var(--bg-surface); padding: 14px 14px 10px; }
+.curve svg { width: 100%; height: 74px; }
+.curve .grid-line { stroke: var(--border-subtle); stroke-width: 1; }
+.curve .path { fill: none; stroke: var(--color-blue-500); stroke-width: 1.6; }
+.curve-label { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.curve-label b { font-weight: 400; color: var(--text-tertiary); }
+
+/* 入场 ---------------------------------------------------- */
+[data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* 响应式 -------------------------------------------------- */
+@media (max-width: 1199px) {
+  .color-grid { grid-template-columns: 1fr 1fr; }
+  .color-grid > .color-panel:first-child { grid-column: 1 / -1; }
+  .shape-grid { grid-template-columns: repeat(4, 1fr); }
+  .shape-grid .shape:nth-child(n+5) { display: none; }
+}
+
+@media (max-width: 991px) {
+  .framed { border-inline: 0; }
+  .col-main { grid-column: 1 / -1; }
+  .section-head { grid-template-columns: 1fr; }
+  .section-head > .lead { grid-column: 1 / -1; }
+  .section-head > .aside { grid-column: 1 / -1; justify-self: start; text-align: left; }
+  .site-header .header-actions { display: none; }
+  .brand-sub { display: none; }
+  .site-header .header-nav {
+    display: flex;
+    margin-left: auto;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-header .header-nav::-webkit-scrollbar { display: none; }
+  .site-header .header-nav a { font-size: 13px; white-space: nowrap; }
+  .type-row { grid-template-columns: 1fr; gap: 10px; }
+  .type-spec { text-align: left; }
+  .lead-compare { grid-template-columns: 1fr; }
+  .frame-diagram { grid-template-columns: 40px 1fr 40px; }
+  .frame-diagram > div { height: 140px; font-size: 8px; }
+  .bento-cell:nth-child(-n+3), .bento-cell:nth-child(n+4) { grid-column: span 12; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-4); }
+  .footer-top { grid-template-columns: repeat(6, 1fr); }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-col { grid-column: span 2; }
+  .motion-lab { grid-template-columns: 1fr; }
+  .curves { grid-template-columns: repeat(2, 1fr); }
+  .pui-body { grid-template-columns: 150px minmax(0,1fr); }
+  .pui-log { display: none; }
+  .pui-canvas { overflow-x: auto; }
+  .flow, .branch { min-width: 560px; }
+  .contrast-row { grid-template-columns: 80px 1fr 70px; }
+  .contrast-row.head { display: none; }
+  .contrast-note { display: none; }
+}
+
+@media (max-width: 767px) {
+  .hero-title { font-size: clamp(2.5rem, 9vw, 3rem); }
+  .hero-sub { font-size: 16px; }
+  .hero-meta span { padding-inline: 12px; font-size: 10px; }
+  .hero-meta span:nth-child(n+4) { display: none; }
+  .color-grid { grid-template-columns: 1fr; }
+  .ramp-swatch { height: 54px; }
+  .ramp-scale span:nth-child(even) { display: none; }
+  .lead-panel .demo-line { font-size: 26px; }
+  .grid-viz i::after { display: none; }
+  .shape-grid { grid-template-columns: repeat(2, 1fr); }
+  .spec-body { padding: 16px; }
+  .spec-meta { display: none; }
+  .demo-header .header-nav { display: none; }
+  .demo-header .header-actions .btn-outline { display: none; }
+  .pui-body { grid-template-columns: 1fr; }
+  .pui-rail { display: none; }
+  .canvas-head h4 { font-size: 13px; }
+  .footer-col { grid-column: span 3; }
+  .footer-bottom { font-size: 9.5px; }
+  .cta h2 { font-size: 30px; }
+  .quote { font-size: 20px; }
+  .stat-num { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .reveal-card.is-animating { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+  .stagger-demo.run i { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ Header ============================ -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="AIWP 设计体系首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">AIWP</span>
+        <span class="brand-sub">DESIGN SYSTEM</span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#foundations">色彩</a>
+        <a href="#typography">字体</a>
+        <a href="#layout">栅格</a>
+        <a href="#components">组件</a>
+        <a href="#motion">动效</a>
+      </nav>
+      <div class="header-actions">
+        <span class="header-version">v1.0</span>
+        <a class="btn btn-outline" href="DESIGN.md">阅读规范</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================ Hero ============================ -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-rule" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="wrap framed">
+    <div class="grid24">
+      <div class="col-main hero-inner">
+        <span class="hero-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          Website Design System · 非正式官网
+        </span>
+        <h1 class="hero-title">精密，是信任<br>最先被看见的部分。</h1>
+        <p class="hero-sub">给企业级 AI 中台的一套官网语言：被细线框住的版面、克制的冷灰、单一蓝色信号，以及让复杂产品显得可靠的排版秩序。</p>
+        <div class="hero-actions">
+          <a class="btn btn-outline" href="#components">浏览组件</a>
+          <a class="btn btn-primary" href="#foundations">
+            开始阅读
+            <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.25 7h9.5m0 0L8.36 3.5M11.75 7 8.36 10.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>容器 <b>1440</b></span>
+          <span>栅格 <b>24</b> 列</span>
+          <span>字族 <b>3</b> 套</span>
+          <span>阴影 <b>7</b> 级</span>
+          <span>动效 <b>50–900ms</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 01 色彩 ============================ -->
+<section class="band" id="foundations">
+  <div class="wrap framed">
+    <div class="grid24">
+      <div class="col-main spec-section">
+
+        <div class="section-head" data-reveal>
+          <div class="lead">
+            <span class="chip">01 · 色彩体系</span>
+            <h2 class="section-title">颜色不多，<span class="muted">但每一支都有职务。</span></h2>
+            <p class="section-desc">19 级冷灰承担全部结构，蓝色只做信号，语义色只做状态。把颜色去掉，版面依然成立——这是判断用色是否克制的最快方法。</p>
+          </div>
+          <div class="aside">
+            <span class="mono" style="color:var(--text-tertiary)">token.css · §1–3</span>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <div class="ramp" role="img" aria-label="中性色阶：从纯白到纯黑共 19 级冷灰">
+            <span class="ramp-swatch" style="background:#ffffff"></span>
+            <span class="ramp-swatch" style="background:#fafafb"></span>
+            <span class="ramp-swatch" style="background:#f3f4f6"></span>
+            <span class="ramp-swatch" style="background:#edeff3"></span>
+            <span class="ramp-swatch" style="background:#e4e7ec"></span>
+            <span class="ramp-swatch" style="background:#dee2e7"></span>
+            <span class="ramp-swatch" style="background:#d3d8df"></span>
+            <span class="ramp-swatch" style="background:#cad0d9"></span>
+            <span class="ramp-swatch" style="background:#b5bdc9"></span>
+            <span class="ramp-swatch" style="background:#8f99a8"></span>
+            <span class="ramp-swatch" style="background:#6f7988"></span>
+            <span class="ramp-swatch" style="background:#505967"></span>
+            <span class="ramp-swatch" style="background:#383e47"></span>
+            <span class="ramp-swatch" style="background:#2e3238"></span>
+            <span class="ramp-swatch" style="background:#232529"></span>
+            <span class="ramp-swatch" style="background:#202124"></span>
+            <span class="ramp-swatch" style="background:#1c1d1f"></span>
+            <span class="ramp-swatch" style="background:#101010"></span>
+            <span class="ramp-swatch" style="background:#000000"></span>
+          </div>
+          <div class="ramp-scale">
+            <span>0 · 纯白</span>
+            <span>19 级冷灰 · 完整命名见 DESIGN.md §2.1</span>
+            <span>1000 · 纯黑</span>
+          </div>
+        </div>
+
+        <div class="color-grid" data-reveal>
+          <div class="color-panel">
+            <h3>强调蓝 · Accent</h3>
+            <p class="cap">唯一的强调色。单屏出现不超过 3 处，不做大面积背景。</p>
+            <div class="blue-row" aria-hidden="true">
+              <i style="background:#e8f0ff"></i>
+              <i style="background:#c8dcff"></i>
+              <i style="background:#94b9ff"></i>
+              <i style="background:#709ff5"></i>
+              <i style="background:#538bf3"></i>
+              <i style="background:#266df0"></i>
+              <i style="background:#245bc2"></i>
+              <i style="background:#1a2233"></i>
+            </div>
+            <div class="tone-list">
+              <div class="tone"><i style="background:#e8f0ff"></i>blue-50<b>#e8f0ff</b></div>
+              <div class="tone"><i style="background:#266df0"></i>blue-500<b>#266df0</b></div>
+              <div class="tone"><i style="background:#245bc2"></i>blue-600<b>#245bc2</b></div>
+            </div>
+          </div>
+
+          <div class="color-panel">
+            <h3>语义色 · Semantic</h3>
+            <p class="cap">只承载状态。永远以「色点 + 文字」出现，不用颜色写整句正文。</p>
+            <div class="tone-list" style="margin-top:16px">
+              <div class="tone"><i style="background:#0fc27b;border-radius:999px"></i>成功 / 在线<b>#0fc27b</b></div>
+              <div class="tone"><i style="background:#f5b900;border-radius:999px"></i>警告 / 待处理<b>#f5b900</b></div>
+              <div class="tone"><i style="background:#ff5b59;border-radius:999px"></i>风险 / 下降<b>#ff5b59</b></div>
+              <div class="tone"><i style="background:#709ff5;border-radius:999px"></i>暗底链接<b>#709ff5</b></div>
+            </div>
+          </div>
+
+          <div class="color-panel">
+            <h3>反黑章节 · Inverse</h3>
+            <p class="cap">暗色不是主题，是节奏。用四层灰阶让界面从底面上“抬起”。</p>
+            <div class="dark-stack">
+              <div class="dark-bar" style="background:#101010"><span>页面底</span><span>#101010</span></div>
+              <div class="dark-bar" style="background:#1c1d1f"><span>区块底</span><span>#1c1d1f</span></div>
+              <div class="dark-bar" style="background:#232529"><span>卡片</span><span>#232529</span></div>
+              <div class="dark-bar" style="background:#2e3238"><span>抬起态</span><span>#2e3238</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contrast" data-reveal>
+          <div class="contrast-row head">
+            <span>样张</span><span>组合</span><span>对比度</span><span>判定</span>
+          </div>
+          <div class="contrast-row">
+            <span class="contrast-sample" style="color:#1c1d1f">Aa 中文</span>
+            <span class="contrast-note">#1c1d1f / #ffffff · 标题与正文</span>
+            <span class="contrast-ratio">16.9 : 1</span>
+            <span class="verdict">AAA</span>
+          </div>
+          <div class="contrast-row">
+            <span class="contrast-sample" style="color:#505967">Aa 中文</span>
+            <span class="contrast-note">#505967 / #ffffff · 辅助说明</span>
+            <span class="contrast-ratio">7.1 : 1</span>
+            <span class="verdict">AAA</span>
+          </div>
+          <div class="contrast-row">
+            <span class="contrast-sample" style="color:#6f7988">Aa 中文</span>
+            <span class="contrast-note">#6f7988 / #ffffff · 元信息</span>
+            <span class="contrast-ratio">4.4 : 1</span>
+            <span class="verdict limit">限大字号</span>
+          </div>
+          <div class="contrast-row">
+            <span class="contrast-sample" style="color:#245bc2;background:#e8f0ff;padding:2px 6px;border-radius:4px">标签</span>
+            <span class="contrast-note">#245bc2 / #e8f0ff · Eyebrow Chip</span>
+            <span class="contrast-ratio">5.5 : 1</span>
+            <span class="verdict">AA</span>
+          </div>
+          <div class="contrast-row">
+            <span class="contrast-sample" style="color:#8f99a8">Aa 中文</span>
+            <span class="contrast-note">#8f99a8 / #ffffff · 仅图标与装饰</span>
+            <span class="contrast-ratio">2.9 : 1</span>
+            <span class="verdict no">禁用于文字</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 02 字体 ============================ -->
+<section class="band" id="typography">
+  <div class="wrap framed">
+    <div class="grid24">
+      <div class="col-main spec-section">
+
+        <div class="section-head" data-reveal>
+          <div class="lead">
+            <span class="chip">02 · 字体体系</span>
+            <h2 class="section-title">标题紧，正文松，<span class="muted">数字对齐。</span></h2>
+            <p class="section-desc">三套字族分工明确。中文标题的行高单独修正到 1.28–1.34，不照搬拉丁文的 0.98 —— 这是中文站点最常被忽略的一处失真。</p>
+          </div>
+          <div class="aside">
+            <span class="mono" style="color:var(--text-tertiary)">Inter Display · Inter · JetBrains Mono</span>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <div class="type-row">
+            <div class="type-sample" style="font-size:var(--fs-display);line-height:var(--lh-display-cjk);font-weight:600">
+              <span class="type-label" style="display:block;margin-bottom:14px">Display</span>
+              让复杂系统可信
+            </div>
+            <div class="type-spec"><b>52 → 80px</b> / 600<br>行高 1.28（中文）· 1.0（拉丁）<br>字距 −0.028em · 中文 0</div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample" style="font-size:var(--fs-h1);font-weight:600">
+              <span class="type-label" style="display:block;margin-bottom:12px">H1</span>
+              企业级 AI 业务中台
+            </div>
+            <div class="type-spec"><b>40 → 56px</b> / 600<br>行高 1.30（中文）· 1.06（拉丁）<br>字距 −0.022em</div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample" style="font-size:var(--fs-h2);line-height:var(--lh-heading-cjk);font-weight:600">
+              <span class="type-label" style="display:block;margin-bottom:10px">H2 · 章节标题</span>
+              统一上下文，统一调度
+            </div>
+            <div class="type-spec"><b>32 → 40px</b> / 600<br>行高 1.34（中文）· 1.15（拉丁）<br>最大行宽 22em</div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample" style="font-size:var(--fs-h3);line-height:1.45;font-weight:500">
+              <span class="type-label" style="display:block;margin-bottom:8px">H3 · 功能标题</span>
+              一个工作流，连接所有业务系统
+            </div>
+            <div class="type-spec"><b>24px</b> / 500<br>行高 1.45（中文）· 1.3（拉丁）<br>字距 −0.012em</div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample" style="font-size:var(--fs-lead);line-height:var(--lh-body-cjk);color:var(--text-tertiary)">
+              <span class="type-label" style="display:block;margin-bottom:6px">Lead · 副标题</span>
+              把散落在邮件、文档与工单里的信息，收进同一份可被 Agent 读取的事实里。
+            </div>
+            <div class="type-spec"><b>18px</b> / 400–500<br>行高 1.75（中文）· 1.55（拉丁）<br>最大 32em</div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample" style="font-family:var(--font-sans);font-size:var(--fs-body);line-height:var(--lh-body-cjk);color:var(--text-secondary)">
+              <span class="type-label" style="display:block;margin-bottom:4px">Body · 正文</span>
+              每个 Agent 都基于同一份事实工作：同一套客户定义、同一套权限边界、同一份运行日志。这决定了它们的判断能不能被信任。
+            </div>
+            <div class="type-spec"><b>16px</b> / 400<br>行高 1.75（中文）· 1.55（拉丁）<br>最大行宽 34em</div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample" style="font-family:var(--font-mono);font-size:var(--fs-xs);line-height:1.7;color:var(--text-secondary)">
+              <span class="type-label" style="display:block;margin-bottom:4px">Mono · 技术标签</span>
+              workflow.run / agent.enrich / 1,284 events · 示例
+            </div>
+            <div class="type-spec"><b>13px</b> / 400<br>行高 1.5<br>字距 0.02em · 用于编号与产品文案</div>
+          </div>
+        </div>
+
+        <div class="lead-compare" data-reveal>
+          <div class="lead-panel bad">
+            <span class="lead-tag bad">错误 · 拉丁行高 1.0</span>
+            <p class="demo-line">统一上下文<br>统一调度</p>
+            <p class="lead-note">中文方块字撑满字身框，1.0 行高会让上下两行笔画相撞。</p>
+          </div>
+          <div class="lead-panel good">
+            <span class="lead-tag good">正确 · 中文行高 1.34</span>
+            <p class="demo-line">统一上下文<br>统一调度</p>
+            <p class="lead-note">额外 34% 行距让两行之间出现呼吸带，标题才显得稳定。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 03 栅格 ============================ -->
+<section class="band" id="layout">
+  <div class="wrap framed">
+    <div class="grid24">
+      <div class="col-main spec-section">
+
+        <div class="section-head" data-reveal>
+          <div class="lead">
+            <span class="chip">03 · 栅格与间距</span>
+            <h2 class="section-title">版面先被框住，<span class="muted">内容才敢呼吸。</span></h2>
+            <p class="section-desc">1440 容器、24 列、左右各留一列纸边；章节之间只隔一条 1px 线。宽屏时左右两条竖线贯穿全页，页面从“无限画布”变成“一张排好的纸”。</p>
+          </div>
+          <div class="aside">
+            <span class="mono" style="color:var(--text-tertiary)">1440 / 24 / 1px</span>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <div class="grid-viz" aria-hidden="true">
+            <i data-col="1"></i><i data-col="2" class="span"></i><i data-col="3" class="span"></i><i data-col="4" class="span"></i>
+            <i data-col="5" class="span"></i><i data-col="6" class="span"></i><i data-col="7" class="span"></i><i data-col="8" class="span"></i>
+            <i data-col="9" class="span"></i><i data-col="10" class="span"></i><i data-col="11" class="span"></i><i data-col="12" class="span"></i>
+            <i data-col="13" class="span"></i><i data-col="14" class="span"></i><i data-col="15" class="span"></i><i data-col="16" class="span"></i>
+            <i data-col="17" class="span"></i><i data-col="18" class="span"></i><i data-col="19" class="span"></i><i data-col="20" class="span"></i>
+            <i data-col="21" class="span"></i><i data-col="22" class="span"></i><i data-col="23" class="span"></i><i data-col="24"></i>
+          </div>
+          <div class="grid-legend">
+            <span>每列 <b>≈ 58px</b> · 内容区 <b>1390px</b></span>
+            <span>内容固定落在 <b>col 2 → col −2</b></span>
+            <span>col 1 / col 24 永不放置内容</span>
+          </div>
+
+          <div class="frame-diagram" role="img" aria-label="版面结构示意：容器左右各一条发丝线，内容居中以 1px 线分隔">
+            <div>24px<br>内边距</div>
+            <div class="fd-inner">
+              <div class="fd-line dark"></div>
+              <div class="fd-line" style="width:88%"></div>
+              <div class="fd-line w45"></div>
+              <div class="fd-line w70" style="margin-top:10px"></div>
+            </div>
+            <div>24px<br>内边距</div>
+          </div>
+
+          <div class="spacing-scale">
+            <div class="spacing-row"><span>4</span><i style="width:2%"></i><span>4px</span></div>
+            <div class="spacing-row"><span>8</span><i style="width:4%"></i><span>8px</span></div>
+            <div class="spacing-row"><span>16</span><i style="width:9%"></i><span>16px</span></div>
+            <div class="spacing-row"><span>24</span><i style="width:14%"></i><span>24px</span></div>
+            <div class="spacing-row"><span>32</span><i style="width:19%"></i><span>32px</span></div>
+            <div class="spacing-row"><span>48</span><i style="width:28%"></i><span>48px</span></div>
+            <div class="spacing-row"><span>80</span><i style="width:47%"></i><span>80px</span></div>
+            <div class="spacing-row"><span>152</span><i style="width:89%"></i><span>152px</span></div>
+          </div>
+        </div>
+
+        <div class="shape-grid" data-reveal>
+          <div class="shape" style="box-shadow:var(--shadow-1)"><b>radius 4</b><span>标签内</span></div>
+          <div class="shape" style="box-shadow:var(--shadow-2)"><b>radius 8</b><span>卡片</span></div>
+          <div class="shape" style="box-shadow:var(--shadow-3)"><b>radius 10</b><span>按钮</span></div>
+          <div class="shape" style="box-shadow:var(--shadow-4)"><b>radius 14</b><span>面板</span></div>
+          <div class="shape" style="box-shadow:var(--shadow-5)"><b>shadow 5</b><span>浮层 · 5.1%</span></div>
+          <div class="shape" style="box-shadow:var(--shadow-6)"><b>shadow 6</b><span>弹窗 · 5.9%</span></div>
+          <div class="shape" style="box-shadow:var(--shadow-7)"><b>shadow 7</b><span>首屏 · 7.1%</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 04 组件 ============================ -->
+<section class="band" id="components" style="background:var(--bg-subtle)">
+  <div class="wrap framed" style="background:var(--bg-subtle)">
+    <div class="grid24">
+      <div class="col-main spec-section">
+
+        <div class="section-head" data-reveal>
+          <div class="lead">
+            <span class="chip">04 · 官网组件</span>
+            <h2 class="section-title">组件不多，<span class="muted">但每一个都能独立成立。</span></h2>
+            <p class="section-desc">下列皆为可运行实样，不是截图。产品界面同样由 HTML 与 CSS 现场构建——文字可选中、可翻译，也能在界面内部做微交互。</p>
+          </div>
+          <div class="aside">
+            <span class="mono" style="color:var(--text-tertiary)">COMPONENTS.md · 组件规范</span>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Site Header</b><span>sticky · 52px · blur 12px</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">导航</span>
+              <span class="spec-meta">sticky · 52px · 1px 底边 · 毛玻璃</span>
+              <span class="spec-index">A — 01</span>
+            </figcaption>
+            <div class="spec-body spec-body--flush">
+              <div class="demo-header">
+                <span class="brand">
+                  <span class="brand-mark" aria-hidden="true"></span>
+                  <span class="brand-word">AIWP</span>
+                </span>
+                <nav class="header-nav" aria-label="组件示例导航">
+                  <a href="#components">平台</a>
+                  <a href="#components">解决方案</a>
+                  <a href="#components">客户</a>
+                  <a href="#components">文档</a>
+                  <a href="#components">定价</a>
+                </nav>
+                <div class="header-actions">
+                  <span class="btn btn-outline">联系销售</span>
+                  <span class="btn btn-primary">预约演示</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="spec-note">导航项只变色、不加背景；主按钮全屏唯一；移动端折叠为右侧抽屉。</p>
+        </div>
+
+        <!-- Hero -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Hero</b><span>三层光效 · clamp 52–80px</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">首屏</span>
+              <span class="spec-meta">冷蓝径向光 40% · 8px 竖纹 · 顶部白色遮罩</span>
+              <span class="spec-index">A — 02</span>
+            </figcaption>
+            <div class="spec-body spec-body--flush">
+              <div class="demo-hero">
+                <div class="g" aria-hidden="true"></div>
+                <div class="r" aria-hidden="true"></div>
+                <div class="v" aria-hidden="true"></div>
+                <h4>让每个 Agent，<br>基于同一份事实。</h4>
+                <p>企业级 AI 业务中台 · 统一上下文、统一编排、统一治理</p>
+                <div class="hero-actions">
+                  <span class="btn btn-outline">查看能力</span>
+                  <span class="btn btn-primary">预约演示</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="spec-note">光只从底部升起，占首屏 60–80%；与导航之间必须保留 ≥120px 白区。</p>
+        </div>
+
+        <!-- Product frame -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Product Frame</b><span>无浏览器外框 · 1px 描边 + 三层阴影</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">产品界面</span>
+              <span class="spec-meta">全幅 1276px · 内部字号 13/11 · 底部被章节线裁切</span>
+              <span class="spec-index">A — 03</span>
+            </figcaption>
+            <div class="spec-body spec-body--flush">
+              <div class="pui" role="img" aria-label="AIWP 控制台界面示意：客户入驻工作流包含触发、富化、评分、路由四个节点，右侧为运行记录">
+                <div class="pui-top">
+                  <span class="pui-brand"><span class="mark" aria-hidden="true"></span>AIWP 控制台</span>
+                  <span class="pui-crumb">工作流 <i>/</i> 客户入驻</span>
+                  <span class="pui-actions">
+                    <span class="tag-sample">示例数据</span>
+                    <span class="avatar" aria-hidden="true">林</span>
+                  </span>
+                </div>
+                <div class="pui-body">
+                  <aside class="pui-rail">
+                    <div class="rail-group">工作区</div>
+                    <div class="rail-item"><span class="ic" aria-hidden="true"></span>总览</div>
+                    <div class="rail-item is-active"><span class="ic" aria-hidden="true"></span>编排画布</div>
+                    <div class="rail-item"><span class="ic" aria-hidden="true"></span>上下文</div>
+                    <div class="rail-item"><span class="ic" aria-hidden="true"></span>运行记录</div>
+                    <div class="rail-group" style="margin-top:10px">治理</div>
+                    <div class="rail-item"><span class="ic" aria-hidden="true"></span>权限</div>
+                    <div class="rail-item"><span class="ic" aria-hidden="true"></span>评测</div>
+                  </aside>
+
+                  <div class="pui-canvas">
+                    <div class="canvas-head">
+                      <div>
+                        <h4>客户入驻</h4>
+                        <p><span class="live-dot" aria-hidden="true"></span>运行中 · 4 个节点 · 今日 1,284 次</p>
+                      </div>
+                      <span class="pui-btn">发布</span>
+                    </div>
+
+                    <div class="flow">
+                      <div class="node">
+                        <div class="node-kind">TRIGGER</div>
+                        <div class="node-title">新线索进入</div>
+                        <div class="node-meta">Webhook · 实时</div>
+                      </div>
+                      <div class="node is-live">
+                        <div class="node-kind">AGENT</div>
+                        <div class="node-title">富化与去重</div>
+                        <div class="node-meta">模型 · 中 · 8 个字段</div>
+                      </div>
+                      <div class="node">
+                        <div class="node-kind">AGENT</div>
+                        <div class="node-title">意向评分</div>
+                        <div class="node-meta">规则 + 模型 · 0–100</div>
+                      </div>
+                      <div class="node">
+                        <div class="node-kind">ROUTER</div>
+                        <div class="node-title">分配跟进</div>
+                        <div class="node-meta">按行业 · 按区域</div>
+                      </div>
+                    </div>
+
+                    <div class="branch">
+                      <span><i aria-hidden="true"></i><b>≥ 80</b> 人工跟进</span>
+                      <span><i aria-hidden="true"></i><b>&lt; 80</b> 培育序列</span>
+                    </div>
+                  </div>
+
+                  <aside class="pui-log">
+                    <div class="log-head"><b>运行记录</b><span style="display:flex;align-items:center;gap:5px"><span class="live-dot" aria-hidden="true"></span>实时</span></div>
+                    <div class="log-row">
+                      <div class="log-time">14:32:08</div>
+                      <div class="log-text">富化完成 · <em>北辰科技</em> 补全 8 个字段</div>
+                      <div class="log-stat"><span class="live-dot" aria-hidden="true"></span>成功 · 1.2s</div>
+                    </div>
+                    <div class="log-row">
+                      <div class="log-time">14:31:57</div>
+                      <div class="log-text">评分 <em>86</em> · 分配至 制造行业组</div>
+                      <div class="log-stat"><span class="live-dot" aria-hidden="true"></span>成功 · 0.6s</div>
+                    </div>
+                    <div class="log-row">
+                      <div class="log-time">14:30:41</div>
+                      <div class="log-text">去重命中 · 合并至 <em>既有客户</em></div>
+                      <div class="log-stat"><span class="live-dot" aria-hidden="true" style="background:#f5b900;box-shadow:0 0 0 2.5px rgba(245,185,0,.16)"></span>需复核</div>
+                    </div>
+                    <div class="log-row" style="border-bottom:0">
+                      <div class="log-time">14:29:12</div>
+                      <div class="log-text">触发器接收 · 来源 <em>官网表单</em></div>
+                      <div class="log-stat"><span class="live-dot" aria-hidden="true"></span>成功 · 0.1s</div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="spec-note">界面内不使用官网主蓝做大面积，只保留 2px 选中条与文字链接；所有数字等宽对齐。</p>
+        </div>
+
+        <!-- Bento -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Bento Grid</b><span>24 列 · 1px 线分隔 · 不用 gap</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">能力网格</span>
+              <span class="spec-meta">3 × 8 列 + 4 × 6 列 · 卡内 22px</span>
+              <span class="spec-index">A — 04</span>
+            </figcaption>
+            <div class="spec-body spec-body--flush">
+              <div class="bento">
+                <div class="bento-cell">
+                  <span class="bento-kicker">ORCHESTRATION</span>
+                  <h4>编排画布</h4>
+                  <p>把散落的步骤连成一条可回滚的流程，人只做判断。</p>
+                  <div class="bento-art">
+                    <div class="mini-flow">
+                      <span class="mini-node"></span><span class="mini-wire"></span>
+                      <span class="mini-node on"></span><span class="mini-wire"></span>
+                      <span class="mini-node"></span><span class="mini-wire"></span>
+                      <span class="mini-node"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento-cell">
+                  <span class="bento-kicker">CONTEXT</span>
+                  <h4>统一上下文</h4>
+                  <p>同一份客户定义，被每个 Agent 读取，而不是各自猜测。</p>
+                  <div class="bento-art">
+                    <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div class="bento-cell">
+                  <span class="bento-kicker">CONNECTORS</span>
+                  <h4>连接器</h4>
+                  <p>业务系统通过标准协议接入，不需要为每个系统重写适配。</p>
+                  <div class="bento-art">
+                    <div class="plugs">
+                      <span class="plug on">CRM</span><span class="plug on">ERP</span>
+                      <span class="plug">DB</span><span class="plug">IM</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento-cell">
+                  <span class="bento-kicker">GOVERNANCE</span>
+                  <h4>权限与审计</h4>
+                  <p>每一次调用都记录在案。</p>
+                  <div class="bento-art">
+                    <div class="audit">
+                      <div class="audit-row"><i></i>agent.run<em>已记录</em></div>
+                      <div class="audit-row"><i></i>data.read<em>已记录</em></div>
+                      <div class="audit-row"><i style="background:#f5b900"></i>policy.deny<em>需复核</em></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento-cell">
+                  <span class="bento-kicker">EVALUATION</span>
+                  <h4>效果评测</h4>
+                  <p>上线前先量一遍。</p>
+                  <div class="bento-art">
+                    <div class="bars" aria-hidden="true">
+                      <i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i>
+                      <i style="height:64%"></i><i style="height:58%"></i><i class="hi" style="height:82%"></i>
+                      <i style="height:70%"></i><i style="height:88%"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento-cell">
+                  <span class="bento-kicker">COST</span>
+                  <h4>成本可观测</h4>
+                  <p>按流程、按模型拆开。</p>
+                  <div class="bento-art">
+                    <svg class="spark" viewBox="0 0 200 58" preserveAspectRatio="none" aria-hidden="true">
+                      <polyline points="0,44 24,40 48,46 72,30 96,34 120,22 144,26 168,14 200,18" fill="none" stroke="#266df0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="0" y1="57.5" x2="200" y2="57.5" stroke="#edeff3" stroke-width="1"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="bento-cell">
+                  <span class="bento-kicker">OBSERVABILITY</span>
+                  <h4>调用链追踪</h4>
+                  <p>每一步耗时，一眼看出。</p>
+                  <div class="bento-art">
+                    <div class="trace" aria-hidden="true">
+                      <span style="margin-left:0;width:44%"></span>
+                      <span style="margin-left:12%;width:62%"></span>
+                      <span style="margin-left:26%;width:36%"></span>
+                      <span style="margin-left:8%;width:78%"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="spec-note">用 1px 线代替 gap，六个格子读起来像“一块界面”，而不是“六张卡片”。</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Stats Row</b><span>2px 蓝标尺 · tabular-nums</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">数据条</span>
+              <span class="spec-meta">数字 32px · 说明 13px · 四等分</span>
+              <span class="spec-index">A — 05</span>
+            </figcaption>
+            <div class="spec-body">
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat-num"><span data-count="24">0</span></div>
+                  <div class="stat-label">列栅格<br>内容固定在 col 2 → −2</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num"><span data-count="1440">0</span><small>px</small></div>
+                  <div class="stat-label">容器宽度<br>每列恰好 58px</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num"><span data-count="7">0</span></div>
+                  <div class="stat-label">级阴影<br>最深一级仅 9% 不透明度</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num"><span data-count="3">0</span></div>
+                  <div class="stat-label">套字族<br>标题 / 界面 / 等宽</div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="spec-note">此处数字为体系参数，非业务指标。真实站点里任何业务数字都必须标注来源或写“示例数据”。</p>
+        </div>
+
+        <!-- Quote -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Quote</b><span>最大 32em · 行高 1.75</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">引言</span>
+              <span class="spec-meta">clamp 22–28px · 500 · 中文引号</span>
+              <span class="spec-index">A — 06</span>
+            </figcaption>
+            <div class="spec-body" style="padding-block:36px">
+              <p class="quote">「好的界面不解释自己。它让人直接开始工作，然后在需要的时候，安静地给出答案。」</p>
+              <div class="quote-attr">AIWP 设计原则 · 第一条</div>
+            </div>
+          </figure>
+          <p class="spec-note">不使用巨大装饰引号图形；署名与职位用 `·` 分隔，不另起一行。</p>
+        </div>
+
+        <!-- Cards -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Card Row</b><span>横向滚动 · 320px · 端点遮罩</span></div>
+          <figure class="spec" style="margin:0">
+            <figcaption class="spec-bar">
+              <span class="spec-name">更新日志</span>
+              <span class="spec-meta">scroll-snap · 1px 竖线 · 右侧露出半张</span>
+              <span class="spec-index">A — 07</span>
+            </figcaption>
+            <div class="spec-body spec-body--flush">
+              <div class="cardrow-mask">
+                <div class="cardrow">
+                  <article class="card">
+                    <span class="card-date">2026 / 11 / 28</span>
+                    <h4>编排画布支持版本回滚</h4>
+                    <p>每一次发布都保留快照，出问题时回到上一个可用版本。</p>
+                    <span class="card-more">查看更新 →</span>
+                  </article>
+                  <article class="card">
+                    <span class="card-date">2026 / 11 / 21</span>
+                    <h4>上下文新增变更追踪</h4>
+                    <p>字段被谁、在什么时候、因为哪次运行而改变，逐条可查。</p>
+                    <span class="card-more">查看更新 →</span>
+                  </article>
+                  <article class="card">
+                    <span class="card-date">2026 / 11 / 14</span>
+                    <h4>评测集支持按行业分组</h4>
+                    <p>同一套 Agent 在不同行业里表现如何，一次跑完。</p>
+                    <span class="card-more">查看更新 →</span>
+                  </article>
+                  <article class="card">
+                    <span class="card-date">2026 / 11 / 07</span>
+                    <h4>运行记录支持导出</h4>
+                    <p>审计所需的完整调用链，可以归档到企业自有存储。</p>
+                    <span class="card-more">查看更新 →</span>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="spec-note">以上为示例文案。滚动到端点时对应一侧遮罩消失，提示“已经到头”。</p>
+        </div>
+
+        <!-- CTA + Footer -->
+        <div class="component-block" data-reveal>
+          <div class="block-cap"><b>Final CTA + Footer</b><span>反黑收尾 · 8px 竖纹径向遮罩</span></div>
+          <div class="spec" style="margin:0;overflow:hidden">
+            <section class="cta">
+              <div class="cta-glow" aria-hidden="true"></div>
+              <div class="cta-pattern" aria-hidden="true"></div>
+              <div class="cta-inner">
+                <h2>让复杂系统，<br>看起来值得托付。</h2>
+                <p>从一份可执行的规范开始，而不是从一张好看的首页开始。</p>
+                <div class="hero-actions">
+                  <span class="btn btn-outline-inverse">下载 token.css</span>
+                  <span class="btn btn-inverse">预约演示</span>
+                </div>
+              </div>
+            </section>
+            <div class="footer" style="border-top:1px solid var(--border-subtle)">
+              <div style="padding-inline:24px">
+                <div class="footer-top">
+                  <div class="footer-brand">
+                    <span class="brand">
+                      <span class="brand-mark" aria-hidden="true"></span>
+                      <span class="brand-word">AIWP</span>
+                    </span>
+                    <p>企业级 AI 业务中台。统一上下文、统一编排、统一治理。</p>
+                  </div>
+                  <div class="footer-col">
+                    <h5>平台</h5>
+                    <a href="#components">编排画布</a>
+                    <a href="#components">统一上下文</a>
+                    <a href="#components">连接器</a>
+                  </div>
+                  <div class="footer-col">
+                    <h5>解决方案</h5>
+                    <a href="#components">制造业</a>
+                    <a href="#components">金融</a>
+                    <a href="#components">零售</a>
+                  </div>
+                  <div class="footer-col">
+                    <h5>资源</h5>
+                    <a href="#components">文档</a>
+                    <a href="#components">设计体系</a>
+                    <a href="#components">更新日志</a>
+                  </div>
+                  <div class="footer-col">
+                    <h5>公司</h5>
+                    <a href="#components">关于</a>
+                    <a href="#components">招聘</a>
+                    <a href="#components">联系</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 05 动效 ============================ -->
+<section class="band" id="motion">
+  <div class="wrap framed">
+    <div class="grid24">
+      <div class="col-main spec-section">
+
+        <div class="section-head" data-reveal>
+          <div class="lead">
+            <span class="chip">05 · 动效与交互</span>
+            <h2 class="section-title">动，是为了解释，<span class="muted">不是为了表演。</span></h2>
+            <p class="section-desc">最慢 900ms，最快 50ms。进入用外向曲线，离开用内向曲线；鼠标进入时把过渡从 300ms 切到 50ms，界面才跟手。</p>
+          </div>
+          <div class="aside">
+            <span class="mono" style="color:var(--text-tertiary)">MOTION.md · 6 条曲线</span>
+          </div>
+        </div>
+
+        <div class="motion-lab" data-reveal>
+          <div class="demo">
+            <h4>失焦入场</h4>
+            <p>blur 1.5px + 上移 8px，900ms 收敛。用于首屏与产品界面。</p>
+            <div class="demo-stage">
+              <div class="reveal-card" id="revealCard">
+                <b>上下文已同步</b>
+                <span>12 个字段 · 3 个系统</span>
+              </div>
+            </div>
+            <button class="replay" type="button" data-replay="blur">重播</button>
+          </div>
+          <div class="demo">
+            <h4>列表错峰</h4>
+            <p>每项延迟 35ms，8 项后不再累加。总延迟上限 280ms。</p>
+            <div class="demo-stage">
+              <div class="stagger-demo" id="staggerDemo" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <button class="replay" type="button" data-replay="stagger">重播</button>
+          </div>
+          <div class="demo">
+            <h4>Hover 加速</h4>
+            <p>离开 300ms 优雅，进入 50ms 果断。</p>
+            <div class="demo-stage" style="align-items:stretch">
+              <div class="hover-stack">
+                <div class="hover-chip">编排画布 <em>hover 300 → 50</em></div>
+                <div class="hover-chip">统一上下文 <em>translateY −1px</em></div>
+                <div class="hover-chip">运行记录 <em>shadow 2</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="curves" data-reveal>
+          <div class="curve">
+            <svg viewBox="0 0 120 80" role="img" aria-label="ease-out 曲线：快出慢停">
+              <line class="grid-line" x1="0" y1="79" x2="120" y2="79"/>
+              <line class="grid-line" x1="0" y1="0" x2="0" y2="80"/>
+              <path class="path" d="M0,80 C39.6,0 81.6,0 120,0"/>
+            </svg>
+            <div class="curve-label"><b>ease-out</b><span>.33 1 .68 1</span></div>
+          </div>
+          <div class="curve">
+            <svg viewBox="0 0 120 80" role="img" aria-label="ease-in 曲线：慢起快走">
+              <line class="grid-line" x1="0" y1="79" x2="120" y2="79"/>
+              <line class="grid-line" x1="0" y1="0" x2="0" y2="80"/>
+              <path class="path" d="M0,80 C38.4,80 80.4,80 120,0"/>
+            </svg>
+            <div class="curve-label"><b>ease-in</b><span>.32 0 .67 0</span></div>
+          </div>
+          <div class="curve">
+            <svg viewBox="0 0 120 80" role="img" aria-label="ease-in-out 曲线：对称加速减速">
+              <line class="grid-line" x1="0" y1="79" x2="120" y2="79"/>
+              <line class="grid-line" x1="0" y1="0" x2="0" y2="80"/>
+              <path class="path" d="M0,80 C78,80 42,0 120,0"/>
+            </svg>
+            <div class="curve-label"><b>ease-in-out</b><span>.65 0 .35 1</span></div>
+          </div>
+          <div class="curve">
+            <svg viewBox="0 0 120 80" role="img" aria-label="ease-reveal 曲线：起步即全速">
+              <line class="grid-line" x1="0" y1="79" x2="120" y2="79"/>
+              <line class="grid-line" x1="0" y1="0" x2="0" y2="80"/>
+              <path class="path" d="M0,80 C0,80 69.6,0 120,0"/>
+            </svg>
+            <div class="curve-label"><b>ease-reveal</b><span>0 0 .58 1</span></div>
+          </div>
+          <div class="curve">
+            <svg viewBox="0 0 120 80" role="img" aria-label="ease-emphasized 曲线：强收尾">
+              <line class="grid-line" x1="0" y1="79" x2="120" y2="79"/>
+              <line class="grid-line" x1="0" y1="0" x2="0" y2="80"/>
+              <path class="path" d="M0,80 C24,80 0,0 120,0"/>
+            </svg>
+            <div class="curve-label"><b>emphasized</b><span>.2 0 0 1</span></div>
+          </div>
+          <div class="curve">
+            <svg viewBox="0 0 120 96" role="img" aria-label="ease-spring 曲线：轻微过冲">
+              <line class="grid-line" x1="0" y1="79" x2="120" y2="79"/>
+              <line class="grid-line" x1="0" y1="16" x2="120" y2="16"/>
+              <path class="path" d="M0,80 C40.8,-20.8 76.8,0 120,0"/>
+            </svg>
+            <div class="curve-label"><b>ease-spring</b><span>.34 1.26 .64 1</span></div>
+          </div>
+        </div>
+
+        <div class="spec" style="margin-top:48px;margin-bottom:0" data-reveal>
+          <div class="spec-bar">
+            <span class="spec-name">时长阶梯</span>
+            <span class="spec-meta">50ms 跟手 · 250ms 默认 · 900ms 揭示</span>
+            <span class="spec-index">B — 01</span>
+          </div>
+          <div class="spec-body">
+            <div class="dur-list">
+              <div class="dur-row"><span>50 ms</span><div class="dur-bar-wrap"><i style="width:6%"></i></div><span>hover</span></div>
+              <div class="dur-row"><span>120 ms</span><div class="dur-bar-wrap"><i style="width:13%"></i></div><span>颜色</span></div>
+              <div class="dur-row"><span>250 ms</span><div class="dur-bar-wrap"><i style="width:26%"></i></div><span>默认</span></div>
+              <div class="dur-row"><span>400 ms</span><div class="dur-bar-wrap"><i style="width:42%"></i></div><span>位移</span></div>
+              <div class="dur-row"><span>900 ms</span><div class="dur-bar-wrap"><i style="width:73%"></i></div><span>揭示</span></div>
+              <div class="dur-row"><span>1400 ms</span><div class="dur-bar-wrap"><i style="width:100%"></i></div><span>计数</span></div>
+            </div>
+            <p class="spec-note" style="margin-top:20px">出场时长恒为入场的 0.65 倍；所有过渡只作用于 transform / opacity / filter / clip-path，不触发布局重排。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ Footer ============================ -->
+<footer class="band" style="border-bottom:0">
+  <div class="wrap framed">
+    <div class="grid24">
+      <div class="col-main">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-word">AIWP</span>
+            </span>
+            <p>官网设计体系 v1.0 · 从公开站点逆向测量后重新抽象，<br>不含任何第三方标识、图片与业务文案。</p>
+          </div>
+          <div class="footer-col">
+            <h5>规范</h5>
+            <a href="DESIGN.md">DESIGN.md</a>
+            <a href="COMPONENTS.md">COMPONENTS.md</a>
+            <a href="MOTION.md">MOTION.md</a>
+          </div>
+          <div class="footer-col">
+            <h5>实现</h5>
+            <a href="token.css">token.css</a>
+            <a href="#foundations">色彩</a>
+            <a href="#typography">字体</a>
+          </div>
+          <div class="footer-col">
+            <h5>组件</h5>
+            <a href="#components">Header</a>
+            <a href="#components">Bento</a>
+            <a href="#components">CTA</a>
+          </div>
+          <div class="footer-col">
+            <h5>说明</h5>
+            <a href="#motion">动效</a>
+            <a href="#layout">栅格</a>
+            <a href="#top">回到顶部</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 AIWP · 设计体系样本，非正式官网</span>
+          <span>1440 / 24 / 1px / 50–900ms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 章节入场：只播一次 */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* 数字滚动：只跑一次 */
+  var counters = document.querySelectorAll('[data-count]');
+  function runCounter(el) {
+    var target = Number(el.getAttribute('data-count'));
+    if (reduce) { el.textContent = String(target); return; }
+    var start = performance.now();
+    var dur = 1400;
+    function frame(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      el.textContent = String(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        runCounter(e.target);
+        io2.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { io2.observe(el); });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  /* 动效重播 */
+  function replayOnce(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+  document.querySelectorAll('[data-replay]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var kind = btn.getAttribute('data-replay');
+      if (kind === 'blur') replayOnce(document.getElementById('revealCard'), 'is-animating');
+      if (kind === 'stagger') replayOnce(document.getElementById('staggerDemo'), 'run');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntegerAI（AIWP）官网多设计风格原型预览 · Gemini</title>
+  <meta name="description" content="基于 AIWP_WEBSITE_REQUIREMENTS.md 与四套独立设计体系生成的 IntegerAI（AIWP）官方网站高保真原型评审导航页。">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfc;
+      --ink: #111318;
+      --ink-secondary: #434a56;
+      --ink-muted: #68707e;
+      --line: #e4e7ed;
+      --line-strong: #cfd5df;
+      --accent: #1f5aff;
+      --accent-soft: #edf2ff;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 12px 32px -16px rgba(17, 19, 24, 0.09);
+      --shadow-hover: 0 2px 6px rgba(17, 19, 24, 0.05), 0 22px 44px -18px rgba(17, 19, 24, 0.16);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 247, 249, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-secondary);
+    }
+
+    .pill-model {
+      background: var(--accent-soft);
+      border-color: rgba(31, 90, 255, 0.22);
+      color: #1644c7;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.24;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      max-width: 24em;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      max-width: 56em;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .fact {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Cards grid */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 44px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--line-strong);
+    }
+
+    /* Miniature style previews */
+    .preview {
+      position: relative;
+      height: 210px;
+      padding: 18px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .preview-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Preview A: Attio */
+    .preview--attio {
+      background: #ffffff;
+    }
+    .preview--attio::before {
+      content: "";
+      position: absolute;
+      inset: 38px 0 0 0;
+      background-image:
+        radial-gradient(70% 100% at 50% 0%, #ffffff 30%, transparent 66%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0 1px, transparent 1px 8px),
+        radial-gradient(90% 85% at 50% 100%, #e6ecff 0%, #bccbff 45%, #86a0ee 100%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .preview--attio .attio-rails {
+      position: absolute;
+      inset: 0 28px;
+      border-left: 1px solid #edeff3;
+      border-right: 1px solid #edeff3;
+      pointer-events: none;
+    }
+    .preview--attio .preview-badge {
+      background: #e8f0ff;
+      color: #245bc2;
+    }
+    .preview--attio .attio-ui {
+      position: relative;
+      z-index: 2;
+      margin: 8px 18px 0;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 10px;
+    }
+    .preview--attio .attio-light-pane {
+      background: #ffffff;
+      border: 1px solid rgba(16, 16, 16, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 24px -14px rgba(16, 16, 16, 0.16);
+    }
+    .preview--attio .attio-dark-pane {
+      background: #101010;
+      color: #fafafb;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .mini-title {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      padding: 4px 0;
+      border-top: 1px solid #edeff3;
+      color: #505967;
+    }
+    .attio-dark-pane .mini-row {
+      border-top-color: rgba(255, 255, 255, 0.1);
+      color: #b5bdc9;
+    }
+    .attio-rule {
+      border-left: 2px solid #266df0;
+      padding-left: 8px;
+      font-size: 11px;
+      color: #1c1d1f;
+      margin-bottom: 6px;
+    }
+
+    /* Preview B: Linear */
+    .preview--linear {
+      background: #08090a;
+      color: #f7f8f8;
+    }
+    .preview--linear::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(56% 52% at 50% 0%, rgba(94, 106, 210, 0.28), transparent 72%),
+        radial-gradient(36% 40% at 86% 10%, rgba(56, 189, 248, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .preview--linear .preview-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #23252a;
+      color: #b4b9c0;
+    }
+    .linear-window {
+      position: relative;
+      z-index: 2;
+      background: #0d0e10;
+      border: 1px solid #23252a;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+    }
+    .linear-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8a8f98;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1a1c1f;
+      margin-bottom: 8px;
+    }
+    .linear-kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid #32353a;
+      border-radius: 4px;
+      color: #b4b9c0;
+      font-size: 10px;
+    }
+    .linear-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 10px;
+    }
+    .linear-box {
+      background: #121316;
+      border: 1px solid #23252a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #b4b9c0;
+    }
+    .linear-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #5e6ad2;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    /* Preview C: LoopForge */
+    .preview--loopforge {
+      background: linear-gradient(90deg, #0b0e11 0 43%, #f7f7f6 43% 100%);
+    }
+    .loopforge-split {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 16px;
+      height: 100%;
+      align-items: center;
+    }
+    .loopforge-cover {
+      color: #f1f4fd;
+      padding-right: 6px;
+    }
+    .loopforge-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #8293ae;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .loopforge-h {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.38;
+      margin: 0 0 10px;
+    }
+    .loopforge-grad {
+      background: linear-gradient(100deg, #008dcc, #526ce8 50%, #8a4ed9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 400;
+    }
+    .loopforge-btn {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: linear-gradient(112deg, #526ce8, #7760dc);
+      color: #ffffff;
+      font-size: 11px;
+    }
+    .loopforge-stage {
+      background: #efefec;
+      background-image: radial-gradient(rgba(20, 20, 30, 0.12) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid rgba(20, 20, 30, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .loopforge-win {
+      background: #fdfdfc;
+      border: 1px solid rgba(20, 20, 30, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 10px 24px -12px rgba(15, 17, 23, 0.18);
+      font-size: 11px;
+      color: #2b2b31;
+    }
+    .loopforge-mono {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #6c6c76;
+    }
+
+    /* Preview D: Relevance AI */
+    .preview--relevanceai {
+      background: linear-gradient(180deg, #1a1450 0%, #4d40ec 54%, #f2efff 100%);
+      color: #ffffff;
+    }
+    .preview--relevanceai .preview-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .rel-app {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      color: #0d001a;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 24px 48px -18px rgba(10, 6, 40, 0.55);
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+    }
+    .rel-rail {
+      background: #f5f3ff;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 0;
+    }
+    .rel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c3c0ff;
+    }
+    .rel-dot--active {
+      background: #4d40ec;
+      box-shadow: 0 0 0 3px #e2dfff;
+    }
+    .rel-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .rel-node {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #f5f3ff;
+      border: 1px solid #e2dfff;
+      color: #0d001a;
+    }
+    .rel-node--active {
+      background: #4d40ec;
+      border-color: #4d40ec;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(77, 64, 236, 0.18);
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      margin: 2px 0 0;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(17, 19, 24, 0.18);
+    }
+
+    .card-summary {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-secondary);
+    }
+
+    .highlights {
+      margin: 0 0 20px;
+      padding: 0 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .highlights li + li {
+      margin-top: 5px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: #16181d;
+      color: #ffffff;
+      border: 1px solid #16181d;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 760px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      width: 132px;
+    }
+
+    tbody td {
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Baseline checklist */
+    .baseline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .baseline-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .baseline-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .baseline-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .baseline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 36px 0 24px;
+      }
+      .hero-facts {
+        grid-template-columns: 1fr;
+      }
+      .preview {
+        height: auto;
+        min-height: 196px;
+      }
+      .preview--attio .attio-ui,
+      .linear-grid,
+      .loopforge-split {
+        grid-template-columns: 1fr;
+      }
+      .preview--loopforge {
+        background: linear-gradient(180deg, #0b0e11 0 46%, #f7f7f6 46% 100%);
+      }
+      .card-body {
+        padding: 18px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .card, .btn {
+        transition: none;
+      }
+      .card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <g>
+            <path d="M56.786 40.102L55.256 43.798L46.017 39.971L47.547 36.275Z" fill="#656e7b"/>
+            <path d="M23.898 56.786L20.202 55.256L24.029 46.017L27.725 47.547Z" fill="#656e7b"/>
+            <path d="M7.214 23.898L8.744 20.202L17.983 24.029L16.453 27.725Z" fill="#656e7b"/>
+            <path d="M55.447 20.664L56.595 23.436L51.052 25.732L49.904 22.961Z" fill="#656e7b"/>
+            <path d="M43.336 55.447L40.564 56.595L38.268 51.052L41.039 49.904Z" fill="#656e7b"/>
+            <path d="M8.553 43.336L7.405 40.564L12.948 38.268L14.096 41.039Z" fill="#656e7b"/>
+            <path d="M20.664 8.553L23.436 7.405L25.732 12.948L22.961 14.096Z" fill="#656e7b"/>
+            <rect x="29.5" y="20" width="5" height="24" fill="#15171a"/>
+            <path d="M40.102 7.214L43.798 8.744L39.971 17.983L36.275 16.453Z" fill="#1f5aff"/>
+          </g>
+        </svg>
+        <span>IntegerAI</span>
+        <span class="brand-tag">AIWP 官网视觉选型</span>
+      </div>
+      <div class="meta-pills">
+        <span class="pill pill-model"><span class="pill-dot" aria-hidden="true"></span>生成模型：Gemini</span>
+        <span class="pill">需求基线：AIWP_WEBSITE_REQUIREMENTS.md</span>
+        <span class="pill">离线单页原型 · 演示数据</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-eyebrow">INTEGERAI / AIWP · MULTI-DESIGN-SYSTEM PROTOTYPE SHOWCASE</div>
+      <h1 id="hero-title">四套独立设计体系 · IntegerAI 官方网站高保真原型</h1>
+      <p class="hero-lead">
+        以下四套官网首页原型严格共享同一份 <code>AIWP_WEBSITE_REQUIREMENTS.md</code> 产品需求、真实能力边界与 12 区块信息架构，同时各自完整继承对应的参考设计体系（Attio、Linear、LoopForge、Relevance AI）——从首屏构图、栅格骨架、字体与色彩纪律，到产品界面呈现、业务连接可视化与交互动效，均作为独立设计方案构建，可直接通过浏览器本地打开审阅。
+      </p>
+
+      <div class="hero-facts">
+        <div class="fact">
+          <div class="fact-label">统一内容范围</div>
+          <div class="fact-value">12 个完整区块 · 真实产品口径</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">核心任务演示</div>
+          <div class="fact-value">正常 / 取消 / 待核验 / 冲突全路径</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">运行依赖</div>
+          <div class="fact-value">零外链 CDN · 支持 file:// 直开</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">响应式覆盖</div>
+          <div class="fact-value">1920 / 1440 / 1024 / 768 / 390px</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="schemes-title">
+      <div class="section-head">
+        <div>
+          <h2 id="schemes-title">四套官网视觉方案</h2>
+          <p>点击任意方案即可进入对应独立官网原型，或查阅其设计说明文档。</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <!-- Scheme A: Attio -->
+        <article class="card">
+          <div class="preview preview--attio" aria-hidden="true">
+            <div class="attio-rails"></div>
+            <span class="preview-badge">A · design/attio/</span>
+            <div class="attio-ui">
+              <div class="attio-light-pane">
+                <div class="attio-rule">24 列发丝线框架 · 蓝仅作信号</div>
+                <div class="mini-row"><span>DEMO-1042</span><span>只读查询</span></div>
+                <div class="mini-row"><span>《示例 SLA 手册》</span><span>已引用</span></div>
+              </div>
+              <div class="attio-dark-pane">
+                <div class="mini-title">#101010 反黑节奏段</div>
+                <div class="mini-row"><span>提案状态</span><span>待本人确认</span></div>
+                <div class="mini-row"><span>演示数据</span><span>DEMO-R1042</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-kicker">方案 A · ATTIO STYLE</div>
+                <h3 class="card-title">Attio 风格：编辑式细线架构</h3>
+              </div>
+              <div class="swatches" title="主色板：白 / 冷灰 / 反黑 / 信号蓝">
+                <span class="swatch" style="background:#ffffff"></span>
+                <span class="swatch" style="background:#edeff3"></span>
+                <span class="swatch" style="background:#101010"></span>
+                <span class="swatch" style="background:#266df0"></span>
+              </div>
+            </div>
+            <p class="card-summary">
+              以“秩序与克制”建立企业级可信感：1440px 24 列栅格配合贯穿全页的左右 1px 发丝竖线，冷灰铺底、蓝色严格控在 ≤3% 作信号提示，关键演示与收尾 CTA 整段反黑形成节奏呼吸。
+            </p>
+            <div class="card-meta">
+              <span class="tag">design/attio/</span>
+              <span class="tag">1440px / 24 列</span>
+              <span class="tag">三层冷蓝竖纹首屏光</span>
+              <span class="tag">白 → 反黑 → 白</span>
+            </div>
+            <ul class="highlights">
+              <li>首屏还原三层冷蓝径向光 + 8px 竖向细纹 + 顶部白遮罩与无外框工作台界面；</li>
+              <li><code>#demo</code> 与 <code>#cta</code> 整段反黑（<code>#101010</code>）并匹配深色产品 UI；</li>
+              <li>按钮严格遵循 36px 高 / 10px 圆角 / 50ms 瞬时悬停响应规范；</li>
+              <li>所有状态坚持“色点 + 中性文字”，全站无 700 以上过粗字重。</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./attio/index.html">打开 Attio 风格原型 →</a>
+              <a class="btn btn-secondary" href="./attio/README.md">查看设计说明</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scheme B: Linear -->
+        <article class="card">
+          <div class="preview preview--linear" aria-hidden="true">
+            <span class="preview-badge">B · design/linear/ · Fig 0.1</span>
+            <div class="linear-window">
+              <div class="linear-head">
+                <span>WORKSPACE · INTEGERAI</span>
+                <span><span class="linear-kbd">1</span>–<span class="linear-kbd">5</span> <span class="linear-kbd">Esc</span></span>
+              </div>
+              <div class="linear-grid">
+                <div class="linear-box">
+                  <div>#08090a 五层深色表面 · 1px 描边分层</div>
+                  <span class="linear-pill">待本人确认</span>
+                </div>
+                <div class="linear-box">
+                  <div>DEMO-1042</div>
+                  <div style="color:#828fff;margin-top:4px;">§ 04 精密工单检视</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-kicker">方案 B · LINEAR STYLE</div>
+                <h3 class="card-title">Linear 风格：精密暗色仪器</h3>
+              </div>
+              <div class="swatches" title="主色板：近黑画布 / 暗色表面 / 描边 / 靛蓝">
+                <span class="swatch" style="background:#08090a"></span>
+                <span class="swatch" style="background:#121316"></span>
+                <span class="swatch" style="background:#23252a"></span>
+                <span class="swatch" style="background:#5e6ad2"></span>
+              </div>
+            </div>
+            <p class="card-summary">
+              全站暗色母版（<code>#08090a</code>）如精密校准的工程仪器：依靠五层微明度表面、1px 描边与顶部 6% 内高光建立层次，静态卡片零投影，单一靛蓝强调色面积严控在 ≤2%。
+            </p>
+            <div class="card-meta">
+              <span class="tag">design/linear/</span>
+              <span class="tag">1120 / 1280px</span>
+              <span class="tag">Fig 编目 + &lt;kbd&gt;</span>
+              <span class="tag">≤560ms Expo-out</span>
+            </div>
+            <ul class="highlights">
+              <li>左对齐深色首屏 + 顶光/冷角光 + 底部渐隐裁切的 1280px 精密暗色工作台；</li>
+              <li>等宽字体严格限定于 <code>Fig 0.1</code> / <code>§ 01</code> 编号、<code>&lt;kbd&gt;</code> 快捷键与单号 ID；</li>
+              <li>业务连接采用 <code>#050506</code> 内嵌正交总线图，能力切换支持键盘数字键 <code>1</code>–<code>5</code>；</li>
+              <li>双栏工单检视台完整呈现查询、引用、冻结提案硬门禁与双阶段核验回执。</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./linear/index.html">打开 Linear 风格原型 →</a>
+              <a class="btn btn-secondary" href="./linear/README.md">查看设计说明</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scheme C: LoopForge -->
+        <article class="card">
+          <div class="preview preview--loopforge" aria-hidden="true">
+            <div class="loopforge-split">
+              <div class="loopforge-cover">
+                <div class="loopforge-kicker">C · design/loopforge/</div>
+                <div class="loopforge-h">从问答走到<span class="loopforge-grad">业务执行</span></div>
+                <span class="loopforge-btn">4px 硬圆角按钮</span>
+              </div>
+              <div class="loopforge-stage">
+                <div class="loopforge-win">
+                  <div style="font-weight:500;margin-bottom:4px;">1536px 越界点阵舞台</div>
+                  <div style="color:#6c6c76;">暖纸 #F7F7F6 + 4.5% 颗粒噪点 · 300 细字重章节</div>
+                </div>
+                <div class="loopforge-mono">04 / DEMO · 重播入场 ↺</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-kicker">方案 C · LOOPFORGE STYLE</div>
+                <h3 class="card-title">LoopForge 风格：深色封面 + 暖纸长文</h3>
+              </div>
+              <div class="swatches" title="主色板：深空黑 / 暖纸白 / 点阵灰 / 蓝紫强调">
+                <span class="swatch" style="background:#0b0e11"></span>
+                <span class="swatch" style="background:#f7f7f6"></span>
+                <span class="swatch" style="background:#efefec"></span>
+                <span class="swatch" style="background:#526ce8"></span>
+              </div>
+            </div>
+            <p class="card-summary">
+              独具一格的书籍式叙事结构：<code>#0B0E11</code> 深色封面开篇，滚动转入带 4.5% 颗粒噪点的 <code>#F7F7F6</code> 暖纸长文与 300 细字重中文标题，再以深色 CTA 收束、暖纸页脚落款。
+            </p>
+            <div class="card-meta">
+              <span class="tag">design/loopforge/</span>
+              <span class="tag">1240 / 1536px 越界</span>
+              <span class="tag">300 细字重中文</span>
+              <span class="tag">4px 硬工具圆角</span>
+            </div>
+            <ul class="highlights">
+              <li>标志性蓝紫渐变仅裁切首屏一个关键词与主按钮，杜绝大面积滥用；</li>
+              <li>采用 <code>110px | 1fr | 0.8fr</code> 编号章头与 <code>64px | 44px | 1fr | 1.1fr</code> 痛点细线列表；</li>
+              <li>核心界面窗口越界至 1536px 并安放于 20px 点阵浅灰舞台，配等宽重播控件；</li>
+              <li>吸顶导航随滚动由深色封面自然切换至暖纸阅读态，节奏克制而富工程质感。</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./loopforge/index.html">打开 LoopForge 风格原型 →</a>
+              <a class="btn btn-secondary" href="./loopforge/README.md">查看设计说明</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scheme D: Relevance AI -->
+        <article class="card">
+          <div class="preview preview--relevanceai" aria-hidden="true">
+            <span class="preview-badge">D · design/relevanceai/</span>
+            <div class="rel-app">
+              <div class="rel-rail">
+                <span class="rel-dot rel-dot--active"></span>
+                <span class="rel-dot"></span>
+                <span class="rel-dot"></span>
+              </div>
+              <div>
+                <div class="mini-title">.fp2-app 智能体工作台 · 胶囊交互</div>
+                <div style="font-size:11px;color:#4b3f66;">深靛至淡紫首屏渐变 · 单节点聚焦紫环</div>
+                <div class="rel-flow">
+                  <span class="rel-node">读取工单</span>
+                  <span class="rel-node">核对 SLA</span>
+                  <span class="rel-node rel-node--active">待本人确认</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-kicker">方案 D · RELEVANCE AI STYLE</div>
+                <h3 class="card-title">Relevance AI 风格：智能体工坊视效</h3>
+              </div>
+              <div class="swatches" title="主色板：夜色靛 / 品牌紫 / 雾紫 / 墨黑">
+                <span class="swatch" style="background:#1a1450"></span>
+                <span class="swatch" style="background:#4d40ec"></span>
+                <span class="swatch" style="background:#f5f3ff"></span>
+                <span class="swatch" style="background:#0d001a"></span>
+              </div>
+            </div>
+            <p class="card-summary">
+              以明度跨度鲜明的深靛至淡紫渐变（<code>#1A1450 → #4D40EC → #F2EFFF</code>）定调首屏，配合胶囊按钮、8/16/24/32px 大圆角几何与 <code>.fp2-app</code> 节点式智能体工作台，直观呈现任务流转。
+            </p>
+            <div class="card-meta">
+              <span class="tag">design/relevanceai/</span>
+              <span class="tag">1200px 容器</span>
+              <span class="tag">胶囊按钮 + 32px 夜色页脚</span>
+              <span class="tag">单节点紫环高亮</span>
+            </div>
+            <ul class="highlights">
+              <li>居中大色域渐变首屏托起带侧轨、顶栏与工作流画布的 24px 圆角工作台窗口；</li>
+              <li>业务连接采用雾紫画布与丁香色贝塞尔连线，切换路径仅高亮当前活跃节点；</li>
+              <li>白底与雾紫 <code>#F5F3FF</code> 交替承载五项核心能力与工单运行剧场；</li>
+              <li>底部以 24px 圆角全渐变 CTA 卡片收束，紧接 32px 大圆角夜色 <code>#1A1450</code> 页脚。</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./relevanceai/index.html">打开 Relevance AI 风格原型 →</a>
+              <a class="btn btn-secondary" href="./relevanceai/README.md">查看设计说明</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="compare-title">
+      <div class="section-head">
+        <div>
+          <h2 id="compare-title">四套方案核心差异对照</h2>
+          <p>同一份 IntegerAI 产品事实与交互流程，在结构、色彩、排版、视觉呈现与交互语言上完全解耦。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>设计维度</th>
+              <th>方案 A · Attio</th>
+              <th>方案 B · Linear</th>
+              <th>方案 C · LoopForge</th>
+              <th>方案 D · Relevance AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>色彩与明暗节奏</td>
+              <td>白底冷灰 + 25–35% 反黑章节（<code>#101010</code>）+ ≤3% 信号蓝</td>
+              <td>全站暗色母版（<code>#08090a</code>）+ 五级微明度 + ≤2% 靛蓝</td>
+              <td>深色封面（<code>#0B0E11</code>）→ 暖纸颗粒长文（<code>#F7F7F6</code>）→ 深色 CTA → 浅色页脚</td>
+              <td>深靛至淡紫首屏渐变 → 白/雾紫正文 → 渐变 CTA 卡 → 夜色页脚</td>
+            </tr>
+            <tr>
+              <td>容器与栅格</td>
+              <td>1440px / 24 列，左右 1px 贯通竖线，内容避开 col 1 / 24</td>
+              <td>1120px 正文 / 1280px 宽展示，12 栏栅格，1px 描边分层</td>
+              <td>1240px 正文 + 1536px 越界产品舞台，<code>110px|1fr|0.8fr</code> 章头</td>
+              <td>1200px 居中容器（40px 侧距），12 列弹性排布，大圆角层次</td>
+            </tr>
+            <tr>
+              <td>字体与排版</td>
+              <td>Inter Display / Inter / JetBrains Mono；字重 400–600；中文 0 字距</td>
+              <td>10 级字阶；等宽专用于 <code>Fig</code> 编目、<code>&lt;kbd&gt;</code> 与单号 ID</td>
+              <td>中文标题统一 300 细字重；等宽承担全部序号、版本与状态标签</td>
+              <td>高对比墨色 <code>#0D001A</code>；600 字重中文大标题；11–12px 英文细标</td>
+            </tr>
+            <tr>
+              <td>产品界面呈现</td>
+              <td>去浏览器外框，1px 描边 + 轻阴影；反黑区匹配深色界面</td>
+              <td>暗色窗口 + 顶部 6% 内高光 + 底部渐隐遮罩 + <code>Fig</code> 编目</td>
+              <td>12px 圆角白窗口置于 20px 点阵浅灰舞台，配等宽重播控件</td>
+              <td><code>.fp2-app</code> 顶栏 + 左轨 + 节点流程画布 + 单激活态紫环聚焦</td>
+            </tr>
+            <tr>
+              <td>按钮与圆角</td>
+              <td>36px 高 / 10px 圆角 / 50ms 瞬时悬停响应</td>
+              <td>8 / 12 / 16px 三档圆角，1px 强描边次按钮</td>
+              <td>4px 硬圆角按钮（工具感）+ 12px 窗口 + 14px 舞台</td>
+              <td>全胶囊按钮（9999px）+ 16px 卡片 + 24px 展示面 + 32px 页脚</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="baseline-title">
+      <div class="section-head">
+        <div>
+          <h2 id="baseline-title">统一需求与验收基线</h2>
+          <p>四套原型均严格对齐 <code>AIWP_WEBSITE_REQUIREMENTS.md</code> 第 10–16 与第 20 节标准。</p>
+        </div>
+      </div>
+
+      <div class="baseline-grid">
+        <div class="baseline-card">
+          <h3>完整 12 区块与克制口径</h3>
+          <p>完整覆盖 Header、首屏、痛点、连接、5 项核心能力、工单演示、5 项解决方案（含 S7 组织审批分支）、业务/技术双层架构、安全治理、模型与生态、底部 CTA 及页脚。不虚构客户背书、合规资质或未上线功能。</p>
+        </div>
+        <div class="baseline-card">
+          <h3>高保真工单交互状态机</h3>
+          <p>默认停留在准备态不自动播放；第 4 步「待本人确认」设硬门禁，未显式确认无法越过；完整支持正常两阶段回执（<code>请求已发出</code> → <code>已核验</code>）、取消、待核验（无自动重试）与记录版本冲突分支。</p>
+        </div>
+        <div class="baseline-card">
+          <h3>离线直开与无障碍适配</h3>
+          <p>纯 HTML5 / CSS3 / 原生 JS / 本地 SVG，零外链 CDN 与构建依赖；支持跳过导航、<code>:focus-visible</code>、键盘切换、<code>Esc</code> 关闭弹层与抽屉、<code>aria-live</code> 播报及 <code>prefers-reduced-motion</code>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>IntegerAI（AIWP · Autonomous AI Work Platform）官网高保真视觉选型原型 · 生成模型：Gemini</div>
+      <nav class="footer-links" aria-label="快速入口">
+        <a href="./attio/index.html">Attio 风格</a>
+        <a href="./linear/index.html">Linear 风格</a>
+        <a href="./loopforge/index.html">LoopForge 风格</a>
+        <a href="./relevanceai/index.html">Relevance AI 风格</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

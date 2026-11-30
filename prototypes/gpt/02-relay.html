@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-sd-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#0d0f12">
+  <title>IntegerAI · 企业 AI 协作平台</title>
+  <meta name="description" content="在 IntegerAI 组织智能体团队，让成员按权限分析数据、并行处理任务并交付成果。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IntegerAI · 企业 AI 协作平台">
+  <meta property="og:description" content="组织智能体团队，从任务分派到成果采纳。">
+  <meta property="og:image" content="assets/team.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/integerai.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="../shared-tokens.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="02-relay.css">
+</head>
+<body class="relay-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="02-relay.html" aria-label="IntegerAI 首页"><img src="assets/integerai.svg" alt="" width="27" height="27">IntegerAI</a>
+      <nav class="site-nav" aria-label="主要导航">
+        <a href="#team">团队协作</a>
+        <a href="#platform">平台能力</a>
+        <a href="docs.html">文档中心</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到浅色主题"></button>
+        <a class="btn btn-outline" href="https://124.223.65.238/workspace">进入工作台</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="relay-hero" aria-labelledby="relay-title">
+      <div class="wrap relay-hero-layout">
+        <div class="relay-intro" data-enter>
+          <p class="relay-category">企业级自主智能工作平台</p>
+          <h1 id="relay-title">把任务交给<br>你的 AI 团队<span>。</span></h1>
+          <p class="relay-lead">让智能体按岗位分工、按权限取数。复杂任务并行推进，成果由负责人采纳。</p>
+          <div class="relay-actions">
+            <a class="btn btn-primary" href="https://124.223.65.238/workspace">进入工作台<span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="docs.html#quick-start">阅读上手指南</a>
+          </div>
+        </div>
+        <article class="relay-board" aria-labelledby="board-title" data-stage="parallel" data-enter>
+          <header class="board-heading">
+            <div>
+              <p class="board-kind">组织任务演示</p>
+              <h2 id="board-title">季度降本调研</h2>
+            </div>
+            <div class="board-state"><span aria-hidden="true"></span><b id="board-state">并行执行</b></div>
+          </header>
+          <div class="relay-route" role="group" aria-label="调研流程" data-visual>
+            <div class="relay-node relay-manager">
+              <span class="relay-sigil sigil-manager" aria-hidden="true"></span>
+              <div><strong>协调智能体</strong><small>分派调研</small></div>
+            </div>
+            <ul class="relay-branches" aria-label="三个调研岗位">
+              <li class="relay-node relay-worker">
+                <span class="relay-sigil sigil-cost" aria-hidden="true"></span>
+                <div><strong>故障成本</strong><small data-worker-state>取数中</small></div>
+              </li>
+              <li class="relay-node relay-worker">
+                <span class="relay-sigil sigil-vendor" aria-hidden="true"></span>
+                <div><strong>供应商绩效</strong><small data-worker-state>取数中</small></div>
+              </li>
+              <li class="relay-node relay-worker">
+                <span class="relay-sigil sigil-price" aria-hidden="true"></span>
+                <div><strong>采购单价</strong><small data-worker-state>取数中</small></div>
+              </li>
+            </ul>
+            <div class="relay-node relay-result">
+              <span class="relay-sigil sigil-report" aria-hidden="true"></span>
+              <div><strong>降本建议书</strong><small id="relay-result-state">待汇总</small></div>
+            </div>
+          </div>
+          <div class="board-controls">
+            <div class="relay-steps" role="group" aria-label="切换任务阶段">
+              <button type="button" data-relay-step="assign" aria-pressed="false"><span class="mono" aria-hidden="true">01</span>委派</button>
+              <button type="button" data-relay-step="parallel" aria-pressed="true"><span class="mono" aria-hidden="true">02</span>并行</button>
+              <button type="button" data-relay-step="merge" aria-pressed="false"><span class="mono" aria-hidden="true">03</span>汇总</button>
+              <button type="button" data-relay-step="accept" aria-pressed="false"><span class="mono" aria-hidden="true">04</span>采纳</button>
+            </div>
+            <p class="relay-update" id="relay-update" aria-live="polite">三个岗位分别取数，调研同时推进。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="relay-story" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="relay-section-heading">
+          <h2 id="team-title">团队协作有迹可循</h2>
+          <a class="relay-text-link" href="docs.html#organization">阅读团队指南<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="relay-story-layout">
+          <div class="relay-screen app-frame">
+            <div class="relay-screen-bar"><span class="relay-window-mark" aria-hidden="true"></span><span>协作团队</span></div>
+            <img src="assets/team.webp" width="1400" height="442" alt="IntegerAI 的协作团队界面，展示分阶段协作的售后团队与并行调研的降本团队" loading="lazy" decoding="async">
+          </div>
+          <ol class="relay-story-notes">
+            <li><h3>按角色组队</h3><p>为协调和执行岗位配置各自的智能体、工具与知识。</p></li>
+            <li><h3>选用编排方式</h3><p>按阶段交接，或让多个岗位并行推进。</p></li>
+            <li><h3>由负责人把关</h3><p>在阶段门禁审阅，下载并采纳最终成果。</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="relay-platform" id="platform" aria-labelledby="platform-title">
+      <div class="wrap relay-platform-layout">
+        <div class="relay-platform-title">
+          <h2 id="platform-title">从工作区<br>到企业系统</h2>
+          <p>为智能体配置知识、工具和权限。</p>
+        </div>
+        <div class="relay-directory">
+          <div class="relay-directory-col">
+            <a href="docs.html#workspace"><strong>工作区与对话</strong><span>分析、交付与项目管理</span><b aria-hidden="true">↗</b></a>
+            <a href="docs.html#organization"><strong>智能体与团队</strong><span>自定义角色与组织协作</span><b aria-hidden="true">↗</b></a>
+            <a href="docs.html#knowledge"><strong>知识库与数据源</strong><span>检索文档与连接数据</span><b aria-hidden="true">↗</b></a>
+            <a href="docs.html#schedules"><strong>定时任务</strong><span>安排重复任务与报告</span><b aria-hidden="true">↗</b></a>
+          </div>
+          <div class="relay-directory-col">
+            <a href="docs.html#business"><strong>业务系统中心</strong><span>授权取数、确认写入与审计</span><b aria-hidden="true">↗</b></a>
+            <a href="docs.html#capabilities"><strong>能力中心</strong><span>工具、技能、MCP 与扩展</span><b aria-hidden="true">↗</b></a>
+            <a href="docs.html#deployment"><strong>私有部署</strong><span>自管环境与组织权限</span><b aria-hidden="true">↗</b></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relay-docs" aria-labelledby="relay-docs-title">
+      <div class="wrap relay-docs-layout">
+        <div>
+          <h2 id="relay-docs-title">IntegerAI 文档中心</h2>
+          <p>从第一个任务开始，按角色查阅接入和部署指南。</p>
+        </div>
+        <a class="btn btn-primary" href="docs.html">打开文档中心<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>IntegerAI</span>
+      <a href="index.html">浏览其他原型</a>
+    </div>
+  </footer>
+  <script>
+    const stageCopy = {
+      assign: { state: '岗位已分派', worker: '已分派', result: '待汇总', detail: '协调智能体向三个岗位分派调研任务。' },
+      parallel: { state: '并行执行', worker: '取数中', result: '待汇总', detail: '三个岗位分别取数，调研同时推进。' },
+      merge: { state: '成果已汇总', worker: '已提交', result: '待采纳', detail: '协调智能体把三份回执汇成一份降本建议书。' },
+      accept: { state: '任务已归档', worker: '已提交', result: '已归档', detail: '负责人采纳建议书，任务记录和成果一并归档。' }
+    };
+    const board = document.querySelector('.relay-board');
+    const steps = Array.from(board.querySelectorAll('[data-relay-step]'));
+    const workers = board.querySelectorAll('[data-worker-state]');
+    const boardState = document.getElementById('board-state');
+    const resultState = document.getElementById('relay-result-state');
+    const update = document.getElementById('relay-update');
+
+    for (const step of steps) {
+      step.addEventListener('click', () => {
+        const key = step.dataset.relayStep;
+        const stage = stageCopy[key];
+        board.dataset.stage = key;
+        for (const button of steps) {
+          button.setAttribute('aria-pressed', String(button === step));
+        }
+        for (const worker of workers) {
+          worker.textContent = stage.worker;
+        }
+        boardState.textContent = stage.state;
+        resultState.textContent = stage.result;
+        update.textContent = stage.detail;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+/* ==========================================================================
+   AIWP · Website Design System — token.css
+   v1.0 · 提取自 loopforge.cn 的实测视觉语言，重写为企业级 AI 业务中台语境
+
+   结构：
+     1 原始层 Primitive —— 不做语义判断的色值、尺寸、曲线
+     2 语义层 Semantic  —— 浅色 / 深色两套，组件只消费这一层
+     3 排版层 Type
+     4 空间层 Space / Radius / Border / Shadow / Texture
+     5 动效层 Motion
+     6 组件层 Component —— 与官网章节尺寸绑定的固定值
+
+   用法：
+     <link rel="stylesheet" href="token.css">
+     浅色为默认；<html data-theme="dark"> 切换深色语义层。
+     组件样式请只引用 --bg / --text / --line / --accent-* 等语义令牌，
+     不要在业务 CSS 里直接写原始色值。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 原始层 Primitive
+   -------------------------------------------------------------------------- */
+:root {
+  /* 深空底 —— 首屏、导航、CTA 反色区 */
+  --c-void-900: #0b0e11;
+  --c-void-800: #101725;
+  --c-void-700: #151c28;
+  --c-void-600: #1b2433;
+  --c-void-500: #212c40;
+  --c-void-400: #25324b;
+
+  /* 雾光文本 —— 深底上的正文与元信息 */
+  --c-mist-050: #f1f4fd;
+  --c-mist-200: #dae5ff;
+  --c-mist-300: #aebbd2;
+  --c-mist-400: #93a0b7;
+  --c-mist-500: #8293ae;
+  --c-mist-600: #58667b;
+
+  /* 纸白底 —— 长文阅读区，三级层叠 */
+  --c-paper-000: #fdfdfc;
+  --c-paper-050: #f7f7f6;
+  --c-paper-100: #f3f3f0;
+  --c-paper-200: #efefec;
+
+  /* 墨色文本 —— 浅底上的四级灰阶 */
+  --c-ink-900: #141418;
+  --c-ink-800: #1e1e24;
+  --c-ink-700: #2b2b31;
+  --c-ink-500: #6c6c76;
+  --c-ink-400: #8a8a93;
+  --c-ink-300: #9a9aa3;
+
+  /* 强调蓝 —— 全站唯一彩色，占比不超过 10% */
+  --c-accent-700: #2f45b8;
+  --c-accent-600: #3b54d6;
+  --c-accent-500: #526ce8;
+  --c-accent-400: #7a8ff0;
+  --c-accent-300: #9ab0ff;
+  --c-accent-200: #d5e0ff;
+  --c-accent-100: #e7edff;
+
+  /* 渐变色标 —— 由青入蓝、终于紫，只做文字裁切与小面积按钮底 */
+  --c-cyan-500: #008dcc;
+  --c-violet-500: #8a4ed9;
+  --c-violet-400: #b39af2;
+
+  /* 状态色 */
+  --c-ok-500: #3bb273;
+  --c-ok-100: #e8f4ee;
+  --c-warn-500: #b7791f;
+  --c-warn-300: #ffd33d;
+  --c-warn-100: #fdf4e4;
+  --c-danger-600: #c15161;
+  --c-danger-500: #dc5967;
+  --c-danger-100: #fbecee;
+}
+
+/* --------------------------------------------------------------------------
+   2 语义层 Semantic · 浅色（默认）
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 表面 */
+  --bg: var(--c-paper-050);
+  --bg-raised: var(--c-paper-000);
+  --bg-deep: var(--c-paper-200);
+  --bg-sunken: var(--c-paper-100);
+  --bg-invert: var(--c-void-900);
+  --bg-invert-raised: var(--c-void-700);
+
+  /* 文字 */
+  --text: var(--c-ink-900);
+  --text-body: var(--c-ink-700);
+  --text-muted: var(--c-ink-500);
+  --text-faint: var(--c-ink-300);
+  --text-on-invert: var(--c-mist-050);
+  --text-on-invert-muted: var(--c-mist-300);
+  --text-on-invert-faint: var(--c-mist-500);
+
+  /* 描边 */
+  --line: rgba(20, 20, 30, 0.08);
+  --line-strong: rgba(20, 20, 30, 0.16);
+  --line-on-invert: rgba(255, 255, 255, 0.14);
+  --line-on-invert-strong: rgba(255, 255, 255, 0.26);
+
+  /* 强调 */
+  --accent: var(--c-accent-500);
+  --accent-text: var(--c-accent-600); /* 浅底上可作正文级蓝字，≥4.5:1 */
+  --accent-soft: var(--c-accent-100);
+  --accent-on-invert: var(--c-accent-300);
+  --grad: linear-gradient(100deg, #008dcc, #526ce8 50%, #8a4ed9);
+  --grad-cta: linear-gradient(112deg, #526ce8, #7760dc);
+
+  /* 状态 */
+  --ok: var(--c-ok-500);
+  --warn: var(--c-warn-500);
+  --danger: var(--c-danger-600);
+
+  /* 阴影（浅底可见，深底自动失效） */
+  --shadow-1: 0 1px 1px rgba(20, 20, 30, 0.05), 0 2px 3px rgba(20, 20, 30, 0.04),
+    0 6px 12px rgba(20, 20, 30, 0.05);
+  --shadow-2: 0 1px 1px rgba(20, 20, 30, 0.04), 0 3px 5px rgba(20, 20, 30, 0.05),
+    0 12px 20px rgba(20, 20, 30, 0.06), 0 32px 48px rgba(20, 20, 30, 0.07);
+  --shadow-ring: 0 0 0 1px rgba(20, 20, 30, 0.07);
+
+  /* 纹理：点阵舞台 / 颗粒噪点 */
+  --tex-dot-color: rgba(20, 20, 30, 0.09);
+  --tex-grain-opacity: 0.045;
+}
+
+/* --------------------------------------------------------------------------
+   2 语义层 Semantic · 深色
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: var(--c-void-900);
+  --bg-raised: var(--c-void-800);
+  --bg-deep: var(--c-void-700);
+  --bg-sunken: var(--c-void-800);
+  --bg-invert: var(--c-paper-050);
+  --bg-invert-raised: var(--c-paper-000);
+
+  --text: var(--c-mist-050);
+  --text-body: var(--c-mist-200);
+  --text-muted: var(--c-mist-300);
+  --text-faint: var(--c-mist-500);
+  --text-on-invert: var(--c-ink-900);
+  --text-on-invert-muted: var(--c-ink-700);
+  --text-on-invert-faint: var(--c-ink-500);
+
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --line-on-invert: rgba(20, 20, 30, 0.1);
+  --line-on-invert-strong: rgba(20, 20, 30, 0.18);
+
+  --accent: var(--c-accent-400);
+  --accent-text: var(--c-accent-300);
+  --accent-soft: rgba(82, 108, 232, 0.14);
+  --accent-on-invert: var(--c-accent-600);
+  --grad: linear-gradient(100deg, #3fa9e0, #8095f2 50%, #a68ae6);
+  --grad-cta: linear-gradient(112deg, #526ce8, #7760dc);
+
+  --ok: #4ecf8b;
+  --warn: var(--c-warn-300);
+  --danger: #ff7a86;
+
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-ring: 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  --tex-dot-color: rgba(255, 255, 255, 0.07);
+  --tex-grain-opacity: 0.03;
+}
+
+/* --------------------------------------------------------------------------
+   3 排版层 Type
+   中文走苹方 / 思源黑，拉丁走 Inter Tight，元信息走等宽
+   -------------------------------------------------------------------------- */
+:root {
+  --font-zh: "PingFang SC", "Noto Sans SC", "Source Han Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --font-sans: "Inter Tight", var(--font-zh);
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+    monospace;
+
+  /* 字阶：1.25 倍率，全站 7 档 */
+  --fs-display: clamp(2.75rem, 5.2vw, 5.125rem); /* 44 → 82 */
+  --fs-h1: clamp(2rem, 3.2vw, 3.25rem); /* 32 → 52 */
+  --fs-h2: clamp(1.75rem, 2.6vw, 2.625rem); /* 28 → 42 */
+  --fs-h3: 1.75rem; /* 28 */
+  --fs-h4: 1.25rem; /* 20 */
+  --fs-lead: 1.125rem; /* 18 */
+  --fs-body: 1rem; /* 16 */
+  --fs-small: 0.875rem; /* 14 */
+  --fs-caption: 0.75rem; /* 12 */
+
+  /* 行高：中文 ≥1.3 用于标题，≥1.7 用于正文 */
+  --lh-display: 1.3;
+  --lh-h1: 1.24;
+  --lh-h2: 1.28;
+  --lh-heading: 1.35;
+  --lh-body: 1.7;
+  --lh-tight: 1.5;
+
+  /* 字距：大标题收紧，全大写等宽放宽 */
+  --ls-display: -0.035em;
+  --ls-heading: -0.02em;
+  --ls-body: 0;
+  --ls-kicker: 0.06em;
+  --ls-caps: 0.08em;
+
+  /* 字重：只保留三级 + 一个极细标题档 */
+  --fw-light: 300; /* 中文大标题 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-display: 440; /* 可变字重，首屏主标题 */
+
+  --measure: 62ch; /* 正文最佳行长 */
+  --measure-narrow: 46ch;
+}
+
+/* --------------------------------------------------------------------------
+   4 空间层 Space / Radius / Border / Shadow / Texture
+   -------------------------------------------------------------------------- */
+:root {
+  /* 间距：8px 基准，4px 半步 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+  --space-36: 144px;
+
+  /* 圆角：4px 用于按钮与输入，12–14px 用于承载界面的窗口 */
+  --r-2: 2px;
+  --r-4: 4px;
+  --r-6: 6px;
+  --r-8: 8px;
+  --r-12: 12px;
+  --r-14: 14px;
+  --r-pill: 999px;
+
+  /* 描边：一律 1px，不叠加发光边 */
+  --bw: 1px;
+
+  /* 纹理 */
+  --tex-dot: radial-gradient(var(--tex-dot-color) 1px, transparent 1px);
+  --tex-dot-size: 20px 20px;
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* 焦点环：深底浅底各自成立 */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --focus-ring-invert: 0 0 0 2px var(--bg-invert),
+    0 0 0 4px var(--c-accent-300);
+}
+
+/* --------------------------------------------------------------------------
+   5 动效层 Motion
+   -------------------------------------------------------------------------- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* 入场主曲线 */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* 缓入缓出 */
+  --ease-spring: cubic-bezier(0.34, 1.5, 0.64, 1); /* 弹入，仅小元素 */
+
+  --dur-1: 120ms; /* 按压 */
+  --dur-2: 180ms; /* 颜色 */
+  --dur-3: 220ms; /* Hover 抬升 */
+  --dur-4: 300ms; /* 位移、箭头 */
+  --dur-5: 450ms; /* 淡入 */
+  --dur-6: 700ms; /* 位移入场 */
+  --dur-7: 900ms; /* 逐行上推 */
+
+  --stagger-1: 40ms;
+  --stagger-2: 60ms;
+  --reveal-y: 10px;
+  --reveal-scale: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+    --dur-4: 1ms;
+    --dur-5: 1ms;
+    --dur-6: 1ms;
+    --dur-7: 1ms;
+    --reveal-y: 0px;
+    --reveal-scale: 1;
+    --stagger-1: 0ms;
+    --stagger-2: 0ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6 组件层 Component
+   -------------------------------------------------------------------------- */
+:root {
+  /* 容器与栅格 */
+  --container: 1240px;
+  --container-wide: 1536px;
+  --gutter: 48px;
+  --gutter-sm: 24px;
+  --grid-cols: 12;
+  --grid-gap: 24px;
+
+  /* 章节节奏 */
+  --section-gap: 170px;
+  --section-gap-md: 120px;
+  --section-gap-sm: 88px;
+
+  /* 导航 */
+  --nav-h: 80px;
+  --nav-h-compact: 64px;
+
+  /* 按钮 */
+  --btn-h: 52px;
+  --btn-h-md: 46px;
+  --btn-h-sm: 42px;
+  --btn-pad-x: 23px;
+  --btn-radius: var(--r-4);
+  --btn-font: var(--fw-medium) var(--fs-small) / 1 var(--font-sans);
+
+  /* 卡片与窗口 */
+  --card-radius: var(--r-12);
+  --window-radius: var(--r-12);
+  --window-bar-h: 36px;
+  --stage-radius: var(--r-14);
+  --stage-pad: 44px;
+
+  /* 列表行 */
+  --row-pad-y: 26px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --section-gap: 120px;
+    --stage-pad: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: var(--gutter-sm);
+    --section-gap: 88px;
+    --nav-h: 64px;
+    --stage-pad: 24px;
+    --card-radius: 10px;
+    --window-radius: 10px;
+  }
+}

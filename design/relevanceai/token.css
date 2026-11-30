@@ -1,0 +1,138 @@
+/* AIWP Website Design System · 1.0
+   取证入口与选择器见 DESIGN.md。原始值为官网公开声明；AIWP 语义映射、
+   中文字阶、控件尺寸、轻投影与样本展示梯度为建议值。无重置、无外部依赖。 */
+:root {
+  /* 原始色 · 实取 */
+  --ink: #0d001a;
+  --violet: #685fff;
+  --violet-deep: #4d40ec;
+  --violet-ink: #321ad5;
+  --lilac: #c3c0ff;
+  --lilac-soft: #e2dfff;
+  --mist: #f5f3ff;
+  --paper: #ffffff;
+  --paper-alt: #f9f9fb;
+  --night: #1a1450;
+
+  /* 语义层 · 建议。深色面使用 on-dark，不沿用浅底次文字。 */
+  --color-canvas: var(--paper);
+  --color-surface: var(--paper);
+  --color-inset: var(--paper-alt);
+  --color-text: var(--ink);
+  --color-muted: #635f71;
+  --color-on-dark: var(--paper);
+  --color-on-dark-muted: #e1dfff;
+  --color-action: var(--violet-deep);
+  --color-action-hover: var(--violet-ink);
+  --color-selected: var(--mist);
+  --color-focus: var(--violet-deep);
+  --color-focus-inverse: var(--paper);
+  --color-border: rgba(13, 0, 26, .12);
+  --color-rule: rgba(13, 0, 26, .08);
+  --color-border-strong: #7b768a;
+  --color-disabled-bg: #ecebf0;
+  --color-disabled-fg: #605c67;
+  --color-success: #226a4e;
+  --color-success-bg: #e9f6f0;
+
+  /* 原站主题梯度与描边 · 实取 */
+  --gradient-night: linear-gradient(180deg, #120c3c 0%, #1f1868 55%, #33289a 100%);
+  --gradient-soft: linear-gradient(180deg, #f5f3ff 0%, #e8e5ff 100%);
+  --gradient-hero: linear-gradient(180deg, #1a1450, #2f2592, #4d40ec 40%, #8682ff, #b9b4ff 76%, #dcd9ff 90%, #f2efff);
+  --shadow-hairline: inset 0 0 0 1px rgba(13,0,26,.1);
+  --shadow-lift: 0 40px 80px -30px rgba(10,6,40,.7);
+  /* 样本册封面与浮层 · 建议 */
+  --gradient-cover: radial-gradient(ellipse at 90% 125%, #a59dff 0, transparent 54%), linear-gradient(110deg,#1b1247 0%,#2a1b69 39%,#4e3bb4 70%,#7768df 100%);
+  --shadow-panel: 0 12px 36px -16px rgba(26,20,80,.24);
+  --shadow-popover: 0 24px 64px -20px rgba(26,20,80,.32);
+
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --text-display: clamp(2.5rem, 4.8vw, 4rem);
+  --text-h2: clamp(1.75rem, 3.25vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --text-lead: clamp(1rem, 1.6vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: .875rem;
+  --text-label: .75rem;
+  --weight-read: 400;
+  --weight-medium: 550;
+  --weight-title: 600;
+  --leading-display: 1.32;
+  --leading-title: 1.35;
+  --leading-body: 1.75;
+  --leading-label: 1.5;
+  --tracking-cjk: 0;
+  --tracking-caps: .08em;
+  --tracking-display-latin: -.035em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-22: 88px;
+  --space-32: 128px;
+  --container-max: 1200px;
+  --gutter: var(--space-10);
+  --section-gap: var(--space-32);
+  --reading-width: 66ch;
+  --grid-gap: var(--space-6);
+  --sample-gap: var(--space-12);
+  --header-height: 76px;
+  --touch-target: 44px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* 菜单 160/200ms、导航表面 240ms、证言标签 300ms 为可定位声明。
+     退出时间、样本入场、错峰与曲线为 AIWP 建议。 */
+  --duration-instant: 0ms;
+  --duration-hover: 160ms;
+  --duration-enter: 200ms;
+  --duration-exit: 120ms;
+  --duration-chrome: 240ms;
+  --duration-state: 300ms;
+  --duration-reveal: 360ms;
+  --delay-stagger: 40ms;
+  --ease-enter: cubic-bezier(.22,.75,.24,1);
+  --ease-exit: cubic-bezier(.4,0,1,1);
+  --ease-state: ease-in-out;
+  --shift-menu: 4px;
+  --shift-enter: 8px;
+}
+@media (max-width: 1099px) {
+  :root { --header-height: 64px; }
+}
+@media (max-width: 767px) {
+  :root {
+    --gutter: var(--space-5);
+    --section-gap: var(--space-22);
+    --grid-gap: var(--space-4);
+    --sample-gap: var(--space-10);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-hover: 0ms;
+    --duration-enter: 0ms;
+    --duration-exit: 0ms;
+    --duration-chrome: 0ms;
+    --duration-state: 0ms;
+    --duration-reveal: 0ms;
+    --delay-stagger: 0ms;
+    --shift-menu: 0px;
+    --shift-enter: 0px;
+  }
+}

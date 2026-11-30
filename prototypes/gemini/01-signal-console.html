@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sd-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var saved = params.get("theme") || localStorage.getItem("integerai-proto-theme") || "dark";
+        if (saved !== "light" && saved !== "dark") saved = "dark";
+        document.documentElement.dataset.sdTheme = saved;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = saved;
+      } catch (e) {}
+    })();
+  </script>
+  <title>IntegerAI — 方案 A：精密信号台（精简视觉版）</title>
+  <meta name="description" content="IntegerAI 企业级私有化智能工作平台：对话协作、受控业务写入与多岗位智能组织。">
+  <link rel="stylesheet" href="../shared-tokens.css">
+  <style>
+    .wrap {
+      width: min(1200px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: color-mix(in oklab, var(--sd-bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sd-border-soft);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 16px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 14px;
+      color: var(--sd-muted);
+    }
+    .nav-links a {
+      transition: color var(--dur-fast) var(--ease-sd);
+    }
+    .nav-links a:hover {
+      color: var(--sd-fg);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--r-sm);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-sd), border-color var(--dur-fast) var(--ease-sd), transform var(--dur-fast) var(--ease-sd);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-lg { height: 44px; padding: 0 22px; font-size: 15px; }
+    .btn-primary { background: var(--sd-btn-primary-bg); color: var(--sd-btn-primary-fg); }
+    .btn-primary:hover { background: var(--sd-btn-primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--sd-surface); border-color: var(--sd-border); color: var(--sd-fg); }
+    .btn-secondary:hover { border-color: var(--sd-border-strong); background: var(--sd-surface-warm); transform: translateY(-1px); }
+    .btn-icon { width: 36px; height: 36px; padding: 0; background: var(--sd-surface); border-color: var(--sd-border); color: var(--sd-muted); }
+    .btn-icon:hover { color: var(--sd-fg); }
+
+    /* Screen 1: Ultra-clean Hero + Full-width Real Product Canvas */
+    .hero {
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--sd-border-soft);
+      position: relative;
+      background-image:
+        linear-gradient(to right, color-mix(in oklab, var(--sd-border-soft) 45%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in oklab, var(--sd-border-soft) 45%, transparent) 1px, transparent 1px);
+      background-size: 96px 96px;
+      background-position: top center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 75% 58% at 50% 0%, transparent 18%, var(--sd-bg) 82%);
+      pointer-events: none;
+    }
+    .hero > .wrap {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-top {
+      max-width: 860px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.1vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--sd-muted);
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Full-width Visual Product Window (NO text sidebar squeezing image) */
+    .stage-frame {
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-xl);
+      background: var(--sd-surface);
+      box-shadow: var(--sd-elev-frame);
+      overflow: hidden;
+    }
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--sd-border-soft);
+      background: var(--sd-surface-warm);
+      flex-wrap: wrap;
+    }
+    .scene-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .scene-tab {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sd-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all var(--dur-fast) var(--ease-sd);
+    }
+    .scene-tab:hover { color: var(--sd-fg); }
+    .scene-tab[aria-selected="true"] {
+      color: var(--sd-fg);
+      background: var(--sd-surface);
+      border-color: var(--sd-border);
+    }
+    .tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sd-border-strong);
+    }
+    .scene-tab[aria-selected="true"] .tab-dot {
+      background: var(--sd-accent);
+    }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--sd-border);
+    }
+    .stage-pill.warn { color: var(--sd-warn); background: var(--sd-warn-soft); border-color: color-mix(in oklab, var(--sd-warn) 32%, transparent); }
+    .stage-pill.ok { color: var(--sd-success); background: var(--sd-success-soft); border-color: color-mix(in oklab, var(--sd-success) 32%, transparent); }
+    .stage-pill.info { color: var(--sd-accent); background: var(--sd-accent-soft); border-color: color-mix(in oklab, var(--sd-accent) 32%, transparent); }
+    .stage-canvas {
+      background: #0a0c0f;
+      aspect-ratio: 16 / 9.2;
+      max-height: 620px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .stage-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      transition: transform 420ms var(--ease-sd);
+    }
+    .stage-canvas:hover img {
+      transform: scale(1.012);
+    }
+
+    /* Sections */
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--sd-border-soft);
+    }
+    .sec-title {
+      font-size: clamp(26px, 2.8vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      text-wrap: balance;
+      margin-bottom: 36px;
+    }
+    .sec-title span {
+      color: var(--sd-muted);
+      font-weight: 400;
+    }
+
+    /* Screen 2: 2x2 Visual Bento Cards (35% short copy, 65% pure visual diagram / micro-UI) */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .b-card {
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-xl);
+      background: var(--sd-surface);
+      padding: 28px 28px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+      min-height: 390px;
+    }
+    .b-copy h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .b-copy p {
+      font-size: 14.5px;
+      color: var(--sd-muted);
+    }
+    .b-panel {
+      flex: 1;
+      min-height: 240px;
+      border-top-left-radius: var(--r-lg);
+      border-top-right-radius: var(--r-lg);
+      border: 1px solid var(--sd-border-soft);
+      border-bottom: 0;
+      background: var(--sd-bg);
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated SVG Signal Diagrams */
+    .dg-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 220px;
+      display: block;
+    }
+    .dg-line {
+      stroke: var(--sd-border);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .dg-pulse {
+      stroke: var(--sd-accent);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 18 140;
+      animation: dg-flow 3.2s linear infinite;
+    }
+    .dg-pulse.d2 { animation-delay: -1.05s; }
+    .dg-pulse.d3 { animation-delay: -2.1s; }
+    .dg-pulse.ok { stroke: var(--sd-success); }
+    @keyframes dg-flow {
+      from { stroke-dashoffset: 158; }
+      to { stroke-dashoffset: 0; }
+    }
+    .dg-node {
+      fill: var(--sd-surface);
+      stroke: var(--sd-border);
+      stroke-width: 1;
+    }
+    .dg-core {
+      fill: var(--sd-surface-warm);
+      stroke: var(--sd-accent);
+      stroke-width: 1.5;
+    }
+    .dg-txt {
+      fill: var(--sd-fg);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    .dg-meta {
+      fill: var(--sd-meta);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    /* Micro-UI Fragments inside Bento Cards */
+    .micro-ui {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+      align-self: end;
+    }
+    .micro-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--sd-border-soft);
+      background: var(--sd-surface);
+      font-size: 13px;
+    }
+    .micro-chip {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--sd-border);
+      color: var(--sd-muted);
+      white-space: nowrap;
+    }
+    .micro-chip.ok { color: var(--sd-success); background: var(--sd-success-soft); border-color: transparent; }
+    .micro-chip.accent { color: var(--sd-accent); background: var(--sd-accent-soft); border-color: transparent; }
+    .micro-chip.warn { color: var(--sd-warn); background: var(--sd-warn-soft); border-color: transparent; }
+
+    .diff-box {
+      width: 100%;
+      border: 1px solid var(--sd-border-soft);
+      border-radius: var(--r-md);
+      background: var(--sd-surface);
+      overflow: hidden;
+      font-size: 12px;
+      align-self: end;
+    }
+    .diff-head {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--sd-border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--sd-muted);
+    }
+    .diff-line {
+      padding: 7px 14px;
+      border-left: 2px solid var(--sd-success);
+      background: var(--sd-success-soft);
+      color: var(--sd-fg);
+    }
+    .diff-line + .diff-line {
+      border-top: 1px solid var(--sd-border-soft);
+    }
+    .budget-bar {
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--sd-border-soft);
+    }
+    .budget-track {
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: var(--sd-bg);
+      overflow: hidden;
+    }
+    .budget-fill {
+      width: 42%;
+      height: 100%;
+      background: var(--sd-accent);
+      border-radius: var(--r-pill);
+    }
+
+    /* Screen 3: Interactive 4-Node Signal Rail (Replaces 7 paragraphs of text!) */
+    .rail-box {
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-xl);
+      background: var(--sd-surface);
+      padding: 36px 32px;
+    }
+    .rail-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .rail-node {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--sd-border);
+      background: var(--sd-bg);
+      cursor: pointer;
+      display: grid;
+      gap: 10px;
+      transition: border-color var(--dur-fast), transform var(--dur-fast), background-color var(--dur-fast);
+    }
+    .rail-node:hover {
+      border-color: var(--sd-border-strong);
+      transform: translateY(-2px);
+    }
+    .rail-node[aria-selected="true"] {
+      border-color: var(--sd-accent);
+      background: var(--sd-surface-warm);
+    }
+    .rail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--sd-meta);
+    }
+    .rail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .rail-node h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .rail-code {
+      font-size: 11.5px;
+      color: var(--sd-muted);
+    }
+    .rail-detail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 20px;
+      border-radius: var(--r-md);
+      background: var(--sd-bg);
+      border: 1px solid var(--sd-border-soft);
+      font-size: 14.5px;
+      color: var(--sd-fg-2);
+      flex-wrap: wrap;
+    }
+    .rail-guard {
+      font-size: 12.5px;
+      color: var(--sd-fg);
+      padding: 4px 10px;
+      border-radius: var(--r-xs);
+      background: var(--sd-surface-warm);
+      border: 1px solid var(--sd-border);
+      white-space: nowrap;
+    }
+
+    /* Screen 4: Clean 1-Line Docs Strip + Footer */
+    .docs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .doc-link {
+      padding: 22px 20px;
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-lg);
+      background: var(--sd-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform var(--dur-fast) var(--ease-sd), border-color var(--dur-fast);
+    }
+    .doc-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--sd-accent);
+    }
+    .doc-link strong {
+      font-size: 16px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .doc-link span {
+      font-size: 13.5px;
+      color: var(--sd-muted);
+    }
+    .doc-link .go {
+      font-size: 13px;
+      color: var(--sd-fg);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--sd-meta);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .bento { grid-template-columns: minmax(0, 1fr); }
+      .rail-steps, .docs-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav-links { display: none; }
+      .rail-steps, .docs-strip { grid-template-columns: minmax(0, 1fr); }
+      .rail-box { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/integerai.svg" alt="IntegerAI" width="24" height="24">
+        <span>IntegerAI</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#modules">平台能力</a>
+        <a href="#governance">写入红线</a>
+        <a href="#docs">使用文档</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-icon" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a class="btn btn-primary" href="#docs">阅读文档</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-enter>
+      <div class="wrap">
+        <div class="hero-top">
+          <h1>企业 AI 工作台，每一步都可接管</h1>
+          <p class="hero-sub">单企业私有化部署 · 业务系统受控写入 · 多岗位智能组织</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#docs">查看操作文档</a>
+            <a class="btn btn-secondary btn-lg" href="#governance">了解安全闭环</a>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-bar">
+            <div class="scene-tabs" role="tablist" aria-label="真实界面切换">
+              <button class="scene-tab" role="tab" aria-selected="true" data-scene="frozen"><span class="tab-dot"></span>写前冻结确认</button>
+              <button class="scene-tab" role="tab" aria-selected="false" data-scene="gate"><span class="tab-dot"></span>阶段门禁审阅</button>
+              <button class="scene-tab" role="tab" aria-selected="false" data-scene="parallel"><span class="tab-dot"></span>三岗并行汇总</button>
+              <button class="scene-tab" role="tab" aria-selected="false" data-scene="approval"><span class="tab-dot"></span>跨人分级审批</button>
+            </div>
+            <span class="stage-pill warn mono" id="stage-pill">等待确认 · 源端 0 写入</span>
+          </div>
+          <div class="stage-canvas">
+            <img id="stage-img" src="assets/chat-frozen-proposal.png" alt="IntegerAI 写前冻结确认界面">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="wrap">
+        <h2 class="sec-title">四块拼图，<span>连起个人工作台与企业系统。</span></h2>
+
+        <div class="bento">
+          <!-- Card 1: Hub-and-Spoke SVG Diagram -->
+          <article class="b-card">
+            <div class="b-copy">
+              <h3>业务系统直连</h3>
+              <p>标准协议接入存量系统，完整继承员工数据权限。</p>
+            </div>
+            <div class="b-panel">
+              <svg class="dg-svg" viewBox="0 0 500 220" role="img" aria-label="业务系统接入协议与网关连接图">
+                <path class="dg-line" d="M 110 56 H 196 Q 214 56 214 74 V 110" />
+                <path class="dg-line" d="M 110 164 H 196 Q 214 164 214 146 V 110" />
+                <path class="dg-line" d="M 286 110 V 74 Q 286 56 304 56 H 390" />
+                <path class="dg-line" d="M 286 110 V 146 Q 286 164 304 164 H 390" />
+                <path class="dg-pulse" d="M 110 56 H 196 Q 214 56 214 74 V 110" />
+                <path class="dg-pulse d2" d="M 110 164 H 196 Q 214 164 214 146 V 110" />
+                <path class="dg-pulse d3 ok" d="M 286 110 V 74 Q 286 56 304 56 H 390" />
+                <path class="dg-pulse ok" d="M 286 110 V 146 Q 286 164 304 164 H 390" />
+
+                <rect class="dg-node" x="20" y="34" width="110" height="44" rx="10" />
+                <text class="dg-txt" x="75" y="51">OpenAPI</text>
+                <text class="dg-meta" x="75" y="67">选择性导入</text>
+
+                <rect class="dg-node" x="20" y="142" width="110" height="44" rx="10" />
+                <text class="dg-txt" x="75" y="159">HTTP MCP</text>
+                <text class="dg-meta" x="75" y="175">OAuth PKCE</text>
+
+                <rect class="dg-core" x="184" y="82" width="132" height="56" rx="12" />
+                <text class="dg-txt" x="250" y="104">IntegerAI 网关</text>
+                <text class="dg-meta" x="250" y="122">鉴权 · 审计 · 幂等</text>
+
+                <rect class="dg-node" x="370" y="34" width="110" height="44" rx="10" />
+                <text class="dg-txt" x="425" y="51">手工 REST</text>
+                <text class="dg-meta" x="425" y="67">每用户凭据</text>
+
+                <rect class="dg-node" x="370" y="142" width="110" height="44" rx="10" />
+                <text class="dg-txt" x="425" y="159">冻结提案</text>
+                <text class="dg-meta" x="425" y="175">跨人审批</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 2: 3-Lane Parallel Fan-In SVG Diagram -->
+          <article class="b-card">
+            <div class="b-copy">
+              <h3>智能组织多岗协同</h3>
+              <p>串行门禁可返工，多岗并行自动汇合单一交付物。</p>
+            </div>
+            <div class="b-panel">
+              <svg class="dg-svg" viewBox="0 0 500 220" role="img" aria-label="三岗位并行调研并汇总为单一交付物示意图">
+                <path class="dg-line" d="M 106 110 H 146 Q 160 110 160 96 V 54 Q 160 40 174 40 H 316 Q 332 40 332 54 V 96 Q 332 110 348 110 H 374" />
+                <path class="dg-line" d="M 106 110 H 374" />
+                <path class="dg-line" d="M 106 110 H 146 Q 160 110 160 124 V 166 Q 160 180 174 180 H 316 Q 332 180 332 166 V 124 Q 332 110 348 110 H 374" />
+
+                <path class="dg-pulse" d="M 106 110 H 146 Q 160 110 160 96 V 54 Q 160 40 174 40 H 316 Q 332 40 332 54 V 96 Q 332 110 348 110 H 374" />
+                <path class="dg-pulse d2" d="M 106 110 H 374" />
+                <path class="dg-pulse d3 ok" d="M 106 110 H 146 Q 160 110 160 124 V 166 Q 160 180 174 180 H 316 Q 332 180 332 166 V 124 Q 332 110 348 110 H 374" />
+
+                <rect class="dg-node" x="14" y="88" width="92" height="44" rx="10" />
+                <text class="dg-txt" x="60" y="110">发起任务</text>
+
+                <rect class="dg-node" x="184" y="20" width="120" height="40" rx="8" />
+                <text class="dg-txt" x="244" y="40">售后定损岗</text>
+
+                <rect class="dg-node" x="184" y="90" width="120" height="40" rx="8" />
+                <text class="dg-txt" x="244" y="110">供应商风控岗</text>
+
+                <rect class="dg-node" x="184" y="160" width="120" height="40" rx="8" />
+                <text class="dg-txt" x="244" y="180">采购单价岗</text>
+
+                <rect class="dg-core" x="372" y="84" width="114" height="52" rx="10" />
+                <text class="dg-txt" x="429" y="104">单一建议书</text>
+                <text class="dg-meta" x="429" y="121">0 写入 · 已验收</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 3: Micro-UI Knowledge Citations & Data Agent -->
+          <article class="b-card">
+            <div class="b-copy">
+              <h3>知识溯源与经营分析</h3>
+              <p>制度回答带条款引用，数据库查询只读受控。</p>
+            </div>
+            <div class="b-panel" style="align-items:end;">
+              <div class="micro-ui">
+                <div class="micro-row">
+                  <span>《客户工单 SLA 手册》· P1 响应 15 分钟</span>
+                  <span class="micro-chip accent mono">引用 §3.2</span>
+                </div>
+                <div class="micro-row">
+                  <span>机密供应商黑名单库</span>
+                  <span class="micro-chip warn mono">按成员隔离</span>
+                </div>
+                <div class="micro-row mono" style="font-size:12px;">
+                  <span>SELECT sku, avg_price FROM po_history</span>
+                  <span class="micro-chip ok">READ ONLY</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Micro-UI Org Skill Evolution & Token Budget -->
+          <article class="b-card">
+            <div class="b-copy">
+              <h3>复盘提炼与预算管控</h3>
+              <p>返工经验经体检锁版沉淀，Token 额度超限自动熔断。</p>
+            </div>
+            <div class="b-panel" style="align-items:end;">
+              <div class="diff-box mono">
+                <div class="diff-head">
+                  <span>readonly-vendor-comparison/SKILL.md</span>
+                  <span class="micro-chip ok">0 blocker · v5</span>
+                </div>
+                <div class="diff-line">+ 按同一 SKU + months=6 各查一次，禁止重复取数</div>
+                <div class="diff-line">+ 源端无 MOQ 字段时统一标注“源端未提供”</div>
+                <div class="budget-bar">
+                  <div style="display:flex;justify-content:space-between;color:var(--sd-meta);font-size:11.5px;">
+                    <span>任务预算快照</span>
+                    <span>691k / 10M tokens</span>
+                  </div>
+                  <div class="budget-track"><div class="budget-fill"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="governance">
+      <div class="wrap">
+        <h2 class="sec-title">写操作四步闭环，<span>绝不静默落库。</span></h2>
+
+        <div class="rail-box">
+          <div class="rail-steps" role="tablist" aria-label="写入安全四步闭环">
+            <button class="rail-node" role="tab" aria-selected="true" data-step="0">
+              <div class="rail-top mono"><span>01</span><span class="rail-dot" style="background:var(--sd-accent);"></span></div>
+              <h3>按人授权读取</h3>
+              <span class="rail-code mono">OAuth PKCE</span>
+            </button>
+            <button class="rail-node" role="tab" aria-selected="false" data-step="1">
+              <div class="rail-top mono"><span>02</span><span class="rail-dot" style="background:var(--sd-warn);"></span></div>
+              <h3>冻结提案确认</h3>
+              <span class="rail-code mono">upstream_called=false</span>
+            </button>
+            <button class="rail-node" role="tab" aria-selected="false" data-step="2">
+              <div class="rail-top mono"><span>03</span><span class="rail-dot" style="background:var(--sd-warn);"></span></div>
+              <h3>跨人分级审批</h3>
+              <span class="rail-code mono">409 禁止自审</span>
+            </button>
+            <button class="rail-node" role="tab" aria-selected="false" data-step="3">
+              <div class="rail-top mono"><span>04</span><span class="rail-dot" style="background:var(--sd-success);"></span></div>
+              <h3>幂等回执续跑</h3>
+              <span class="rail-code mono">do_not_retry=true</span>
+            </button>
+          </div>
+          <div class="rail-detail">
+            <span id="rail-text">每用户独立完成 OAuth 授权或凭据绑定，AI 仅能读取该员工在源端可见的业务数据范围。</span>
+            <span class="rail-guard mono" id="rail-guard">数据隔离 · 网关与源端双重校验</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs" style="border-bottom:0;">
+      <div class="wrap">
+        <h2 class="sec-title">操作文档，<span>按角色直接进入。</span></h2>
+        <div class="docs-strip">
+          <a class="doc-link" href="#docs">
+            <div>
+              <strong>快速上手</strong>
+              <span>首次登录与首个业务闭环</span>
+            </div>
+            <span class="go mono"><span>01</span><span>→</span></span>
+          </a>
+          <a class="doc-link" href="#docs">
+            <div>
+              <strong>员工工作台</strong>
+              <span>对话、知识溯源与确认审批</span>
+            </div>
+            <span class="go mono"><span>02</span><span>→</span></span>
+          </a>
+          <a class="doc-link" href="#docs">
+            <div>
+              <strong>业务中心与 /org</strong>
+              <span>系统接入、门禁与 Skill 进化</span>
+            </div>
+            <span class="go mono"><span>03</span><span>→</span></span>
+          </a>
+          <a class="doc-link" href="#docs">
+            <div>
+              <strong>部署与实战剧本</strong>
+              <span>私有运维与真实案例库</span>
+            </div>
+            <span class="go mono"><span>04</span><span>→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="mono">IntegerAI · Prototype A v2 (Minimal Signal Console)</span>
+      <span>StaffDeck Signal Desk · Astro + Starlight</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var SCENES = {
+        frozen: { img: "assets/chat-frozen-proposal.png", alt: "IntegerAI 写前冻结确认界面", pill: "等待确认 · 源端 0 写入", cls: "stage-pill warn mono" },
+        gate: { img: "assets/org-stage-gate.png", alt: "IntegerAI 阶段门禁审阅界面", pill: "阶段门禁 · 支持定向返工", cls: "stage-pill warn mono" },
+        parallel: { img: "assets/org-parallel-delivery.png", alt: "IntegerAI 三岗并行汇总界面", pill: "三岗并行 · 全线只读零写入", cls: "stage-pill info mono" },
+        approval: { img: "assets/business-cross-approval.png", alt: "IntegerAI 跨人分级审批界面", pill: "跨人审批 · 批准后幂等落库", cls: "stage-pill ok mono" }
+      };
+
+      var stageImg = document.getElementById("stage-img");
+      var stagePill = document.getElementById("stage-pill");
+      var tabs = document.querySelectorAll(".scene-tab");
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          var s = SCENES[t.dataset.scene];
+          if (!s) return;
+          tabs.forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+          stageImg.src = s.img;
+          stageImg.alt = s.alt;
+          stagePill.textContent = s.pill;
+          stagePill.className = s.cls;
+        });
+      });
+
+      var RAIL = [
+        ["每用户独立完成 OAuth 授权或凭据绑定，AI 仅能读取该员工在源端可见的业务数据范围。", "数据隔离 · 网关与源端双重校验"],
+        ["写操作自动冻结入参与 ETag 版本并暂停执行，未经发起人确认前上游零请求、零落库。", "If-Match 412 · 防静默覆盖"],
+        ["命中金额阈值自动路由至主管待审批队列，严格阻断发起人自审，支持留痕驳回改参。", "旧提案 409 · 防重放攻击"],
+        ["携带唯一幂等键单条落库并核验单号后自动续跑；超时自动转人工对账，禁止重复下单。", "单条幂等 · PO-2026-9001"]
+      ];
+      var railBtns = document.querySelectorAll(".rail-node");
+      var railText = document.getElementById("rail-text");
+      var railGuard = document.getElementById("rail-guard");
+      railBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = Number(btn.dataset.step);
+          railBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+          railText.textContent = RAIL[idx][0];
+          railGuard.textContent = RAIL[idx][1];
+        });
+      });
+
+      function applyTheme(next) {
+        document.documentElement.dataset.sdTheme = next;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = next;
+        var icon = document.getElementById("theme-icon");
+        if (icon) icon.textContent = next === "dark" ? "☀" : "☾";
+        try { localStorage.setItem("integerai-proto-theme", next); } catch (e) {}
+      }
+      applyTheme(document.documentElement.dataset.sdTheme || "dark");
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        applyTheme(document.documentElement.dataset.sdTheme === "light" ? "dark" : "light");
+      });
+      window.addEventListener("message", function (ev) {
+        if (ev.data && ev.data.type === "set-theme" && (ev.data.theme === "dark" || ev.data.theme === "light")) {
+          applyTheme(ev.data.theme);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

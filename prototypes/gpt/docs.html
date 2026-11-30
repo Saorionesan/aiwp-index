@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-sd-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script src="theme.js"></script>
+  <meta name="description" content="IntegerAI 文档中心，查找快速上手、工作台、业务接入、二次开发和部署说明。">
+  <title>文档中心 · IntegerAI</title>
+  <link rel="icon" href="assets/integerai.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared-tokens.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="preview.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="assets/integerai.svg" width="25" height="25" alt="">IntegerAI</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页方案</a>
+        <a href="docs.html" aria-current="page">文档中心</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到浅色主题"></button>
+        <a class="btn btn-outline btn-short" href="https://124.223.65.238/workspace">进入工作台 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-page wrap">
+    <div class="preview-heading" data-enter>
+      <h1>文档中心</h1>
+      <p>使用工作台、连接业务系统、部署 IntegerAI。</p>
+      <form class="doc-search" role="search" action="docs.html" method="get">
+        <label for="query" class="visually-hidden">搜索文档</label>
+        <input id="query" name="q" type="search" placeholder="搜索文档，例如「审批」" autocomplete="off">
+        <button class="btn btn-primary" type="submit">搜索</button>
+      </form>
+      <p id="search-status" class="search-status" role="status"></p>
+    </div>
+
+    <div class="manual-layout">
+      <nav class="manual-nav" aria-label="文档目录">
+        <a href="#quick-start">快速上手</a>
+        <a href="#workspace">工作台与项目</a>
+        <a href="#organization">智能体与组织协作</a>
+        <a href="#knowledge">知识库与数据源</a>
+        <a href="#business">业务系统中心</a>
+        <a href="#audit">业务活动与审计</a>
+        <a href="#schedules">定时任务</a>
+        <a href="#capabilities">能力中心</a>
+        <a href="#configuration">模型与成员</a>
+        <a href="#deployment">私有部署与运维</a>
+      </nav>
+      <div class="manual-articles">
+        <article id="quick-start" data-keywords="入门 登录 新手 开始">
+          <h2>快速上手</h2>
+          <p>登录企业工作台，新建对话。说清目标、参考资料和期待的交付物。可以先上传一份文件，让智能体提取要点并整理成一份摘要。</p>
+        </article>
+        <article id="workspace" data-keywords="对话 文件 成果 下载 交付">
+          <h2>工作台与项目</h2>
+          <p>在对话中使用模型、文件和可用工具。把相关对话与资料归入同一项目，在任务结束后预览或下载成果。</p>
+        </article>
+        <article id="organization" data-keywords="Agent 团队 多智能体 流水线 阶段审批">
+          <h2>智能体与组织协作</h2>
+          <p>为智能体设定角色、模型和能力范围。为团队定义成员分工、阶段与交付物，按任务需要并行处理或分阶段推进。</p>
+        </article>
+        <article id="knowledge" data-keywords="知识中心 RAG 检索 引用 SQL 数据库">
+          <h2>知识库与数据源</h2>
+          <p>选择当前账号可访问的知识库，让智能体检索资料，并在回答中查看引用。配置可用数据源后，可在授权范围内查询结构化数据。</p>
+        </article>
+        <article id="business" data-keywords="系统连接 REST HTTP OpenAPI MCP OAuth 审批 接口">
+          <h2>业务系统中心</h2>
+          <p>配置 REST 或远程 HTTP MCP 连接，可从 OpenAPI 选取接口，核对版本和权限后发布为业务能力。写入单条记录前，发起人需要确认提案，策略要求时再走审批。</p>
+        </article>
+        <article id="audit" data-keywords="确认 审批 回执 核验 写入 记录">
+          <h2>业务活动与审计</h2>
+          <p>通过业务活动查看确认、审批与执行状态。遇到结果待核验时，先查原操作的源系统结果和回执。</p>
+          <details class="manual-example">
+            <summary>查看审批实景</summary>
+            <img src="assets/approval.webp" alt="业务中心的审批弹窗，包含提案信息和审批操作" width="579" height="876" loading="lazy">
+          </details>
+        </article>
+        <article id="schedules" data-keywords="定时任务 调度 周期 报告 Cron">
+          <h2>定时任务</h2>
+          <p>选择运行频率，在定时任务页查看、暂停或恢复任务。定时业务报告按所有者的授权范围读取数据，交付给任务所有者。</p>
+        </article>
+        <article id="capabilities" data-keywords="Skill Skills Tool 扩展 插件 MCP 接入">
+          <h2>能力中心</h2>
+          <p>浏览已配置的技能、工具和 MCP 集成。管理员可管理扩展插件的部署状态，让获准的能力在相应场景供智能体调用。</p>
+        </article>
+        <article id="configuration" data-keywords="模型供应商 组织权限 部门 用户 管理员">
+          <h2>模型与成员</h2>
+          <p>配置模型连接和可用模型。使用成员、组织和角色设置管理共享资源与操作权限。</p>
+        </article>
+        <article id="deployment" data-keywords="Docker Compose Gateway Nginx SQLite PostgreSQL 运维">
+          <h2>私有部署与运维</h2>
+          <p>本地开发使用 <code>make config</code>、<code>make install</code> 和 <code>make dev</code>。企业部署由运维人员配置 Gateway、前端、数据库和 Sandbox，并检查入口与服务健康状态。</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html"><img src="assets/integerai.svg" width="25" height="25" alt="">IntegerAI</a>
+      <nav aria-label="页脚导航"><a href="index.html">首页方案</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

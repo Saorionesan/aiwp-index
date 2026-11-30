@@ -1,0 +1,353 @@
+/* ==========================================================================
+   AIWP Website Design System — Design Tokens
+   --------------------------------------------------------------------------
+   来源：linear.app 官网视觉语言提取（2026-11 渲染采样），与业务内容无关。
+   分层：1 原始值 → 2 语义 → 3 组件
+   用法：<link rel="stylesheet" href="./token.css">
+         <html data-theme="dark">      默认
+         <html data-theme="light">     亮色
+         <html data-brand="aiwp">      切到 AIWP 品牌色板（可叠加主题）
+   约定：组件只引用第 2、3 层；第 1 层仅供本文件内部派生。
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ══ 1 原始值 ══════════════════════════════════════════════════════ */
+
+  /* 1.1 中性色阶：以暗底为基准向两端延伸 */
+  --c-neutral-1000: #050506;
+  --c-neutral-950:  #08090a;
+  --c-neutral-900:  #0d0e10;
+  --c-neutral-850:  #121316;
+  --c-neutral-800:  #17181b;
+  --c-neutral-700:  #1d1f23;
+  --c-neutral-600:  #26282c;
+  --c-neutral-500:  #32353a;
+  --c-neutral-400:  #62666d;
+  --c-neutral-300:  #8a8f98;
+  --c-neutral-200:  #b4b9c0;
+  --c-neutral-100:  #d6d9dd;
+  --c-neutral-50:   #f7f8f8;
+  --c-white:        #ffffff;
+
+  /* 1.2 强调与状态 */
+  --c-indigo-700:   #3f49ad;
+  --c-indigo-600:   #4f5ac9;
+  --c-indigo-500:   #5e6ad2;   /* 品牌强调，整页面积占比 < 2% */
+  --c-indigo-400:   #6f7ae0;
+  --c-indigo-300:   #828fff;   /* 暗底上唯一可用于正文级链接的强调色 */
+  --c-violet-500:   #7a5af8;   /* 仅进入光晕渐变 */
+  --c-cyan-500:     #26b5ce;   /* 仅进入光晕渐变 */
+  --c-green-500:    #4cb782;
+  --c-amber-500:    #f2c94c;
+  --c-red-500:      #eb5757;
+
+  /* ══ 2 语义层 ══════════════════════════════════════════════════════ */
+
+  /* 2.1 背景：五级表面，靠明度与描边拉开层级，不靠阴影 */
+  --color-canvas:         var(--c-neutral-950);   /* 页面底 */
+  --color-canvas-inset:   var(--c-neutral-1000);  /* 展示台 / 代码块底 */
+  --color-surface-1:      var(--c-neutral-900);   /* 常规卡片 */
+  --color-surface-2:      var(--c-neutral-850);   /* 抬升卡片 / 输入框 */
+  --color-surface-3:      var(--c-neutral-800);   /* 浮层 / 下拉 */
+  --color-surface-hover:  var(--c-neutral-700);
+  --color-surface-active: var(--c-neutral-600);
+  --color-scrim:          rgba(5, 5, 6, 0.72);
+
+  /* 2.2 描边：三级，全部 1px */
+  --color-border-weak:    #1a1c1f;   /* 区块分隔 */
+  --color-border:         #23252a;   /* 默认描边 */
+  --color-border-strong:  #32353a;   /* 输入框 / 次级按钮 */
+  --color-border-inverse: rgba(255, 255, 255, 0.08);
+
+  /* 2.3 文字：四级，对比度见 DESIGN.md */
+  --color-text-primary:   var(--c-neutral-50);    /* 18.6:1 */
+  --color-text-secondary: var(--c-neutral-200);   /* 10.1:1 */
+  --color-text-tertiary:  var(--c-neutral-300);   /* 6.1:1 */
+  --color-text-faint:     var(--c-neutral-400);   /* 3.5:1，仅大字号 / 装饰 */
+  --color-text-inverse:   var(--c-neutral-900);
+
+  /* 2.4 强调与状态 */
+  --color-accent:         var(--c-indigo-500);
+  --color-accent-hover:   var(--c-indigo-400);
+  --color-accent-active:  var(--c-indigo-600);
+  --color-accent-text:    var(--c-indigo-300);
+  --color-accent-subtle:  color-mix(in srgb, var(--c-indigo-500) 14%, transparent);
+  --color-focus:          var(--c-indigo-300);
+  --color-success:        var(--c-green-500);
+  --color-warning:        var(--c-amber-500);
+  --color-danger:         var(--c-red-500);
+
+  /* 2.5 字体族 */
+  --font-sans: "Inter", "Inter Variable", -apple-system, BlinkMacSystemFont,
+               "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+               Menlo, "Cascadia Mono", monospace;
+
+  /* 2.6 字重：取可变字体的四个停靠点 */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 560;
+  --fw-bold:     590;
+
+  /* 2.7 字号 */
+  --text-display-xl: clamp(2.25rem, 1.45rem + 3.6vw, 4rem);    /* 36 → 64 */
+  --text-display-lg: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);   /* 30 → 48 */
+  --text-display-md: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);   /* 26 → 36 */
+  --text-title-lg:   1.5rem;      /* 24 */
+  --text-title-md:   1.25rem;     /* 20 */
+  --text-body-lg:    1.125rem;    /* 18 */
+  --text-body:       1rem;        /* 16 */
+  --text-body-sm:    0.875rem;    /* 14 */
+  --text-label:      0.8125rem;   /* 13 */
+  --text-caption:    0.75rem;     /* 12 */
+
+  /* 2.8 行高 */
+  --leading-display: 1.04;
+  --leading-snug:    1.12;
+  --leading-title:   1.3;
+  --leading-body:    1.6;
+  --leading-tight:   1.45;
+
+  /* 2.9 字距：字号越大越收紧 */
+  --tracking-display-xl: -0.035em;
+  --tracking-display-lg: -0.03em;
+  --tracking-display-md: -0.025em;
+  --tracking-title:      -0.015em;
+  --tracking-body:       -0.006em;
+  --tracking-label:      0.01em;
+  --tracking-caption:    0.06em;
+
+  /* 2.10 间距：4px 基数，8px 节奏 */
+  --space-0:  0;
+  --space-1:  0.25rem;   /*  4 */
+  --space-2:  0.5rem;    /*  8 */
+  --space-3:  0.75rem;   /* 12 */
+  --space-4:  1rem;      /* 16 */
+  --space-5:  1.5rem;    /* 24 */
+  --space-6:  2rem;      /* 32 */
+  --space-7:  2.5rem;    /* 40 */
+  --space-8:  3rem;      /* 48 */
+  --space-9:  4rem;      /* 64 */
+  --space-10: 5rem;      /* 80 */
+  --space-11: 6rem;      /* 96 */
+  --space-12: 8rem;      /* 128 */
+  --space-13: 10rem;     /* 160 */
+
+  /* 2.11 容器与栅格 */
+  --container-narrow: 720px;
+  --container-page:   1120px;
+  --container-wide:   1280px;
+  --gutter:           1.5rem;   /* 24 */
+  --gutter-mobile:    1.25rem;  /* 20 */
+  --grid-columns:     12;
+  --grid-gap:         var(--space-5);
+  --header-height:    64px;
+  --section-pad-y:    var(--space-12);  /* 桌面区块上下留白 128 */
+
+  /* 2.12 圆角 */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 999px;
+
+  /* 2.13 描边与阴影：阴影只给浮层，静态层级用描边 */
+  --border-width: 1px;
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md:     0 4px 12px -2px rgba(0, 0, 0, 0.50);
+  --shadow-lg:     0 12px 32px -8px rgba(0, 0, 0, 0.60);
+  --shadow-window: 0 32px 80px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--color-border-inverse);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* 2.14 光效配方：只在 Hero 与 CTA 出现，不铺满整页 */
+  --glow-hero:    radial-gradient(58% 52% at 50% 0%, color-mix(in srgb, var(--c-indigo-500) 26%, transparent), transparent 72%);
+  --glow-corner:  radial-gradient(40% 40% at 82% 8%, color-mix(in srgb, var(--c-cyan-500) 14%, transparent), transparent 70%);
+  --glow-cta:     radial-gradient(52% 100% at 50% 120%, color-mix(in srgb, var(--c-indigo-400) 30%, transparent), transparent 70%);
+  --gradient-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 62%);
+  --gradient-hairline: linear-gradient(90deg, transparent, var(--color-border-strong) 22%, var(--color-border-strong) 78%, transparent);
+  --pattern-grid: linear-gradient(to right, var(--color-border-weak) 1px, transparent 1px),
+                  linear-gradient(to bottom, var(--color-border-weak) 1px, transparent 1px);
+
+  /* 2.15 动效 */
+  --dur-instant: 90ms;
+  --dur-fast:    120ms;   /* 颜色 / 描边反馈 */
+  --dur-base:    180ms;   /* hover / press */
+  --dur-slow:    260ms;   /* 小面板开合 */
+  --dur-slower:  380ms;   /* 区块入场 */
+  --dur-hero:    560ms;   /* Hero 编排总时长 */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.28, 0.64, 1);
+  --stagger-step: 40ms;
+  --reveal-distance: 14px;
+
+  /* 2.16 层级 */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-header:  100;
+  --z-overlay: 200;
+  --z-dialog:  300;
+  --z-toast:   400;
+
+  /* ══ 3 组件层 ══════════════════════════════════════════════════════ */
+
+  --btn-height-sm:  32px;
+  --btn-height-md:  36px;
+  --btn-height-lg:  44px;
+  --btn-pad-x:      var(--space-4);
+  --btn-pad-x-lg:   var(--space-5);
+  --btn-radius:     var(--radius-md);
+  --btn-font:       var(--text-label);
+  --btn-fw:         var(--fw-medium);
+
+  --btn-primary-bg:       var(--color-accent);
+  --btn-primary-bg-hover: var(--color-accent-hover);
+  --btn-primary-fg:       var(--c-white);
+  --btn-secondary-bg:       color-mix(in srgb, var(--c-white) 5%, transparent);
+  --btn-secondary-bg-hover: color-mix(in srgb, var(--c-white) 9%, transparent);
+  --btn-secondary-border:   var(--color-border-strong);
+  --btn-ghost-fg:           var(--color-text-secondary);
+
+  --card-bg:     var(--color-surface-1);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-pad:    var(--space-6);
+
+  --input-height: 36px;
+  --input-bg:     var(--color-surface-2);
+  --input-border: var(--color-border-strong);
+
+  --chip-height: 24px;
+  --chip-radius: var(--radius-full);
+  --chip-pad-x:  var(--space-3);
+
+  --fig-label-fg: var(--color-text-faint);
+  --hairline:     1px solid var(--color-border);
+}
+
+/* ══ 亮色主题 ═════════════════════════════════════════════════════════
+   不是暗色的反相，而是独立校对的一套明度关系。
+   ==================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-canvas:         #ffffff;
+  --color-canvas-inset:   #f7f8f8;
+  --color-surface-1:      #ffffff;
+  --color-surface-2:      #f7f8f8;
+  --color-surface-3:      #ffffff;
+  --color-surface-hover:  #f0f1f3;
+  --color-surface-active: #e6e8ec;
+  --color-scrim:          rgba(13, 14, 16, 0.40);
+
+  --color-border-weak:    #efeff1;
+  --color-border:         #e3e4e8;
+  --color-border-strong:  #d0d2d8;
+  --color-border-inverse: rgba(13, 14, 16, 0.08);
+
+  --color-text-primary:   #0d0e10;   /* 19.2:1 */
+  --color-text-secondary: #3f4248;   /* 10.1:1 */
+  --color-text-tertiary:  #5c6066;   /*  6.3:1 */
+  --color-text-faint:     #85888f;   /*  3.6:1，仅大字号 */
+  --color-text-inverse:   #ffffff;
+
+  --color-accent:         #5e6ad2;
+  --color-accent-hover:   #4f5ac9;
+  --color-accent-active:  #3f49ad;
+  --color-accent-text:    #4a55c0;   /*  6.3:1 */
+  --color-focus:          #4a55c0;
+
+  --btn-primary-fg:         #ffffff;
+  --btn-secondary-bg:       #ffffff;
+  --btn-secondary-bg-hover: #f0f1f3;
+  --btn-secondary-border:   #d0d2d8;
+
+  --shadow-sm:     0 1px 2px rgba(13, 14, 16, 0.06);
+  --shadow-md:     0 4px 12px -2px rgba(13, 14, 16, 0.10);
+  --shadow-lg:     0 12px 32px -8px rgba(13, 14, 16, 0.14);
+  --shadow-window: 0 32px 80px -24px rgba(13, 14, 16, 0.22), 0 0 0 1px rgba(13, 14, 16, 0.06);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --glow-hero:   radial-gradient(58% 52% at 50% 0%, rgba(94, 106, 210, 0.14), transparent 72%);
+  --glow-corner: radial-gradient(40% 40% at 82% 8%, rgba(38, 181, 206, 0.10), transparent 70%);
+  --glow-cta:    radial-gradient(52% 100% at 50% 120%, rgba(94, 106, 210, 0.16), transparent 70%);
+  --gradient-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 62%);
+}
+
+/* ══ AIWP 品牌覆写 ════════════════════════════════════════════════════
+   与主题正交：可写在 <html data-theme="dark" data-brand="aiwp"> 上。
+   色值全部取自 AIWP 已登记的 7 色，派生色用 color-mix 生成。
+   ==================================================================== */
+:root[data-brand="aiwp"] {
+  --color-canvas:         #201d1d;
+  --color-canvas-inset:   #1a1818;
+  --color-surface-1:      #201d1d;
+  --color-surface-2:      #302c2c;
+  --color-surface-3:      #302c2c;
+  --color-surface-hover:  color-mix(in srgb, #302c2c 82%, #fdfcfc);
+  --color-surface-active: color-mix(in srgb, #302c2c 70%, #fdfcfc);
+
+  --color-border-weak:    color-mix(in srgb, #646262 42%, #201d1d);
+  --color-border:         #646262;
+  --color-border-strong:  color-mix(in srgb, #646262 76%, #fdfcfc);
+
+  --color-text-primary:   #fdfcfc;
+  --color-text-secondary: #cfcbcb;
+  --color-text-tertiary:  #9a9898;
+  --color-text-faint:     color-mix(in srgb, #9a9898 72%, #201d1d);
+
+  --color-accent:         #007aff;
+  --color-accent-hover:   color-mix(in srgb, #007aff 84%, #fdfcfc);
+  --color-accent-active:  color-mix(in srgb, #007aff 86%, #201d1d);
+  --color-accent-text:    color-mix(in srgb, #007aff 68%, #fdfcfc);
+  --color-focus:          color-mix(in srgb, #007aff 62%, #fdfcfc);
+  --color-success:        #30d158;
+  --color-danger:         #ff3b30;
+
+  --font-sans: "SFMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "SFMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --glow-hero:   radial-gradient(58% 52% at 50% 0%, rgba(0, 122, 255, 0.20), transparent 72%);
+  --glow-corner: radial-gradient(40% 40% at 82% 8%, rgba(48, 209, 88, 0.10), transparent 70%);
+}
+
+/* ══ 基础应用层（可选） ═══════════════════════════════════════════════
+   只做三件 token 无法表达的事：字体平滑、选区、焦点环。
+   ==================================================================== */
+:where(html) {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 34%, transparent);
+  color: var(--color-text-primary);
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* ══ 动效降级 ═════════════════════════════════════════════════════════
+   在 token 层把时长归零，组件代码无需改动即可整体静音。
+   ==================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-fast:    1ms;
+    --dur-base:    1ms;
+    --dur-slow:    1ms;
+    --dur-slower:  1ms;
+    --dur-hero:    1ms;
+    --stagger-step: 0ms;
+    --reveal-distance: 0px;
+  }
+}

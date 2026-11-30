@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>IntegerAI · 自主执行，全程可见</title>
+<meta name="description" content="IntegerAI 让智能体在既有业务系统里完成真实任务：阶段化执行，提案冻结，人工确认，幂等回执。">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/base.css">
+<script>
+  try { var t = localStorage.getItem('aiwp-home-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  /* ---- nav -------------------------------------------------------------- */
+  .nav { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid transparent; transition: border-color var(--motion-base) var(--ease-standard), background var(--motion-base) var(--ease-standard); }
+  .nav[data-stuck] { border-bottom-color: var(--border-soft); background: color-mix(in oklab, var(--bg) 86%, transparent); backdrop-filter: saturate(140%) blur(12px); }
+  .nav__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; }
+  .nav__links { display: flex; gap: 26px; justify-self: center; }
+  .nav__link { font-size: 13.5px; color: var(--muted); transition: color var(--motion-fast) var(--ease-standard); }
+  .nav__link:hover { color: var(--fg); }
+  .nav__act { display: flex; gap: 10px; align-items: center; justify-self: end; }
+
+  /* ---- hero ------------------------------------------------------------- */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border-soft); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--fg) 13%, transparent) 1px, transparent 0);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 32%, #000 0%, transparent 78%);
+            mask-image: radial-gradient(ellipse 62% 58% at 50% 32%, #000 0%, transparent 78%);
+    opacity: .5;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 46% at 50% 0%, color-mix(in oklab, var(--warn) 4%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .hero__in {
+    position: relative; z-index: 1;
+    display: grid; grid-template-rows: 1fr auto;
+    min-height: calc(100svh - 64px);
+    padding-top: 8vh; padding-bottom: 40px;
+  }
+  .hero__top { display: grid; place-content: center; text-align: center; padding-block: 24px; }
+  h1 {
+    font-size: clamp(38px, 6.4vw, 88px);
+    line-height: 1.02; letter-spacing: -0.04em; font-weight: 650;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  .hero__sub {
+    margin: 26px auto 0; max-width: 46ch;
+    color: var(--fg-2); font-size: 16.5px; line-height: 1.7; word-break: keep-all;
+  }
+  .hero__act { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 9px; margin: 0 auto 26px;
+    padding: 5px 12px 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: color-mix(in oklab, var(--surface) 70%, transparent);
+    font-size: 12px; color: var(--muted);
+  }
+  .hero__badge .pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero__badge .pulse::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%;
+    border: 1px solid var(--accent); opacity: 0; animation: ring 2.6s var(--aiwp-ease-out) infinite;
+  }
+  @keyframes ring { 0% { opacity: .8; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.25); } }
+
+  /* ---- trace rail: the page's signal motif ------------------------------- */
+  .trace { margin-top: 5vh; padding-top: 4px; }
+  .trace__rail { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .trace__rail::before {
+    content: ""; position: absolute; top: 4px; left: 0; right: 20%; height: 1px;
+    background: var(--border);
+  }
+  .trace__pulse {
+    position: absolute; top: 1px; left: 0; width: 7px; height: 7px; margin-left: 9%;
+    border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 16%, transparent);
+    animation: travel 9s var(--ease-standard) infinite;
+  }
+  @keyframes travel {
+    0% { left: 0%; opacity: 0; }
+    8% { opacity: 1; }
+    88% { left: 74%; opacity: 1; }
+    100% { left: 80%; opacity: 0; }
+  }
+  .trace__n { padding-top: 22px; display: grid; gap: 5px; }
+  .trace__n::before {
+    content: ""; position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--aiwp-border-strong, var(--border));
+  }
+  .trace__n:nth-child(2)::before { left: 0; }
+  .trace__n.done::before { background: var(--accent); border-color: var(--accent); }
+  .trace__t { font-size: 13px; color: var(--fg); }
+  .trace__d { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .05em; color: var(--meta); }
+  .trace__rail > .trace__n { position: relative; }
+
+  /* ---- sections --------------------------------------------------------- */
+  .sec { padding-block: 104px; border-bottom: 1px solid var(--border-soft); }
+  .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+  .kicker::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+  h2 { font-size: clamp(27px, 3.1vw, 40px); line-height: 1.16; letter-spacing: -0.03em; max-width: 20ch; word-break: keep-all; }
+  .sub { margin-top: 16px; color: var(--muted); font-size: 15px; max-width: 48ch; word-break: keep-all; }
+
+  /* console frame */
+  .console { margin-top: 48px; }
+  .frame {
+    position: relative; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    background: var(--surface); box-shadow: 0 1px 0 color-mix(in oklab, var(--fg) 6%, transparent), var(--aiwp-shadow-soft);
+  }
+  .frame img { width: 100%; height: auto; }
+  .frame__top {
+    display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px;
+    border-bottom: 1px solid var(--border-soft);
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--meta);
+  }
+  .frame__top .grow { flex: 1; }
+  .frame__top .ok { color: var(--success); display: inline-flex; align-items: center; gap: 6px; }
+  .frame__top .ok::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+
+  /* module bento */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+  .cell {
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px;
+    padding: 22px; min-height: 210px;
+    border: 1px solid var(--border-soft); border-radius: 14px;
+    background: color-mix(in oklab, var(--surface) 55%, transparent);
+    transition: transform var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+  }
+  .cell:hover { transform: translateY(-2px); border-color: var(--aiwp-border-strong, var(--border)); background: var(--surface); }
+  .cell__i { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--meta); }
+  .cell__n { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+  .cell__d { font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .cell__g { display: flex; align-items: flex-end; gap: 4px; height: 34px; opacity: .85; }
+  .cell__g i { flex: 1; border-radius: 2px 2px 0 0; background: var(--aiwp-chart-track); }
+  .cell__g i:nth-child(3) { background: color-mix(in oklab, var(--accent) 42%, var(--surface)); }
+  .cell__g.rows { flex-direction: column; align-items: stretch; justify-content: center; gap: 5px; height: auto; }
+  .cell__g.rows i { height: 3px; border-radius: 3px; flex: none; }
+  .cell__g.dots { gap: 6px; align-items: center; justify-content: flex-start; }
+  .cell__g.dots i { flex: none; width: 6px; height: 6px; border-radius: 50%; }
+  .cell__g.lines { gap: 8px; align-items: center; }
+  .cell__g.lines i { height: 1px; border-radius: 0; }
+
+  /* docs band */
+  .docs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 40px; border-top: 1px solid var(--border-soft); }
+  .doc { display: grid; gap: 8px; padding: 26px 24px 26px 0; border-right: 1px solid var(--border-soft); }
+  .doc:last-child { border-right: 0; }
+  .doc + .doc { padding-left: 24px; }
+  .doc__k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+  .doc__t { font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+  .doc__t svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; color: var(--meta); transition: transform var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard); }
+  .doc:hover .doc__t svg { transform: translateX(3px); color: var(--accent); }
+  .doc__d { font-size: 13px; color: var(--muted); }
+
+  /* close */
+  .close { padding-block: 120px; text-align: center; }
+  .close h2 { max-width: 24ch; margin: 0 auto; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; text-wrap: balance; }
+  .close .act { margin-top: 34px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  footer { padding-block: 48px 40px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 12px; color: var(--meta); }
+  .foot__links { display: flex; gap: 22px; }
+  .foot__links a { color: var(--meta); font-size: 12.5px; }
+  .foot__links a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trace__pulse, .hero__badge .pulse::after { animation: none; }
+    .trace__pulse { display: none; }
+  }
+
+  @media (max-width: 960px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .sec { padding-block: 72px; }
+    .hero__in { min-height: 0; padding-top: 56px; }
+    .trace { margin-top: 56px; }
+  }
+  @media (max-width: 760px) {
+    .nav__links { display: none; }
+    .docs { grid-template-columns: 1fr; }
+    .doc { border-right: 0; border-bottom: 1px solid var(--border-soft); padding: 22px 0 !important; }
+    .doc:last-child { border-bottom: 0; }
+    .trace__rail { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .trace__n .trace__d { display: none; }
+    .trace__t { font-size: 10.5px; }
+    .hero__top { padding-block: 8px 16px; }
+  }
+  @media (max-width: 600px) {
+    .bento { grid-template-columns: 1fr; }
+    .cell { min-height: 0; }
+    .cell__g { height: 22px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="IntegerAI 首页">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="var(--mark-tile)"></rect>
+        <rect x="12" y="7.5" width="4" height="13" rx="2" fill="var(--mark-ink)"></rect>
+        <rect x="6.6" y="6.6" width="3" height="3" rx="0.9" fill="var(--mark-dim)"></rect>
+        <rect x="18.4" y="6.6" width="3" height="3" rx="0.9" fill="var(--accent)"></rect>
+        <rect x="6.6" y="18.4" width="3" height="3" rx="0.9" fill="var(--mark-dim)"></rect>
+        <rect x="18.4" y="18.4" width="3" height="3" rx="0.9" fill="var(--mark-dim)"></rect>
+      </svg>
+      <span class="brand__name">IntegerAI</span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a class="nav__link" href="#run">一次运行</a>
+      <a class="nav__link" href="#modules">模块</a>
+      <a class="nav__link" href="#docs">文档</a>
+      <a class="nav__link" href="#start">部署</a>
+    </nav>
+    <div class="nav__act">
+      <button class="tgl" type="button" data-theme-toggle aria-label="切换深浅主题">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5Z"></path></svg>
+      </button>
+      <a class="btn btn--primary" href="#start">进入工作台</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__in">
+      <div class="hero__top">
+        <p class="hero__badge" data-enter style="--d:0"><span class="pulse" aria-hidden="true"></span>运行样本 · 采购补货写入</p>
+        <h1 data-enter style="--d:1">自主执行，全程可见。</h1>
+        <p class="hero__sub" data-enter style="--d:2">智能体在 ERP、CRM 与工单系统里读、算、写。每个阶段留下产物，每次写入留下提案与回执。</p>
+        <div class="hero__act" data-enter style="--d:3">
+          <a class="btn btn--primary" href="#start">进入工作台
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn btn--quiet" href="#run">看一次完整运行</a>
+        </div>
+      </div>
+
+      <div class="trace" data-enter style="--d:4">
+        <div class="trace__rail" role="img" aria-label="运行链路：提案已冻结、本人确认、经理审批、系统执行、回执核验">
+          <span class="trace__pulse" aria-hidden="true"></span>
+          <div class="trace__n done"><span class="trace__t">提案已冻结</span><span class="trace__d">13:58 · 5 字段</span></div>
+          <div class="trace__n done"><span class="trace__t">本人确认</span><span class="trace__d">14:02 · 采购</span></div>
+          <div class="trace__n done"><span class="trace__t">经理审批</span><span class="trace__d">14:06 · 超额</span></div>
+          <div class="trace__n done"><span class="trace__t">系统执行</span><span class="trace__d">14:06 · 201</span></div>
+          <div class="trace__n"><span class="trace__t">回执核验</span><span class="trace__d">14:07 · 待比对</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="run">
+    <div class="wrap">
+      <p class="kicker">一次运行</p>
+      <h2>从提问到交付，同一条链路</h2>
+      <p class="sub">产物、依据与用量都在会话里，不必切到另一个后台去找。</p>
+      <figure class="console frame" style="margin:0">
+        <div class="frame__top">
+          <span>会话 · 采购补货</span><span class="grow"></span><span class="ok">已核验</span>
+        </div>
+        <img src="assets/shots/answer.png" width="1480" height="1050"
+             alt="IntegerAI 会话界面：助手给出的补货单结果表格、已编辑文件提示，以及底部的任务输入框。">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="modules">
+    <div class="wrap">
+      <p class="kicker">模块</p>
+      <h2>六个模块，一套权限</h2>
+      <p class="sub">身份、范围与审计贯穿全部模块，不需要为每个系统再建一套。</p>
+      <div class="bento">
+        <a class="cell" href="#run">
+          <span class="cell__i">01 / SYSTEMS</span>
+          <span class="cell__n">业务系统中心</span>
+          <span class="cell__d">接入 ERP、CRM、工单与自建系统，读与写发布为能力。</span>
+          <span class="cell__g" aria-hidden="true"><i style="height:40%"></i><i style="height:64%"></i><i style="height:88%"></i><i style="height:56%"></i><i style="height:72%"></i></span>
+        </a>
+        <a class="cell" href="#run">
+          <span class="cell__i">02 / AGENTS</span>
+          <span class="cell__n">智能体与协作</span>
+          <span class="cell__d">多角色分工推进，阶段之间可以停下等人。</span>
+          <span class="cell__g rows" aria-hidden="true"><i style="width:82%"></i><i style="width:56%"></i><i style="width:68%;background:color-mix(in oklab,var(--accent) 42%,var(--surface))"></i><i style="width:38%"></i></span>
+        </a>
+        <a class="cell" href="#run">
+          <span class="cell__i">03 / WRITE</span>
+          <span class="cell__n">受控写入</span>
+          <span class="cell__d">冻结提案、条件审批、幂等执行与回执比对。</span>
+          <span class="cell__g dots" aria-hidden="true"><i></i><i></i><i></i><i style="background:var(--accent)"></i><i></i><i></i><i></i></span>
+        </a>
+        <a class="cell" href="#run">
+          <span class="cell__i">04 / KNOWLEDGE</span>
+          <span class="cell__n">知识与数据</span>
+          <span class="cell__d">知识库、数据源与连接器，答案可回溯到来源。</span>
+          <span class="cell__g lines" aria-hidden="true"><i></i><i style="background:color-mix(in oklab,var(--accent) 30%,var(--surface))"></i><i></i></span>
+        </a>
+        <a class="cell" href="#run">
+          <span class="cell__i">05 / SCHEDULE</span>
+          <span class="cell__n">定时任务</span>
+          <span class="cell__d">按班次与周期运行，报告落盘并可复跑。</span>
+          <span class="cell__g" aria-hidden="true"><i style="height:30%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:30%"></i></span>
+        </a>
+        <a class="cell" href="#run">
+          <span class="cell__i">06 / TRACE</span>
+          <span class="cell__n">执行记录</span>
+          <span class="cell__d">事件、用量与产物按运行归档，随时复盘。</span>
+          <span class="cell__g rows" aria-hidden="true"><i style="width:64%"></i><i style="width:88%"></i><i style="width:46%"></i><i style="width:72%"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="docs">
+    <div class="wrap">
+      <p class="kicker">文档</p>
+      <h2>上线、接入与扩展</h2>
+      <p class="sub">私有化部署在自有网络内，权限与审批按企业既有制度落地。</p>
+      <div class="docs">
+        <a class="doc" href="#">
+          <span class="doc__k">Deploy</span>
+          <span class="doc__t">部署与初始化<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+          <span class="doc__d">容器编排、模型供应商、首个工作区</span>
+        </a>
+        <a class="doc" href="#">
+          <span class="doc__k">Connect</span>
+          <span class="doc__t">系统接入<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+          <span class="doc__d">REST、OpenAPI 导入与远程 MCP</span>
+        </a>
+        <a class="doc" href="#">
+          <span class="doc__k">Build</span>
+          <span class="doc__t">扩展开发<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+          <span class="doc__d">技能、工具、中间件与事件观察者</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec close" id="start" style="border-bottom:0">
+    <div class="wrap">
+      <h2>把下一个流程，交给会执行的人。</h2>
+      <div class="act">
+        <a class="btn btn--primary" href="#">进入工作台
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="btn btn--quiet" href="#">预约演示</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="IntegerAI 首页">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="var(--mark-tile)"></rect>
+        <rect x="12" y="7.5" width="4" height="13" rx="2" fill="var(--mark-ink)"></rect>
+        <rect x="6.6" y="6.6" width="3" height="3" rx="0.9" fill="var(--mark-dim)"></rect>
+        <rect x="18.4" y="6.6" width="3" height="3" rx="0.9" fill="var(--accent)"></rect>
+        <rect x="6.6" y="18.4" width="3" height="3" rx="0.9" fill="var(--mark-dim)"></rect>
+        <rect x="18.4" y="18.4" width="3" height="3" rx="0.9" fill="var(--mark-dim)"></rect>
+      </svg>
+      <span class="brand__name">IntegerAI</span>
+    </a>
+    <nav class="foot__links" aria-label="页脚">
+      <a href="#modules">模块</a><a href="#docs">文档</a><a href="#docs">更新日志</a><a href="#start">联系我们</a>
+    </nav>
+    <span>© 2026 IntegerAI</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('[data-theme-toggle]');
+    var dark = function () { return (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'; };
+    if (btn) {
+      var label = function () { btn.setAttribute('aria-label', dark() ? '切换到浅色主题' : '切换到深色主题'); };
+      btn.addEventListener('click', function () {
+        var next = dark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('aiwp-home-theme', next); } catch (e) {}
+        label();
+      });
+      label();
+    }
+    var nav = document.querySelector('.nav');
+    var onScroll = function () { nav.toggleAttribute('data-stuck', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+</script>
+</body>
+</html>

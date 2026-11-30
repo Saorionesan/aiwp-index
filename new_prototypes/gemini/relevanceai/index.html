@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A1450">
+  <title>IntegerAI｜企业级业务 AI 中台</title>
+  <meta name="description" content="IntegerAI 在一个工作台连接获授权的业务系统、知识与数据，帮助企业查询、分析、协作并确认执行。">
+  <link rel="icon" type="image/svg+xml" href="./assets/integerai.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+  <!-- Reusable inline SVG symbol sprite (zero external requests) -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="ic-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ic-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ic-chat" viewBox="0 0 24 24">
+        <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-plug" viewBox="0 0 24 24">
+        <path d="M12 22v-5M9 8V3m6 5V3M7 8h10v4a5 5 0 0 1-10 0V8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24">
+        <path d="M12 6c-2.6-1.8-5.6-2-8.5-1v13.5c2.9-1 5.9-.8 8.5 1 2.6-1.8 5.6-2 8.5-1V5c-2.9-1-5.9-.8-8.5 1Zm0 0v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-chart" viewBox="0 0 24 24">
+        <path d="M4 19h16M7 15v-4m5 4V7m5 8v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24">
+        <path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m13-11a3 3 0 1 1 0 6m5 5v-1a4 4 0 0 0-3-3.8M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8 11V7.5a4 4 0 1 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ic-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Zm-9 9 9 4.5 9-4.5M3 16.5 12 21l9-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-trace" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="18" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8.3 7.1 15.7 10.9m0 2.2-7.4 3.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      </symbol>
+      <symbol id="ic-play" viewBox="0 0 24 24">
+        <path d="m8 5.5 11 6.5-11 6.5v-13Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="ic-replay" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 1 1 2 5.4M4 5v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       01. SITE HEADER (#site-header)
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="shell header-inner">
+      <a class="brand-link" href="#home" aria-label="IntegerAI 首页">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+          <g>
+            <path class="ia-mu" d="M56.786 40.102L55.256 43.798L46.017 39.971L47.547 36.275Z"/>
+            <path class="ia-mu" d="M23.898 56.786L20.202 55.256L24.029 46.017L27.725 47.547Z"/>
+            <path class="ia-mu" d="M7.214 23.898L8.744 20.202L17.983 24.029L16.453 27.725Z"/>
+            <path class="ia-mu" d="M55.447 20.664L56.595 23.436L51.052 25.732L49.904 22.961Z"/>
+            <path class="ia-mu" d="M43.336 55.447L40.564 56.595L38.268 51.052L41.039 49.904Z"/>
+            <path class="ia-mu" d="M8.553 43.336L7.405 40.564L12.948 38.268L14.096 41.039Z"/>
+            <path class="ia-mu" d="M20.664 8.553L23.436 7.405L25.732 12.948L22.961 14.096Z"/>
+            <rect class="ia-fg" x="29.5" y="20" width="5" height="24"/>
+            <path class="ia-ac" d="M40.102 7.214L43.798 8.744L39.971 17.983L36.275 16.453Z"/>
+          </g>
+        </svg>
+        <span class="brand-wordmark">IntegerAI</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="#home" aria-current="location">产品</a>
+        <a href="#capabilities">平台能力</a>
+        <a href="#solutions">解决方案</a>
+        <a href="#architecture">技术架构</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn header-cta" href="#demo">观看演示</a>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="展开导航菜单"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+        >
+          <svg class="icon" style="width:20px;height:20px" aria-hidden="true"><use href="#ic-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <nav class="mobile-drawer-nav" aria-label="移动端主导航">
+      <a href="#home">产品</a>
+      <a href="#capabilities">平台能力</a>
+      <a href="#solutions">解决方案</a>
+      <a href="#architecture">技术架构</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn--primary" href="#demo">观看演示</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         02. BRAND HERO (#home)
+         ==================================================================== -->
+    <section id="home" class="hero-band on-dark" aria-labelledby="hero-heading">
+      <div class="shell">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span>IntegerAI · 企业级业务 AI 中台</span>
+          </div>
+          <h1 id="hero-heading"><span style="white-space:nowrap">让企业 AI，</span><br><span style="white-space:nowrap">从问答走到</span><span style="white-space:nowrap">业务执行。</span></h1>
+          <p class="hero-lede">
+            用自然语言查询获授权的业务系统和企业知识，把结果整理成报告。需要修改记录时，先看清将要提交的内容，确认后查看源系统结果。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--light" href="#demo">
+              观看任务演示
+              <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--ghost-dark" href="#capabilities">了解平台能力</a>
+          </div>
+        </div>
+
+        <!-- Signature .fp2-app Agent Workspace Window (Hero Preview) -->
+        <div class="fp2-app" aria-label="IntegerAI 工作台界面示意">
+          <div class="fp2-topbar">
+            <div class="fp2-topbar-left">
+              <span class="fp2-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="fp2-title">IntegerAI 工作台 · 售后 P1 工单处理</span>
+            </div>
+            <div class="fp2-topbar-right">
+              <span class="badge badge--mist">账号范围：售后调度员</span>
+              <span class="badge badge--demo">界面示意 · 演示数据</span>
+            </div>
+          </div>
+
+          <div class="fp2-shell">
+            <aside class="fp2-rail" aria-label="工作台视图指示">
+              <span class="fp2-rail-item is-active" title="对话任务" aria-hidden="true">
+                <svg class="icon" style="width:17px;height:17px"><use href="#ic-chat"/></svg>
+              </span>
+              <span class="fp2-rail-item" title="业务工具" aria-hidden="true">
+                <svg class="icon" style="width:17px;height:17px"><use href="#ic-plug"/></svg>
+              </span>
+              <span class="fp2-rail-item" title="制度知识" aria-hidden="true">
+                <svg class="icon" style="width:17px;height:17px"><use href="#ic-book"/></svg>
+              </span>
+              <span class="fp2-rail-item" title="分析与成果" aria-hidden="true">
+                <svg class="icon" style="width:17px;height:17px"><use href="#ic-chart"/></svg>
+              </span>
+            </aside>
+
+            <div class="fp2-workspace">
+              <!-- Left Flow Canvas -->
+              <div class="fp2-canvas">
+                <article class="hero-flow-card hero-stage" data-hero-stage="1">
+                  <div class="hero-flow-meta">
+                    <span class="hero-step-label">01 · 用户提问</span>
+                    <span class="badge badge--neutral">已接收</span>
+                  </div>
+                  <h3>检查今天的高优先级工单</h3>
+                  <p>「查一下今天未处理的 P1 工单和 SLA。准备把示例工单 DEMO-1042 指派给值班工程师，提交前给我确认。」</p>
+                </article>
+
+                <div class="hero-flow-connector" aria-hidden="true">
+                  <svg class="icon" style="width:12px;height:12px"><use href="#ic-arrow-down"/></svg>
+                  <span>按账号授权调用工具与知识库</span>
+                </div>
+
+                <article class="hero-flow-card hero-stage" data-hero-stage="2">
+                  <div class="hero-flow-meta">
+                    <span class="hero-step-label">02 · 证据与来源</span>
+                    <span class="badge badge--success">查询完成</span>
+                  </div>
+                  <h3>找到工单与 SLA 条款</h3>
+                  <div class="hero-evidence-list">
+                    <div class="hero-evidence-row">
+                      <span><strong>工单 DEMO-1042</strong> · P1 待指派（核心结算队列超时）</span>
+                      <span class="badge badge--mist">只读查询</span>
+                    </div>
+                    <div class="hero-evidence-row">
+                      <span><strong>《示例 SLA 手册》</strong> · P1 级故障响应与值班指派条款</span>
+                      <span class="badge badge--lilac">原文可核对</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Right Inspector (ONLY this active step holds the violet halo) -->
+              <div class="fp2-inspector">
+                <div class="active-halo-card hero-stage" data-hero-stage="3">
+                  <div class="hero-flow-meta">
+                    <span class="hero-step-label">03 · 冻结提案检查</span>
+                    <span class="badge badge--warn badge--pill">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      待本人确认
+                    </span>
+                  </div>
+                  <p style="font-size:13.5px;color:var(--color-muted);margin-top:4px">
+                    已生成单条写入提案，首屏展示停在确认前，尚未向源系统提交修改。
+                  </p>
+                  <dl class="kv-list">
+                    <div class="kv-row">
+                      <dt>目标记录</dt>
+                      <dd class="mono">工单 DEMO-1042</dd>
+                    </div>
+                    <div class="kv-row">
+                      <dt>拟指派负责人</dt>
+                      <dd>值班工程师</dd>
+                    </div>
+                    <div class="kv-row">
+                      <dt>拟更新状态</dt>
+                      <dd>处理中</dd>
+                    </div>
+                  </dl>
+                  <div class="hero-gate-note">
+                    确认后才发出这次提交。完整读取、引用核对与源端回执请在下方交互演示中亲自触发。
+                  </div>
+                </div>
+
+                <div class="hero-inspector-foot">
+                  <span>静态示例 · 无真实源系统连接</span>
+                  <a class="inline-link" href="#demo">
+                    体验完整任务演示
+                    <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. ENTERPRISE CHALLENGES (#challenges)
+         ==================================================================== -->
+    <section id="challenges" class="section section--white" aria-labelledby="challenges-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>01 · 业务痛点</span>
+            <span class="eyebrow-en" lang="en">CHALLENGES</span>
+          </div>
+          <h2 id="challenges-heading">一个业务问题，常常要打开几套系统。</h2>
+          <p class="section-lead">记录在业务系统，制度在文档里，处理过程还要来回核对。</p>
+        </div>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <div>
+              <span class="challenge-index">01</span>
+              <h3>查一个问题，需要拼几份数据</h3>
+              <p class="challenge-desc">工单、合同和经营记录各有来源。</p>
+            </div>
+            <div class="challenge-snippet">
+              <div class="snippet-compare-before">
+                <span>传统方式：</span>
+                <span>切换多套后台分别检索、导出并人工比对</span>
+              </div>
+              <div class="snippet-compare-after">
+                <div class="snippet-after-head">
+                  <span class="snippet-after-title">授权记录 · 统一查证</span>
+                  <span class="badge badge--mist">只读查询</span>
+                </div>
+                <p class="snippet-after-body">按当前员工权限直接读取 <span class="mono">DEMO-1042</span> 与 <span class="mono">DEMO-1045</span>，清晰标出数据来源系统与查询时间。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="challenge-card">
+            <div>
+              <span class="challenge-index">02</span>
+              <h3>做一个判断，还要查制度原文</h3>
+              <p class="challenge-desc">数值要与当前政策一起核对。</p>
+            </div>
+            <div class="challenge-snippet">
+              <div class="snippet-compare-before">
+                <span>传统方式：</span>
+                <span>翻找历史群文件或口头确认口径，难以回溯</span>
+              </div>
+              <div class="snippet-compare-after">
+                <div class="snippet-after-head">
+                  <span class="snippet-after-title">制度引用 · 原文定位</span>
+                  <span class="badge badge--lilac">库级可见</span>
+                </div>
+                <p class="snippet-after-body">回答附带《示例 SLA 手册》第 2.1 节引用片段，展开原文时复核当前账号的知识库权限。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="challenge-card">
+            <div>
+              <span class="challenge-index">03</span>
+              <h3>做一次修改，要知道谁确认、源系统是否生效</h3>
+              <p class="challenge-desc">发出请求后仍要核对处理结果。</p>
+            </div>
+            <div class="challenge-snippet">
+              <div class="snippet-compare-before">
+                <span>传统方式：</span>
+                <span>口头交接易遗漏，接口超时后难判断是否落单</span>
+              </div>
+              <div class="snippet-compare-after">
+                <div class="snippet-after-head">
+                  <span class="snippet-after-title">业务回执 · 可核对状态</span>
+                  <span class="badge badge--success">已核验</span>
+                </div>
+                <p class="snippet-after-body">先冻结字段并等待「待本人确认」，执行后区分展示「请求已发出」「已核验」或「待核验」。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04. ENTERPRISE CONNECTIVITY (#connectivity)
+         ==================================================================== -->
+    <section id="connectivity" class="section section--alt" aria-labelledby="connectivity-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>02 · 业务连接</span>
+            <span class="eyebrow-en" lang="en">CONNECTIVITY</span>
+          </div>
+          <h2 id="connectivity-heading">把企业已经在用的系统接进来。</h2>
+          <p class="section-lead">发布可用工具，为员工配置权限，让智能体按任务查询与调用。</p>
+        </div>
+
+        <div class="connectivity-frame">
+          <div class="connectivity-bar">
+            <div class="pill-switcher" id="conn-mode-group" role="group" aria-label="切换任务路径高亮">
+              <button type="button" data-conn-mode="read" aria-pressed="true">查记录</button>
+              <button type="button" data-conn-mode="policy" aria-pressed="false">找依据</button>
+              <button type="button" data-conn-mode="write" aria-pressed="false">确认修改</button>
+            </div>
+            <span class="badge badge--demo">路径示意 · 以部署配置与源端授权为准</span>
+          </div>
+
+          <!-- Desktop 3-Column Agent Factory Flow Canvas -->
+          <div class="conn-desktop" id="conn-desktop">
+            <!-- Left: 4 Resource Nodes -->
+            <div class="conn-col">
+              <article class="conn-node" data-conn-node="src-business">
+                <div class="conn-node-head">
+                  <h3>业务系统</h3>
+                  <span class="badge badge--mist">源系统</span>
+                </div>
+                <p>使用 REST、选择性 OpenAPI 导入、远程 HTTP MCP 或受管 Connector 发布工具</p>
+              </article>
+
+              <article class="conn-node" data-conn-node="src-knowledge">
+                <div class="conn-node-head">
+                  <h3>制度知识</h3>
+                  <span class="badge badge--mist">知识库</span>
+                </div>
+                <p>选择获授权的知识库，检索文档并保留引用</p>
+              </article>
+
+              <article class="conn-node" data-conn-node="src-data">
+                <div class="conn-node-head">
+                  <h3>结构化数据</h3>
+                  <span class="badge badge--mist">数据库</span>
+                </div>
+                <p>选定获授权的库、模式和表范围，发起只读查询</p>
+              </article>
+
+              <article class="conn-node" data-conn-node="src-models">
+                <div class="conn-node-head">
+                  <h3>模型与技能</h3>
+                  <span class="badge badge--mist">推理与方法</span>
+                </div>
+                <p>为智能体选择已配置的模型、工具与技能</p>
+              </article>
+            </div>
+
+            <!-- Left -> Center Bezier SVG -->
+            <div class="conn-svg-col" aria-hidden="true">
+              <svg class="conn-svg" viewBox="0 0 128 380" preserveAspectRatio="none">
+                <path class="conn-path" data-conn-edge="in-business" d="M0,46 C64,46 64,180 128,180"/>
+                <path class="conn-pulse" data-conn-edge="in-business" d="M0,46 C64,46 64,180 128,180"/>
+
+                <path class="conn-path" data-conn-edge="in-knowledge" d="M0,142 C64,142 64,186 128,186"/>
+                <path class="conn-pulse" data-conn-edge="in-knowledge" d="M0,142 C64,142 64,186 128,186"/>
+
+                <path class="conn-path" data-conn-edge="in-data" d="M0,238 C64,238 64,194 128,194"/>
+                <path class="conn-pulse" data-conn-edge="in-data" d="M0,238 C64,238 64,194 128,194"/>
+
+                <path class="conn-path" data-conn-edge="in-models" d="M0,334 C64,334 64,200 128,200"/>
+                <path class="conn-pulse" data-conn-edge="in-models" d="M0,334 C64,334 64,200 128,200"/>
+              </svg>
+              <div class="conn-edge-tags">
+                <span class="edge-pill" data-conn-tag="tag-tool-auth">工具授权</span>
+                <span class="edge-pill" data-conn-tag="tag-kb-scope">库级可见</span>
+                <span class="edge-pill" data-conn-tag="tag-readonly">只读查询</span>
+              </div>
+            </div>
+
+            <!-- Center Hub -->
+            <div class="conn-col">
+              <div class="conn-hub">
+                <div class="conn-hub-kicker" lang="en">ORCHESTRATION HUB</div>
+                <h3>IntegerAI · 任务编排</h3>
+                <p class="conn-hub-sub">按当前登录身份校验权限边界，调度工具、知识与数据分析路径。</p>
+                <div class="conn-hub-badges">
+                  <span>身份校验</span>
+                  <span>策略准入</span>
+                  <span>状态追踪</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center -> Right Bezier SVG -->
+            <div class="conn-svg-col" aria-hidden="true">
+              <svg class="conn-svg" viewBox="0 0 128 380" preserveAspectRatio="none">
+                <path class="conn-path" data-conn-edge="out-citation" d="M0,180 C64,180 64,76 128,76"/>
+                <path class="conn-pulse" data-conn-edge="out-citation" d="M0,180 C64,180 64,76 128,76"/>
+
+                <path class="conn-path" data-conn-edge="out-report" d="M0,190 C64,190 64,190 128,190"/>
+                <path class="conn-pulse" data-conn-edge="out-report" d="M0,190 C64,190 64,190 128,190"/>
+
+                <path class="conn-path" data-conn-edge="out-result" d="M0,200 C64,200 64,304 128,304"/>
+                <path class="conn-pulse" data-conn-edge="out-result" d="M0,200 C64,200 64,304 128,304"/>
+              </svg>
+              <div class="conn-edge-tags">
+                <span class="edge-pill" data-conn-tag="tag-out-cite">出处核验</span>
+                <span class="edge-pill" data-conn-tag="tag-out-report">只读查询</span>
+                <span class="edge-pill" data-conn-tag="tag-confirm-exec">确认后执行</span>
+              </div>
+            </div>
+
+            <!-- Right: 3 Output Nodes -->
+            <div class="conn-col">
+              <article class="conn-node" data-conn-node="out-citation">
+                <div class="conn-node-head">
+                  <h3>引用</h3>
+                  <span class="badge badge--lilac">可回看原文</span>
+                </div>
+                <p>返回命中的制度条款、出处章节及权限复核后的原文片段</p>
+              </article>
+
+              <article class="conn-node" data-conn-node="out-report">
+                <div class="conn-node-head">
+                  <h3>图表与报告</h3>
+                  <span class="badge badge--mist">可交付成果</span>
+                </div>
+                <p>基于授权查询与表格数据，产出可视化图表与可导出分析文件</p>
+              </article>
+
+              <article class="conn-node" data-conn-node="out-result">
+                <div class="conn-node-head">
+                  <h3>经确认的业务结果</h3>
+                  <span class="badge badge--success">源端核验</span>
+                </div>
+                <p>冻结提案经本人确认（及适用审批）后执行，返回源端回执或待核验状态</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Mobile Vertical Ordered Path (<=960px) -->
+          <div class="conn-mobile-list" aria-label="移动端业务连接路径">
+            <div class="conn-mobile-group">
+              <span class="conn-mobile-label">1. 企业已有资源</span>
+              <div class="conn-node" data-conn-node="src-business">
+                <h3>业务系统</h3>
+                <p>使用 REST、选择性 OpenAPI 导入、远程 HTTP MCP 或受管 Connector 发布工具</p>
+              </div>
+              <div class="conn-node" data-conn-node="src-knowledge">
+                <h3>制度知识</h3>
+                <p>选择获授权的知识库，检索文档并保留引用</p>
+              </div>
+              <div class="conn-node" data-conn-node="src-data">
+                <h3>结构化数据</h3>
+                <p>选定获授权的库、模式和表范围，发起只读查询</p>
+              </div>
+              <div class="conn-node" data-conn-node="src-models">
+                <h3>模型与技能</h3>
+                <p>为智能体选择已配置的模型、工具与技能</p>
+              </div>
+            </div>
+
+            <div class="conn-mobile-arrow">
+              <svg class="icon" style="color:var(--violet-deep)" aria-hidden="true"><use href="#ic-arrow-down"/></svg>
+              <span class="edge-pill" data-conn-tag="tag-tool-auth">工具授权</span>
+              <span class="edge-pill" data-conn-tag="tag-kb-scope">库级可见</span>
+              <span class="edge-pill" data-conn-tag="tag-readonly">只读查询</span>
+            </div>
+
+            <div class="conn-hub">
+              <div class="conn-hub-kicker" lang="en">ORCHESTRATION HUB</div>
+              <h3>IntegerAI · 任务编排</h3>
+              <p class="conn-hub-sub">按当前登录身份校验权限边界，调度工具、知识与数据分析路径。</p>
+            </div>
+
+            <div class="conn-mobile-arrow">
+              <svg class="icon" style="color:var(--violet-deep)" aria-hidden="true"><use href="#ic-arrow-down"/></svg>
+              <span class="edge-pill" data-conn-tag="tag-out-cite">出处核验</span>
+              <span class="edge-pill" data-conn-tag="tag-confirm-exec">确认后执行</span>
+            </div>
+
+            <div class="conn-mobile-group">
+              <span class="conn-mobile-label">2. 可复核的任务交付</span>
+              <div class="conn-node" data-conn-node="out-citation">
+                <h3>引用</h3>
+                <p>返回命中的制度条款、出处章节及权限复核后的原文片段</p>
+              </div>
+              <div class="conn-node" data-conn-node="out-report">
+                <h3>图表与报告</h3>
+                <p>基于授权查询与表格数据，产出可视化图表与可导出分析文件</p>
+              </div>
+              <div class="conn-node" data-conn-node="out-result">
+                <h3>经确认的业务结果</h3>
+                <p>冻结提案经本人确认（及适用审批）后执行，返回源端回执或待核验状态</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="conn-explain" aria-live="polite" aria-atomic="true">
+            <p id="conn-explain-text" class="conn-explain-text">
+              <strong>当前路径 · 查记录：</strong>员工提出查询后，IntegerAI 通过「工具授权」调用业务系统只读接口，并在「只读查询」约束下访问获授权数据库，将查证结果汇成可复核摘要或图表报告。
+            </p>
+            <span id="conn-explain-badge" class="badge badge--mist badge--pill">工具授权 · 只读查询</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. CORE CAPABILITIES (#capabilities) — 5-Tab .fp2-app Agent Studio
+         ==================================================================== -->
+    <section id="capabilities" class="section section--white" aria-labelledby="capabilities-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>03 · 核心能力</span>
+            <span class="eyebrow-en" lang="en">CAPABILITIES</span>
+          </div>
+          <h2 id="capabilities-heading">从发起任务，到交付能复核的结果。</h2>
+          <p class="section-lead">工作台把对话、工具、资料和成果放在同一任务里。</p>
+        </div>
+
+        <!-- Keyboard-accessible Pill Tablist -->
+        <div class="cap-tabs" role="tablist" aria-label="核心产品能力视图">
+          <button type="button" class="cap-tab" role="tab" id="tab-workspace" aria-controls="panel-workspace" aria-selected="true" tabindex="0">在一个工作台跟进任务</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1">按权限使用业务系统</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-knowledge" aria-controls="panel-knowledge" aria-selected="false" tabindex="-1">给答案附上制度出处</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" tabindex="-1">把查询结果做成报告</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-org" aria-controls="panel-org" aria-selected="false" tabindex="-1">让智能岗位按流程协作</button>
+        </div>
+
+        <!-- Elevated .fp2-app Agent Studio Window -->
+        <div class="fp2-app fp2-app--light">
+          <div class="fp2-topbar">
+            <div class="fp2-topbar-left">
+              <span class="fp2-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="cap-window-title" class="fp2-title">IntegerAI Agent Studio · 在一个工作台跟进任务</span>
+            </div>
+            <div class="fp2-topbar-right">
+              <span class="badge badge--demo">界面示意 · 演示数据</span>
+            </div>
+          </div>
+
+          <div class="fp2-shell">
+            <aside class="fp2-rail" aria-hidden="true">
+              <span class="fp2-rail-item is-active" data-cap-rail="workspace"><svg class="icon" style="width:17px;height:17px"><use href="#ic-chat"/></svg></span>
+              <span class="fp2-rail-item" data-cap-rail="business"><svg class="icon" style="width:17px;height:17px"><use href="#ic-plug"/></svg></span>
+              <span class="fp2-rail-item" data-cap-rail="knowledge"><svg class="icon" style="width:17px;height:17px"><use href="#ic-book"/></svg></span>
+              <span class="fp2-rail-item" data-cap-rail="analytics"><svg class="icon" style="width:17px;height:17px"><use href="#ic-chart"/></svg></span>
+              <span class="fp2-rail-item" data-cap-rail="org"><svg class="icon" style="width:17px;height:17px"><use href="#ic-users"/></svg></span>
+            </aside>
+
+            <div style="min-width:0">
+              <!-- Panel 1: Workspace -->
+              <div id="panel-workspace" role="tabpanel" aria-labelledby="tab-workspace">
+                <div class="cap-panel-head">
+                  <div>
+                    <h3>在一个工作台跟进任务</h3>
+                    <p>查看计划、工具步骤和中间成果。需要补充信息时继续对话。</p>
+                  </div>
+                  <span class="badge badge--mist badge--pill">W1 · W2 对话与成果</span>
+                </div>
+                <div class="cap-panel-grid">
+                  <div class="cap-pane cap-pane--mist">
+                    <div class="chat-bubble chat-bubble--user">
+                      帮我汇总今天待处理的 P1 工单，对照 SLA 手册整理交接清单并导出文档。
+                    </div>
+                    <div class="chat-bubble chat-bubble--agent">
+                      已按当前账号权限读取工单列表并匹配《示例 SLA 手册》，正在整理交付文件。
+                    </div>
+                    <div class="plan-list" aria-label="执行计划列表">
+                      <div class="plan-item">
+                        <span>1. 调用已授权工单查询工具</span>
+                        <span class="badge badge--success">已完成</span>
+                      </div>
+                      <div class="plan-item">
+                        <span>2. 检索 P1 响应时限与升级条款</span>
+                        <span class="badge badge--success">已完成</span>
+                      </div>
+                      <div class="plan-item is-active">
+                        <span>3. 生成交接清单并保留中间成果</span>
+                        <span class="badge badge--mist">正在交付</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cap-pane cap-pane--white">
+                    <div class="demo-inspector-head">
+                      <h4>成果与工作文件</h4>
+                      <span class="badge badge--neutral">线程工作区</span>
+                    </div>
+                    <div class="artifact-item">
+                      <div>
+                        <strong>P1_工单交接清单.md</strong>
+                        <div style="font-size:12px;color:var(--color-muted)">含 2 条工单记录与条款出处</div>
+                      </div>
+                      <span class="badge badge--mist">可预览</span>
+                    </div>
+                    <div class="artifact-item">
+                      <div>
+                        <strong>SLA_核对摘要.pdf</strong>
+                        <div style="font-size:12px;color:var(--color-muted)">随当前任务保留，支持随时下载</div>
+                      </div>
+                      <span class="badge badge--neutral">成果文件</span>
+                    </div>
+                    <div class="hero-gate-note">
+                      若任务需要补充筛选口径，工作台会发起澄清，继续在同一会话上下文内推进。
+                    </div>
+                  </div>
+                </div>
+                <div class="cap-condition-foot">
+                  <span>演示条件：已登录工作台会话，展示流式对话、任务计划与线程工作区成果路径。</span>
+                  <span class="mono">WORKSPACE · DEMO DATA</span>
+                </div>
+              </div>
+
+              <!-- Panel 2: Business Systems -->
+              <div id="panel-business" role="tabpanel" aria-labelledby="tab-business" hidden>
+                <div class="cap-panel-head">
+                  <div>
+                    <h3>按权限使用业务系统</h3>
+                    <p>从已发布的业务工具找记录。提交修改前，逐项核对提案。</p>
+                  </div>
+                  <span class="badge badge--mist badge--pill">B1 · B2 · B3 业务连接</span>
+                </div>
+                <div class="cap-panel-grid">
+                  <div class="cap-pane cap-pane--mist">
+                    <div class="demo-inspector-head">
+                      <h4>已发布的业务工具目录</h4>
+                      <span class="badge badge--lilac">按账号可见</span>
+                    </div>
+                    <div class="tool-item">
+                      <div class="tool-item-top">
+                        <strong>工单查询工具</strong>
+                        <span class="badge badge--success">OAuth 已绑定 · 只读</span>
+                      </div>
+                      <span>协议：REST / 选择性 OpenAPI 导入 · 权限范围：本部门工单</span>
+                    </div>
+                    <div class="tool-item is-active">
+                      <div class="tool-item-top">
+                        <strong>工单指派工具</strong>
+                        <span class="badge badge--warn">单条写入 · 需本人确认</span>
+                      </div>
+                      <span>策略：冻结提案 → 本人确认 → 源端核验（单条记录限制）</span>
+                    </div>
+                    <div class="tool-item">
+                      <div class="tool-item-top">
+                        <strong>采购档案查询</strong>
+                        <span class="badge badge--neutral">远程 HTTP MCP · 只读</span>
+                      </div>
+                      <span>状态：已发布 · 按员工 OAuth 范围过滤返回记录</span>
+                    </div>
+                  </div>
+                  <div class="cap-pane cap-pane--white">
+                    <div class="active-halo-card">
+                      <div class="demo-inspector-head">
+                        <h4>冻结单条提案预览</h4>
+                        <span class="badge badge--warn badge--pill">待本人确认</span>
+                      </div>
+                      <dl class="kv-list">
+                        <div class="kv-row"><dt>目标单据</dt><dd class="mono">工单 DEMO-1042</dd></div>
+                        <div class="kv-row"><dt>负责人</dt><dd>值班工程师</dd></div>
+                        <div class="kv-row"><dt>状态</dt><dd>处理中</dd></div>
+                        <div class="kv-row"><dt>备注</dt><dd>按 P1 响应要求跟进</dd></div>
+                      </dl>
+                      <div class="hero-gate-note">确认后才发出这次提交；源系统继续管理真实记录和业务校验规则。</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cap-condition-foot">
+                  <span>演示条件：管理员已完成接口发布与能力授权，员工通过个人凭据或 OAuth 获取权限范围。</span>
+                  <span class="mono">BUSINESS TOOLS · DEMO DATA</span>
+                </div>
+              </div>
+
+              <!-- Panel 3: Knowledge & Citations -->
+              <div id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" hidden>
+                <div class="cap-panel-head">
+                  <div>
+                    <h3>给答案附上制度出处</h3>
+                    <p>在选定的知识库检索条款，打开引用查看原文片段。</p>
+                  </div>
+                  <span class="badge badge--mist badge--pill">K1 · K2 知识中心</span>
+                </div>
+                <div class="cap-panel-grid">
+                  <div class="cap-pane cap-pane--mist">
+                    <div class="chat-bubble chat-bubble--user">高优先级故障应在多久内响应？给我制度出处。</div>
+                    <div class="chat-bubble chat-bubble--agent">
+                      根据已选知识库检索结果：<strong>P1 级高优先级故障须在 15 分钟内完成首次响应并指派值班工程师接手</strong>，超时未接手须按值班升级流程通知对应负责人。
+                      <div class="cite-pills">
+                        <span class="cite-pill">[1] 示例 SLA 手册 · 第 2.1 节</span>
+                        <span class="cite-pill">[2] 值班升级规范 · 第 4.3 节</span>
+                      </div>
+                    </div>
+                    <div class="plan-item">
+                      <span>检索策略：对选定库检索，证据不足时定向补查</span>
+                      <span class="badge badge--lilac">已定位片段</span>
+                    </div>
+                  </div>
+                  <div class="cap-pane cap-pane--white">
+                    <div class="demo-inspector-head">
+                      <h4>WeKnora 引用原文抽屉</h4>
+                      <span class="badge badge--success">已复核库级权限</span>
+                    </div>
+                    <div class="evidence-quote">
+                      <strong>《示例 SLA 手册》· 第 2.1 节（P1 响应与指派要求）</strong><br>
+                      「影响核心业务链路的 P1 级故障，售后调度应在接报后 15 分钟内确认响应，将工单指派至当班值班工程师，并将状态更新为处理中以便持续追踪。」
+                    </div>
+                    <div style="font-size:12.5px;color:var(--color-muted);line-height:1.6">
+                      打开引用片段时服务端会再次复核当前账号对该知识库的可见权限；不可见文档不会向无权限账号泄露原文。
+                    </div>
+                  </div>
+                </div>
+                <div class="cap-condition-foot">
+                  <span>演示条件：已启用 WeKnora 知识管理与检索路径（RAGFlow 保留独立检索路径），按账号校验库级权限。</span>
+                  <span class="mono">KNOWLEDGE CENTER · DEMO DATA</span>
+                </div>
+              </div>
+
+              <!-- Panel 4: Data Analytics & Reports -->
+              <div id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden>
+                <div class="cap-panel-head">
+                  <div>
+                    <h3>把查询结果做成报告</h3>
+                    <p>在授权范围内读取数据，结合表格分析，交付图表、报告和数据文件。</p>
+                  </div>
+                  <span class="badge badge--mist badge--pill">D1 · D2 只读分析</span>
+                </div>
+                <div class="cap-panel-grid">
+                  <div class="cap-pane cap-pane--mist">
+                    <div class="demo-inspector-head">
+                      <h4>授权范围与只读 SQL 校验</h4>
+                      <span class="badge badge--success">SQL 已校验 · 只读</span>
+                    </div>
+                    <div class="plan-item">
+                      <span>已选数据源：示例经营数据库（PostgreSQL）</span>
+                      <span class="badge badge--mist">授权 3 张表</span>
+                    </div>
+                    <pre class="sql-box"><code><span class="sql-kw">SELECT</span> region,
+       order_delta_pct
+<span class="sql-kw">FROM</span>   demo_quarterly_orders
+<span class="sql-kw">WHERE</span>  quarter = '2026-Q3'
+<span class="sql-kw">ORDER BY</span> order_delta_pct <span class="sql-kw">DESC</span>
+<span class="sql-kw">LIMIT</span>  4;</code></pre>
+                    <p style="font-size:12.5px;color:var(--color-muted)">
+                      查询范围在提问时按当前账号冻结，仅允许经过服务端校验的只读 SQL，可与上传 CSV/XLSX 联合分析。
+                    </p>
+                  </div>
+                  <div class="cap-pane cap-pane--white">
+                    <div class="demo-inspector-head">
+                      <h4>各区域订单环比变化（合成数据）</h4>
+                      <span class="badge badge--demo">演示数据</span>
+                    </div>
+                    <div class="chart-card">
+                      <svg viewBox="0 0 380 170" width="100%" role="img" aria-labelledby="chart-title chart-desc">
+                        <title id="chart-title">示例区域订单环比变化柱状图</title>
+                        <desc id="chart-desc">华东增长 18.4%，华南增长 12.6%，华北增长 7.2%，西南下降 3.1%，均为合成演示数据。</desc>
+                        <line x1="20" y1="132" x2="360" y2="132" stroke="rgba(13,0,26,0.16)" stroke-width="1"/>
+                        <!-- Bars -->
+                        <rect x="44" y="34" width="48" height="98" rx="8" fill="#4D40EC"/>
+                        <text x="68" y="25" text-anchor="middle" font-size="11.5" font-weight="600" fill="#321AD5">+18.4%</text>
+                        <text x="68" y="152" text-anchor="middle" font-size="12" fill="#0D001A">华东</text>
+
+                        <rect x="128" y="64" width="48" height="68" rx="8" fill="#685FFF"/>
+                        <text x="152" y="55" text-anchor="middle" font-size="11.5" font-weight="600" fill="#321AD5">+12.6%</text>
+                        <text x="152" y="152" text-anchor="middle" font-size="12" fill="#0D001A">华南</text>
+
+                        <rect x="212" y="92" width="48" height="40" rx="8" fill="#A29CFF"/>
+                        <text x="236" y="83" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D586E">+7.2%</text>
+                        <text x="236" y="152" text-anchor="middle" font-size="12" fill="#0D001A">华北</text>
+
+                        <rect x="296" y="114" width="48" height="18" rx="6" fill="#E2DFFF" stroke="#C3C0FF"/>
+                        <text x="320" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A4B08">-3.1%</text>
+                        <text x="320" y="152" text-anchor="middle" font-size="12" fill="#0D001A">西南</text>
+                      </svg>
+                    </div>
+                    <div class="export-pills" aria-label="可交付格式">
+                      <span class="badge badge--mist">导出 CSV</span>
+                      <span class="badge badge--mist">导出 XLSX</span>
+                      <span class="badge badge--lilac">交互 HTML 报告</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="cap-condition-foot">
+                  <span>演示条件：主对话授权选库并执行受控只读 SQL 与 Python 成果发布；真实数据库与目标沙箱按部署复验。</span>
+                  <span class="mono">DATA ANALYSIS · DEMO DATA</span>
+                </div>
+              </div>
+
+              <!-- Panel 5: Intelligent Organization -->
+              <div id="panel-org" role="tabpanel" aria-labelledby="tab-org" hidden>
+                <div class="cap-panel-head">
+                  <div>
+                    <h3>让智能岗位按流程协作</h3>
+                    <p>把多项任务交给不同岗位，检查阶段成果，采纳最终交付。</p>
+                  </div>
+                  <span class="badge badge--mist badge--pill">O1 岗位与团队交付</span>
+                </div>
+                <div class="cap-panel-grid">
+                  <div class="cap-pane cap-pane--mist">
+                    <div class="demo-inspector-head">
+                      <h4>并行岗位分工与阶段门禁</h4>
+                      <span class="badge badge--lilac">经理统筹委派</span>
+                    </div>
+                    <div class="org-role-grid">
+                      <div class="org-role-node">
+                        <span><strong>采购分析岗</strong> · 核对季度历史单价</span>
+                        <span class="badge badge--success">交付完成</span>
+                      </div>
+                      <div class="org-role-node">
+                        <span><strong>供应商核验岗</strong> · 比对准入与退货率</span>
+                        <span class="badge badge--success">交付完成</span>
+                      </div>
+                      <div class="org-role-node">
+                        <span><strong>业务复核岗</strong> · 汇总适用制度条款</span>
+                        <span class="badge badge--success">交付完成</span>
+                      </div>
+                    </div>
+                    <div class="org-gate-box">
+                      <span>人工阶段审阅门禁：等待采购主管验收</span>
+                      <span>待采纳</span>
+                    </div>
+                  </div>
+                  <div class="cap-pane cap-pane--white">
+                    <div class="active-halo-card">
+                      <div class="demo-inspector-head">
+                        <h4>团队汇总交付成果</h4>
+                        <span class="badge badge--mist">3 组岗位回执</span>
+                      </div>
+                      <p style="margin-top:8px;font-size:13.5px;color:var(--color-muted);line-height:1.65">
+                        <strong>《季度降本建议书（示例）》</strong>已合并三个并行岗位的授权只读证据与制度出处，可逐项回看各岗位回执并由主管决定采纳或退回修订。
+                      </p>
+                      <dl class="kv-list">
+                        <div class="kv-row"><dt>参与岗位</dt><dd>3 个已发布智能岗位</dd></div>
+                        <div class="kv-row"><dt>汇总方式</dt><dd>经理岗位统一整理交付</dd></div>
+                        <div class="kv-row"><dt>验收控制</dt><dd>主管审阅采纳 / 受控返工</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+                <div class="cap-condition-foot">
+                  <span>演示条件：依赖已发布的智能组织岗位与团队拓扑配置，关键阶段交由授权人员审阅。</span>
+                  <span class="mono">AGENT ORG · DEMO DATA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06. INTERACTIVE TASK EXECUTION DEMO (#demo) — Section 12 State Machine
+         ==================================================================== -->
+    <section id="demo" class="section section--alt" aria-labelledby="demo-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>04 · 智能任务执行演示</span>
+            <span class="eyebrow-en" lang="en">TASK EXECUTION DEMO</span>
+          </div>
+          <h2 id="demo-heading">看一条工单如何从查询走到指派。</h2>
+          <p class="section-lead">先找工单、核对 SLA，再确认修改，最后查看源端结果。</p>
+        </div>
+
+        <div class="demo-theater" aria-label="工单处理交互演示">
+          <div class="demo-topbar">
+            <div class="demo-task-title">
+              <h3>查找并指派一条待处理 P1 工单</h3>
+              <span class="badge badge--demo">演示数据</span>
+            </div>
+            <span id="demo-state-badge" class="badge badge--mist badge--pill">准备就绪</span>
+          </div>
+
+          <!-- 5-Step Horizontal Pill Stepper -->
+          <div class="demo-stepper" role="group" aria-label="演示步骤导航">
+            <button type="button" class="stepper-pill" data-demo-step="1"><span class="step-num">1</span>提出任务</button>
+            <button type="button" class="stepper-pill" data-demo-step="2"><span class="step-num">2</span>读取工单</button>
+            <button type="button" class="stepper-pill" data-demo-step="3"><span class="step-num">3</span>核对知识依据</button>
+            <button type="button" class="stepper-pill" data-demo-step="4"><span class="step-num">4</span>核对并确认提案</button>
+            <button type="button" class="stepper-pill" data-demo-step="5"><span class="step-num">5</span>查看结果</button>
+          </div>
+
+          <!-- Main Interactive Stage (Rendered cleanly by main.js with full fallback markup) -->
+          <div id="demo-stage" class="demo-stage">
+            <div class="demo-trace-col" id="demo-trace-col">
+              <div class="demo-ready-card">
+                <p>查看一项工单任务。演示中的记录和人员均为示例。</p>
+                <div>
+                  <button type="button" id="demo-start-btn" class="btn btn--primary">
+                    <svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>
+                    开始演示
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-inspector-col" id="demo-inspector-col">
+              <div class="demo-inspector-head">
+                <h4>演示说明 · 准备态</h4>
+                <span class="badge badge--neutral">无源系统连接</span>
+              </div>
+              <p style="font-size:14px;color:var(--color-muted);line-height:1.7">
+                本演示使用本地合成数据回放一次完整任务链路：读取授权工单 → 核对制度条款 → 在第 4 步冻结提案并强制等待本人确认 → 查看正常核验、取消、待核验或记录冲突结果。
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Controls + Polite Screen Reader Live Region -->
+          <div class="demo-controls">
+            <div class="demo-controls-left">
+              <button type="button" id="demo-prev-btn" class="btn btn--secondary btn--sm" disabled>上一步</button>
+              <button type="button" id="demo-next-btn" class="btn btn--primary btn--sm">下一步</button>
+              <button type="button" id="demo-reset-btn" class="btn btn--secondary btn--sm">
+                <svg class="icon" aria-hidden="true"><use href="#ic-replay"/></svg>
+                重新开始
+              </button>
+            </div>
+            <div class="demo-controls-right">
+              <span id="demo-progress-text" class="demo-progress-text">步骤 0 / 5 · 准备态</span>
+            </div>
+          </div>
+          <div id="demo-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07. BUSINESS SOLUTIONS (#solutions) — 5 Scenarios + S7 Optional Branch
+         ==================================================================== -->
+    <section id="solutions" class="section section--white" aria-labelledby="solutions-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>05 · 业务解决方案</span>
+            <span class="eyebrow-en" lang="en">SOLUTIONS</span>
+          </div>
+          <h2 id="solutions-heading">从具体业务问题开始。</h2>
+          <p class="section-lead">工单处理、合同续约、采购和经营分析各有一条清晰的处理路径。</p>
+        </div>
+
+        <div class="solutions-grid">
+          <!-- S1 -->
+          <article class="solution-card">
+            <div class="solution-card-head">
+              <h3>售后 · 把工单和 SLA 放在一起</h3>
+              <span class="badge badge--mist">S1 · 靶场示例编排</span>
+            </div>
+            <p class="solution-summary">筛出高优先级工单，见条款、核对拟指派人员。</p>
+            <div class="solution-prompt">
+              <span class="solution-prompt-label">员工自然语言示例</span>
+              「查一下未处理的 P1 工单和响应要求。将示例工单分配给值班同事，提交前给我确认。」
+            </div>
+            <div class="solution-meta-grid">
+              <div class="solution-meta-box">
+                <strong>接入条件</strong>
+                已发布授权工单接口 + 售后 SLA 知识库 + 单条写确认门禁
+              </div>
+              <div class="solution-meta-box">
+                <strong>期望成果</strong>
+                工单清单、条款出处与源端指派回执（或待核验状态）
+              </div>
+            </div>
+            <div class="solution-mini-preview">
+              <span><strong>工单画面示意：</strong><span class="mono">DEMO-1042</span> + 《示例 SLA 手册》P1 条款</span>
+              <span class="badge badge--success">已核验回执</span>
+            </div>
+            <button type="button" class="solution-toggle" aria-expanded="false" aria-controls="proc-s1">
+              <span>查看处理过程</span>
+              <svg class="icon" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+            <div id="proc-s1" class="solution-process" hidden>
+              <ol class="process-steps">
+                <li><span class="p-num">01</span><span>通过授权工单查询工具读取当前待处理 P1 记录（只读）。</span></li>
+                <li><span class="p-num">02</span><span>检索《示例 SLA 手册》对应响应要求并附上原文引用。</span></li>
+                <li><span class="p-num">03</span><span>冻结单条指派提案，经本人点击确认后提交并核验源端回执。</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- S4 -->
+          <article class="solution-card">
+            <div class="solution-card-head">
+              <h3>客户成功 · 汇总续约风险</h3>
+              <span class="badge badge--mist">S4 · 联合读取示例</span>
+            </div>
+            <p class="solution-summary">把合同、应收、工单和服务制度汇成风险简报。</p>
+            <div class="solution-prompt">
+              <span class="solution-prompt-label">员工自然语言示例</span>
+              「汇总这份合同的续约风险，标出逾期、未结故障和适用条款。」
+            </div>
+            <div class="solution-meta-grid">
+              <div class="solution-meta-box">
+                <strong>接入条件</strong>
+                经授权的 CRM 合同与回款接口、工单查询工具与服务制度库
+              </div>
+              <div class="solution-meta-box">
+                <strong>期望成果</strong>
+                带三方来源证据的续约风险简报与待跟进事项清单
+              </div>
+            </div>
+            <div class="solution-mini-preview">
+              <span><strong>续约简报示意：</strong>合同回款 + 未结故障 + 服务条款三源对照</span>
+              <span class="badge badge--lilac">三来源证据卡</span>
+            </div>
+            <button type="button" class="solution-toggle" aria-expanded="false" aria-controls="proc-s4">
+              <span>查看处理过程</span>
+              <svg class="icon" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+            <div id="proc-s4" class="solution-process" hidden>
+              <ol class="process-steps">
+                <li><span class="p-num">01</span><span>按账号权限依次调用 CRM 合同与应收接口读取签约和回款状态。</span></li>
+                <li><span class="p-num">02</span><span>关联查询该客户近期未结故障工单并检索对应服务条款。</span></li>
+                <li><span class="p-num">03</span><span>汇总输出带来源标识的续约风险简报，减少人工拼表核对。</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- S2 -->
+          <article class="solution-card">
+            <div class="solution-card-head">
+              <h3>采购 · 按制度核对供应商</h3>
+              <span class="badge badge--neutral">S2 · 分域规则比对</span>
+            </div>
+            <p class="solution-summary">比对档案和红线，输出待复核材料。</p>
+            <div class="solution-prompt">
+              <span class="solution-prompt-label">员工自然语言示例</span>
+              「核对示例供应商的退货率是否超过准入规则阈值，列出还要补的材料。」
+            </div>
+            <div class="solution-meta-grid">
+              <div class="solution-meta-box">
+                <strong>接入条件</strong>
+                员工本人 OAuth 范围供应商接口 + 可见采购准入制度库
+              </div>
+              <div class="solution-meta-box">
+                <strong>期望成果</strong>
+                档案字段、红线阈值、条款出处与待补材料清单（交由人员复核）
+              </div>
+            </div>
+            <button type="button" class="solution-toggle" aria-expanded="false" aria-controls="proc-s2">
+              <span>查看处理过程</span>
+              <svg class="icon" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+            <div id="proc-s2" class="solution-process" hidden>
+              <ol class="process-steps">
+                <li><span class="p-num">01</span><span>按员工个人 OAuth 权限读取授权分域内的供应商档案记录。</span></li>
+                <li><span class="p-num">02</span><span>检索当前可见的采购准入制度，提取退货率红线与材料要求。</span></li>
+                <li><span class="p-num">03</span><span>输出双列规则比对结果并标出缺项，交由采购风控人员复核。</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- S5 -->
+          <article class="solution-card">
+            <div class="solution-card-head">
+              <h3>运营 · 从只读查询到可分享报告</h3>
+              <span class="badge badge--neutral">S5 · 源码路径 · 合成数据</span>
+            </div>
+            <p class="solution-summary">看清数据来源、口径、筛选和图表。</p>
+            <div class="solution-prompt">
+              <span class="solution-prompt-label">员工自然语言示例</span>
+              「对照上季度，哪些地区订单变化最大？把口径、查询和图表一起交付。」
+            </div>
+            <div class="solution-meta-grid">
+              <div class="solution-meta-box">
+                <strong>接入条件</strong>
+                获授权只读数据库 / SQLite 与分析沙箱配置（真实库按部署复验）
+              </div>
+              <div class="solution-meta-box">
+                <strong>期望成果</strong>
+                经校验的只读 SQL、口径说明、图表及可导出 CSV/XLSX/HTML 报告
+              </div>
+            </div>
+            <button type="button" class="solution-toggle" aria-expanded="false" aria-controls="proc-s5">
+              <span>查看处理过程</span>
+              <svg class="icon" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+            <div id="proc-s5" class="solution-process" hidden>
+              <ol class="process-steps">
+                <li><span class="p-num">01</span><span>在主对话选定获授权数据源并查看授权表范围与业务注释。</span></li>
+                <li><span class="p-num">02</span><span>生成并执行经服务端校验的只读 SQL，必要时联合上传表格分析。</span></li>
+                <li><span class="p-num">03</span><span>在受控沙箱中输出可视化图表、摘要报告与可下载数据文件。</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- S6 -->
+          <article class="solution-card solution-card--wide">
+            <div class="solution-card-head">
+              <h3>部门协作 · 汇总多岗位成果</h3>
+              <span class="badge badge--mist">S6 · 组织并行交付</span>
+            </div>
+            <p class="solution-summary">多个岗位各自查证，负责人统一审阅交付。</p>
+            <div class="solution-prompt">
+              <span class="solution-prompt-label">部门负责人自然语言示例</span>
+              「给我一份季度降本建议，请采购、供应商和业务岗位分别调查。」
+            </div>
+            <div class="solution-meta-grid">
+              <div class="solution-meta-box">
+                <strong>接入条件</strong>
+                已发布的智能组织团队配置、各岗位授权只读能力与审阅门禁
+              </div>
+              <div class="solution-meta-box">
+                <strong>期望成果</strong>
+                一份统一建议书、三组独立来源与可回看的各岗位回执
+              </div>
+            </div>
+            <button type="button" class="solution-toggle" aria-expanded="false" aria-controls="proc-s6">
+              <span>查看处理过程</span>
+              <svg class="icon" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+            <div id="proc-s6" class="solution-process" hidden>
+              <ol class="process-steps">
+                <li><span class="p-num">01</span><span>经理岗位按已发布团队拓扑并行委派采购、供应商与业务三个岗位。</span></li>
+                <li><span class="p-num">02</span><span>各岗位在各自授权范围内独立查证并形成阶段回执。</span></li>
+                <li><span class="p-num">03</span><span>由经理合并证据形成单一成果卡，经部门负责人审阅后采纳交付。</span></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+
+        <!-- Optional Readable Branch Card: S7 Controlled Procurement (Org Approval Path) -->
+        <aside class="s7-branch-card" aria-labelledby="s7-heading">
+          <div class="s7-top">
+            <div>
+              <span class="badge badge--lilac badge--pill" style="margin-bottom:8px">可选分支示例 · S7 组织审批路径</span>
+              <h3 id="s7-heading">受控采购操作：本人确认后进入指定审批人处理</h3>
+              <p>
+                上方工单主演示展示个人对话的「本人确认」路径；当企业为高影响写入（如创建补货单）配置了组织审批策略时，本人确认后将进入指定审批人审阅，批准后才执行源端写入。
+              </p>
+            </div>
+            <span class="badge badge--demo">演示数据 · 适用组织策略</span>
+          </div>
+
+          <div class="s7-body">
+            <div class="s7-box">
+              <div class="demo-inspector-head">
+                <h4>冻结采购补货提案</h4>
+                <span class="badge badge--mist">单条写入</span>
+              </div>
+              <p style="font-size:13.5px;color:var(--color-muted)">
+                员工提问：「为示例供应商创建一张补货单，给我看数量和价格再提交。」
+              </p>
+              <dl class="kv-list" style="margin-top:4px">
+                <div class="kv-row"><dt>示例供应商</dt><dd>华东精密件（示例）</dd></div>
+                <div class="kv-row"><dt>补货数量 / 单价</dt><dd class="mono">200 件 · ¥ 145.00（已冻结）</dd></div>
+                <div class="kv-row"><dt>审批策略</dt><dd>采购主管二次审批</dd></div>
+              </dl>
+            </div>
+
+            <div class="s7-box">
+              <div class="demo-inspector-head">
+                <h4>查看组织审批状态</h4>
+                <span id="s7-status-badge" class="badge badge--warn badge--pill">待审批</span>
+              </div>
+              <div class="s7-state-buttons" id="s7-state-group" role="group" aria-label="切换 S7 组织审批状态">
+                <button type="button" data-s7-state="pending" aria-pressed="true">待审批人处理</button>
+                <button type="button" data-s7-state="approved" aria-pressed="false">批准通过</button>
+                <button type="button" data-s7-state="rejected" aria-pressed="false">审批拒绝</button>
+              </div>
+              <div id="s7-state-detail" style="padding:12px 14px;border-radius:10px;background:var(--paper-alt);border:1px solid var(--color-rule);font-size:13.5px;line-height:1.65" aria-live="polite">
+                <strong>已本人确认，待指定审批人处理。</strong><br>
+                提案参数已锁定，等待指定审批人在审批视图中做出批准或拒绝决定；批准前不会向采购源系统发起写入。
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08. PLATFORM ARCHITECTURE (#architecture) — 5-Layer Business + 6-Layer Tech
+         ==================================================================== -->
+    <section id="architecture" class="section section--alt" aria-labelledby="architecture-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>06 · 平台架构</span>
+            <span class="eyebrow-en" lang="en">ARCHITECTURE</span>
+          </div>
+          <h2 id="architecture-heading">一个工作入口，连接企业已有资源。</h2>
+          <p class="section-lead">工作台发起任务，平台按权限调度，业务源系统保留自己的数据和规则。</p>
+        </div>
+
+        <div class="arch-toolbar">
+          <p class="arch-context-note">
+            IntegerAI（项目缩写 <strong>AIWP · Autonomous AI Work Platform</strong>）支持在单企业环境内私有部署。模型和外部连接按企业配置接入。
+          </p>
+          <button
+            type="button"
+            id="tech-arch-toggle"
+            class="btn btn--secondary"
+            aria-expanded="false"
+            aria-controls="tech-architecture-panel"
+          >
+            <span>查看技术架构</span>
+            <svg class="icon" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <!-- Default 5-Layer Business Architecture Diagram -->
+        <div class="arch-diagram-frame" aria-label="IntegerAI 五层业务架构图">
+          <div class="arch-layers-layout">
+            <div class="arch-stack">
+              <div class="arch-layer-card">
+                <div class="arch-layer-label">
+                  <span class="arch-layer-num">01</span>
+                  <strong>发起任务</strong>
+                </div>
+                <div class="arch-layer-body">工作台与组织任务（员工在 Web 工作台或获授权组织任务中用自然语言提出需求）</div>
+              </div>
+
+              <div class="arch-arrow-row">
+                <span class="arch-arrow-line" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-down"/></svg></span>
+                <span class="arch-arrow-tag">登录与授权 · 运行准入</span>
+              </div>
+
+              <div class="arch-layer-card arch-layer-card--hub">
+                <div class="arch-layer-label">
+                  <span class="arch-layer-num">02</span>
+                  <strong>执行任务</strong>
+                </div>
+                <div class="arch-layer-body">Agent 理解、计划、调用和委派（按账号权限与任务配置协调主控 Agent、子智能体或岗位分工）</div>
+              </div>
+
+              <div class="arch-arrow-row">
+                <span class="arch-arrow-line" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-down"/></svg></span>
+                <span class="arch-arrow-tag">按能力与资源授权调用</span>
+              </div>
+
+              <div class="arch-layer-card">
+                <div class="arch-layer-label">
+                  <span class="arch-layer-num">03</span>
+                  <strong>使用能力</strong>
+                </div>
+                <div class="arch-layer-body">业务工具、知识检索、数据分析和 Skill（读取直连；单条写入经冻结提案 → 本人确认 → 适用审批）</div>
+              </div>
+
+              <div class="arch-arrow-row">
+                <span class="arch-arrow-line" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-down"/></svg></span>
+                <span class="arch-arrow-tag">凭据范围 · 库级可见 · 只读 SQL / 确认门禁</span>
+              </div>
+
+              <div class="arch-layer-card">
+                <div class="arch-layer-label">
+                  <span class="arch-layer-num">04</span>
+                  <strong>连接资源</strong>
+                </div>
+                <div class="arch-layer-body">业务系统、知识库、数据库、模型与执行环境（业务源系统始终保留自身记录与规则）</div>
+              </div>
+
+              <div class="arch-arrow-row">
+                <span class="arch-arrow-line" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-down"/></svg></span>
+                <span class="arch-arrow-tag">返回来源、文件、源端回执或待核验</span>
+              </div>
+
+              <div class="arch-layer-card">
+                <div class="arch-layer-label">
+                  <span class="arch-layer-num">05</span>
+                  <strong>核对结果</strong>
+                </div>
+                <div class="arch-layer-body">授权、人工确认、执行记录和成果交付（面向员工与主管呈现可复核的出处、图表与业务回执）</div>
+              </div>
+            </div>
+
+            <!-- Cross-cutting Governance Rail -->
+            <aside class="arch-governance-rail" aria-label="横切治理图例">
+              <div>
+                <span class="mono" style="font-size:11px;letter-spacing:0.08em;color:var(--lilac)">CROSS-CUTTING</span>
+                <h3 style="margin-top:6px">贯穿各环节的治理边界</h3>
+              </div>
+              <div class="gov-rail-list">
+                <div class="gov-rail-item">
+                  <strong>登录与权限</strong>
+                  <span>账号登录、个人凭据 / OAuth、资源级与库级访问控制。</span>
+                </div>
+                <div class="gov-rail-item">
+                  <strong>人审</strong>
+                  <span>单条写入冻结提案与本人确认、组织条件审批及阶段验收。</span>
+                </div>
+                <div class="gov-rail-item">
+                  <strong>过程与结果记录</strong>
+                  <span>工具调用步骤、业务活动回执、待核验状态与可选运行追踪。</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="arch-legend-bar">
+            <span>路径对应说明：与上方 P1 工单演示完全一致（业务系统提供工单记录，知识库提供 SLA 制度，数据连接用于只读分析）。</span>
+            <span class="badge badge--mist">箭头 + 文字共同标识流向与门禁</span>
+          </div>
+        </div>
+
+        <!-- Expandable 6-Layer Technical Architecture Panel -->
+        <div id="tech-architecture-panel" class="tech-arch-panel" hidden tabindex="-1" aria-label="六层技术架构详情">
+          <div class="tech-arch-head">
+            <div>
+              <h3>技术架构与连接规则（6 层视图）</h3>
+              <p style="font-size:13.5px;color:var(--color-muted);margin-top:4px">
+                依据 Gateway / DeerFlow Harness 与 AIWP 扩展结构说明，具体启用项以单企业部署配置为准。
+              </p>
+            </div>
+            <button type="button" id="tech-arch-close" class="btn btn--secondary btn--sm">
+              收起技术架构 (Esc)
+            </button>
+          </div>
+
+          <div class="tech-layers-grid">
+            <article class="tech-layer-card">
+              <h4>1. 用户交互层</h4>
+              <p>公开官网独立提供浏览与合成演示。交互工作台基于 Next.js，涵盖对话工作台、知识中心、数据源、业务活动与智能组织任务。</p>
+            </article>
+            <article class="tech-layer-card">
+              <h4>2. 接入与任务运行层</h4>
+              <p>Nginx 统一汇流，FastAPI Gateway 提供 REST API、身份登录与 LangGraph 兼容运行入口；鉴权后的 Run 将准入策略应用到 Lead Agent、Subagents 或受信组织分派。</p>
+            </article>
+            <article class="tech-layer-card">
+              <h4>3. 平台能力层</h4>
+              <p>AIWP 应用扩展提供业务接入、知识管理与检索、数据分析、组织编排及模型连接；Harness 提供工具发现、Skills、MCP、沙箱、记忆、运行状态与扩展契约。</p>
+            </article>
+            <article class="tech-layer-card">
+              <h4>4. 业务、知识与数据层</h4>
+              <p>企业源系统通过 REST、OpenAPI、远程 HTTP MCP 或受管 Custom Connector 连接；WeKnora 与既有检索插件按配置接入；只读数据源连接器访问授权数据库或 SQLite。</p>
+            </article>
+            <article class="tech-layer-card">
+              <h4>5. 模型、执行与持久化层</h4>
+              <p>通过模型连接与适配器接入已配置供应商；按 Sandbox Provider 提供执行环境；业务状态存于配置的 PostgreSQL，Redis 承担启用的协调职责，线程与成果受管存储。</p>
+            </article>
+            <article class="tech-layer-card">
+              <h4>6. 横切治理</h4>
+              <p>登录与资源访问守卫、身份与凭据范围、写操作冻结提案与本人确认、组织条件审批、源端核验、业务审计、运行状态与可选外部 Trace。</p>
+            </article>
+          </div>
+
+          <div class="tech-rules-table-wrap">
+            <table class="tech-rules-table">
+              <thead>
+                <tr>
+                  <th scope="col">路径（从 → 到）</th>
+                  <th scope="col">连线标签与约束规则</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>访客 → 官网互动演示</td>
+                  <td>「浏览合成数据」，与实际企业应用及业务源系统路径完全分离。</td>
+                </tr>
+                <tr>
+                  <td>工作台 / 组织任务 → Gateway → Agent Runtime</td>
+                  <td>「登录与授权」「运行准入」，服务端统一校验会话与资源范围。</td>
+                </tr>
+                <tr>
+                  <td>业务工具 → 已授权源系统</td>
+                  <td>「读取」直接调用；「单条修改」必须经「冻结提案 → 本人确认 → 适用的组织审批」后执行。</td>
+                </tr>
+                <tr>
+                  <td>知识检索 → 知识库 → 回答引用</td>
+                  <td>「检索」「引用」，用户展开原文引用片段时再次复核库级权限。</td>
+                </tr>
+                <tr>
+                  <td>只读分析 → 数据源 / 上传表格 → Sandbox</td>
+                  <td>「已授权范围」「只读 SQL」「图表和报告」，范围在提问时冻结。</td>
+                </tr>
+                <tr>
+                  <td>Agent Runtime → 工作台</td>
+                  <td>回传「执行步骤、文件、源端回执或待核验」，不掩盖未知状态。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         09. ENTERPRISE SECURITY & GOVERNANCE (#security)
+         ==================================================================== -->
+    <section id="security" class="section section--white" aria-labelledby="security-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>07 · 安全与治理</span>
+            <span class="eyebrow-en" lang="en">SECURITY &amp; GOVERNANCE</span>
+          </div>
+          <h2 id="security-heading">每一次查询和执行，都有明确的权限边界。</h2>
+          <p class="section-lead">按账号开放资源，把重要操作交给人员确认，并保留能核对的记录。</p>
+        </div>
+
+        <div class="security-grid">
+          <article class="security-card">
+            <div class="security-icon" aria-hidden="true"><svg class="icon" style="width:19px;height:19px"><use href="#ic-shield"/></svg></div>
+            <h3>按授权查看</h3>
+            <p>业务工具、知识库、数据库及文件按所属账号和资源范围校验。</p>
+          </article>
+          <article class="security-card">
+            <div class="security-icon" aria-hidden="true"><svg class="icon" style="width:19px;height:19px"><use href="#ic-lock"/></svg></div>
+            <h3>确认后执行</h3>
+            <p>本人确认冻结提案，适用的组织流程按已配置策略审批。</p>
+          </article>
+          <article class="security-card">
+            <div class="security-icon" aria-hidden="true"><svg class="icon" style="width:19px;height:19px"><use href="#ic-layers"/></svg></div>
+            <h3>按任务划分执行与文件</h3>
+            <p>工作文件按线程管理，可按部署选择隔离执行环境。</p>
+          </article>
+          <article class="security-card">
+            <div class="security-icon" aria-hidden="true"><svg class="icon" style="width:19px;height:19px"><use href="#ic-trace"/></svg></div>
+            <h3>回看过程与结果</h3>
+            <p>查看工具步骤、个人业务活动、执行状态和相应审计记录。</p>
+          </article>
+        </div>
+
+        <!-- Interactive 「身份 → 权限 → 提案 → 结果」 Flow (Single Active Violet Halo Rule) -->
+        <div class="gov-flow-shell" aria-label="治理执行边界交互流程">
+          <div class="gov-nodes-bar" id="gov-nodes-bar" role="group" aria-label="选择治理环节查看执行规则">
+            <button type="button" class="gov-node-btn" data-gov-step="identity" aria-pressed="true">
+              <span class="gov-node-num">01</span>
+              <span class="gov-node-text">
+                <strong>身份</strong>
+                <small>账号与凭据归属</small>
+              </span>
+            </button>
+            <span class="gov-arrow" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-right"/></svg></span>
+
+            <button type="button" class="gov-node-btn" data-gov-step="permission" aria-pressed="false">
+              <span class="gov-node-num">02</span>
+              <span class="gov-node-text">
+                <strong>权限</strong>
+                <small>资源与范围准入</small>
+              </span>
+            </button>
+            <span class="gov-arrow" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-right"/></svg></span>
+
+            <button type="button" class="gov-node-btn" data-gov-step="proposal" aria-pressed="false">
+              <span class="gov-node-num">03</span>
+              <span class="gov-node-text">
+                <strong>提案</strong>
+                <small>冻结参数与人审</small>
+              </span>
+            </button>
+            <span class="gov-arrow" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-right"/></svg></span>
+
+            <button type="button" class="gov-node-btn" data-gov-step="result" aria-pressed="false">
+              <span class="gov-node-num">04</span>
+              <span class="gov-node-text">
+                <strong>结果</strong>
+                <small>核验回执与留痕</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="gov-inspector" id="gov-inspector" aria-live="polite" aria-atomic="true">
+            <div>
+              <span id="gov-stage-badge" class="badge badge--mist badge--pill">环节 01 · 身份识别</span>
+              <h4 id="gov-title" style="margin-top:10px">账号登录与凭据绑定</h4>
+              <p id="gov-desc" class="gov-inspector-desc">
+                支持本地账号登录、可配置 OIDC 及个人访问令牌。连接外部业务系统时，可采用个人凭据或浏览器 OAuth 绑定，避免以共享超级账号代查数据。
+              </p>
+              <ul id="gov-rules" class="gov-rules-list">
+                <li>每个任务运行由 Gateway 校验登录态并绑定执行主体</li>
+                <li>聊天协作模式切换不会豁免任何业务身份或权限校验</li>
+                <li>工作文件按线程工作区隔离，不跨无关会话混用</li>
+              </ul>
+            </div>
+            <div class="gov-audit-box">
+              <div class="demo-inspector-head">
+                <strong id="gov-preview-title" style="font-size:14px">示例上下文摘要</strong>
+                <span class="badge badge--demo">演示数据</span>
+              </div>
+              <dl id="gov-preview-kv" class="kv-list" style="margin-top:4px">
+                <div class="kv-row"><dt>登录方式</dt><dd>企业账号 / 可配 OIDC</dd></div>
+                <div class="kv-row"><dt>业务凭据</dt><dd>员工个人 OAuth 授权态</dd></div>
+                <div class="kv-row"><dt>工作区边界</dt><dd class="mono">thread-demo-1042</dd></div>
+              </dl>
+              <p class="gov-disclaimer">
+                注：执行隔离与追踪覆盖范围按部署所选 Sandbox Provider 与外部 Trace 开关确定；安全合规材料及第三方认证以正式发布授权为准。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. MODELS & ECOSYSTEM (#ecosystem)
+         ==================================================================== -->
+    <section id="ecosystem" class="section section--alt" aria-labelledby="ecosystem-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span>08 · 模型与生态</span>
+            <span class="eyebrow-en" lang="en">MODELS &amp; ECOSYSTEM</span>
+          </div>
+          <h2 id="ecosystem-heading">按业务需要配置模型、工具和连接。</h2>
+          <p class="section-lead">模型供应商、知识引擎和接入方式可按部署启用。</p>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card eco-card--wide">
+            <h3>模型连接</h3>
+            <p>配置个人连接、共享模型，查看已验证能力。</p>
+            <div class="eco-tags" aria-label="可配置模型供应商示例">
+              <span class="eco-tag">DeepSeek</span>
+              <span class="eco-tag">OpenAI</span>
+              <span class="eco-tag">阿里云百炼</span>
+              <span class="eco-tag">智谱 GLM</span>
+              <span class="eco-tag">Kimi</span>
+              <span class="eco-tag">MiniMax</span>
+              <span class="eco-tag">火山方舟</span>
+              <span class="eco-tag">OpenAI 兼容连接</span>
+            </div>
+            <p class="eco-note">
+              以上列举为可配置的连接类别及厂商示例，模型覆盖、部署可用性与实时能力需逐项验证，不代表官方合作背书。
+            </p>
+          </article>
+
+          <article class="eco-card eco-card--wide">
+            <h3>业务连接</h3>
+            <p>REST、OpenAPI、远程 HTTP MCP 及受管 Custom Connector。</p>
+            <div class="eco-tags">
+              <span class="eco-tag">手工 REST</span>
+              <span class="eco-tag">选择性 OpenAPI 导入</span>
+              <span class="eco-tag">远程 HTTP MCP</span>
+              <span class="eco-tag">受管 Custom Connector</span>
+            </div>
+            <p class="eco-note">
+              管理员在连接工作台发布工具契约并配置权限范围，源系统保留核心业务规则。
+            </p>
+          </article>
+
+          <article class="eco-card">
+            <h3>工具接入</h3>
+            <p>内置工具、MCP、自定义 Skill 和 Python 扩展。</p>
+            <div class="eco-tags">
+              <span class="eco-tag">内置工具</span>
+              <span class="eco-tag">MCP</span>
+              <span class="eco-tag">自定义 Skill</span>
+              <span class="eco-tag">Python 扩展</span>
+            </div>
+          </article>
+
+          <article class="eco-card">
+            <h3>知识引擎</h3>
+            <p>WeKnora 知识管理及检索、RAGFlow 等可配置的检索接入。</p>
+            <div class="eco-tags">
+              <span class="eco-tag">WeKnora 知识管理</span>
+              <span class="eco-tag">RAGFlow 检索接入</span>
+            </div>
+          </article>
+
+          <article class="eco-card">
+            <h3>数据接入</h3>
+            <p>PostgreSQL、MySQL、Oracle 与上传 SQLite。</p>
+            <div class="eco-tags">
+              <span class="eco-tag">PostgreSQL</span>
+              <span class="eco-tag">MySQL</span>
+              <span class="eco-tag">Oracle</span>
+              <span class="eco-tag">上传 SQLite</span>
+            </div>
+          </article>
+        </div>
+
+        <details class="eco-scope-disclosure">
+          <summary>
+            <span>查看配置范围与启用说明</span>
+            <svg class="icon chev" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="eco-scope-body">
+            <div class="eco-scope-item">
+              <strong>模型与凭据范围</strong>
+              <p>支持管理员统一配置的共享模型，也支持按部署权限开通用户私有模型连接，并可对模型能力进行验证。</p>
+            </div>
+            <div class="eco-scope-item">
+              <strong>知识与数据引擎边界</strong>
+              <p>WeKnora 与 RAGFlow 能力范围相互独立；数据库分析需按目标实例完成对应驱动与只读授权验收。</p>
+            </div>
+            <div class="eco-scope-item">
+              <strong>可选项目与消息渠道</strong>
+              <p>工作台支持按项目组织会话资料；配置后可按需接入飞书、Slack、Telegram、Discord 或钉钉等渠道（能力准入以各渠道配置为准）。</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. FINAL CTA (#cta) — Signature 24px Full-Gradient Card
+         ==================================================================== -->
+    <section id="cta" class="cta-section" aria-labelledby="cta-heading">
+      <div class="shell">
+        <div class="cta-card on-dark">
+          <h2 id="cta-heading">从一项真实的工作开始。</h2>
+          <p class="cta-card-lead">先看一项任务如何完成，或进入已授权的 IntegerAI 工作台。</p>
+          <div class="cta-actions">
+            <a class="btn btn--light" href="#demo">
+              观看任务演示
+              <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--ghost-dark" href="#architecture">查看平台架构</a>
+          </div>
+          <div class="cta-receipt-chip" aria-label="任务回执片段示意">
+            <span class="cta-receipt-dot" aria-hidden="true"></span>
+            <span class="mono">DEMO-R1042</span>
+            <span>· 已核验 · 负责人：值班工程师</span>
+            <span style="opacity:0.75">（演示数据）</span>
+          </div>
+          <p class="cta-deploy-note">
+            当前静态原型未配置外部实例地址，已按规范呈现站内演示与架构入口；部署配置已批准入口后，将提供「进入平台」与「查看开发文档」。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       12. SITE FOOTER (#site-footer) — Signature 32px Night #1A1450 Shell
+       ====================================================================== -->
+  <footer id="site-footer" class="site-footer-wrap">
+    <div class="shell">
+      <div class="footer-shell on-dark">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <g>
+                <path fill="rgba(226,223,255,0.68)" d="M56.786 40.102L55.256 43.798L46.017 39.971L47.547 36.275Z"/>
+                <path fill="rgba(226,223,255,0.68)" d="M23.898 56.786L20.202 55.256L24.029 46.017L27.725 47.547Z"/>
+                <path fill="rgba(226,223,255,0.68)" d="M7.214 23.898L8.744 20.202L17.983 24.029L16.453 27.725Z"/>
+                <path fill="rgba(226,223,255,0.68)" d="M55.447 20.664L56.595 23.436L51.052 25.732L49.904 22.961Z"/>
+                <path fill="rgba(226,223,255,0.68)" d="M43.336 55.447L40.564 56.595L38.268 51.052L41.039 49.904Z"/>
+                <path fill="rgba(226,223,255,0.68)" d="M8.553 43.336L7.405 40.564L12.948 38.268L14.096 41.039Z"/>
+                <path fill="rgba(226,223,255,0.68)" d="M20.664 8.553L23.436 7.405L25.732 12.948L22.961 14.096Z"/>
+                <rect fill="#FFFFFF" x="29.5" y="20" width="5" height="24"/>
+                <path fill="#C3C0FF" d="M40.102 7.214L43.798 8.744L39.971 17.983L36.275 16.453Z"/>
+              </g>
+            </svg>
+            <div class="footer-brand-text">
+              <strong>IntegerAI</strong>
+              <span>企业级业务 AI 中台</span>
+            </div>
+          </div>
+
+          <nav class="footer-nav" aria-label="页脚导航">
+            <a href="#capabilities">平台能力</a>
+            <a href="#solutions">解决方案</a>
+            <a href="#architecture">平台架构</a>
+            <a href="#home">返回顶部 ↑</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            原型数据声明：本页面为 IntegerAI（AIWP）官方网站一期设计原型。页面中的工单编号、制度条款、合同续约、供应商档案、图表数据与审批状态均为本地合成的「演示数据」，不连接任何真实企业系统；正式能力边界、外部文档及平台入口以目标部署配置和批准发布资料为准。
+          </p>
+          <span class="mono" style="opacity:0.8">IntegerAI · AIWP Prototype</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>

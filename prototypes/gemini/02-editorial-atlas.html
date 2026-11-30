@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sd-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var saved = params.get("theme") || localStorage.getItem("integerai-proto-theme") || "dark";
+        if (saved !== "light" && saved !== "dark") saved = "dark";
+        document.documentElement.dataset.sdTheme = saved;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = saved;
+      } catch (e) {}
+    })();
+  </script>
+  <title>IntegerAI — 方案 B：企业架构图谱（极简画报版）</title>
+  <meta name="description" content="IntegerAI 企业级智能工作平台：真实业务闭环、跨人审批与智能组织协同。">
+  <link rel="stylesheet" href="../shared-tokens.css">
+  <style>
+    .wrap {
+      width: min(1200px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 62px;
+      background: color-mix(in oklab, var(--sd-bg) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sd-border-soft);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      color: var(--sd-muted);
+    }
+    .nav-links a:hover { color: var(--sd-fg); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-sd), border-color var(--dur-fast), transform var(--dur-fast);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-lg { height: 46px; padding: 0 24px; font-size: 15px; }
+    .btn-primary { background: var(--sd-btn-primary-bg); color: var(--sd-btn-primary-fg); }
+    .btn-primary:hover { background: var(--sd-btn-primary-hover); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; border-color: var(--sd-border); color: var(--sd-fg); }
+    .btn-ghost:hover { background: var(--sd-surface); border-color: var(--sd-border-strong); }
+    .btn-icon { width: 38px; height: 38px; padding: 0; border-color: var(--sd-border); background: var(--sd-surface); color: var(--sd-muted); }
+    .btn-icon:hover { color: var(--sd-fg); }
+
+    /* Screen 1: Crisp 50/50 Split Hero */
+    .hero {
+      min-height: min(calc(100dvh - 62px), 840px);
+      display: flex;
+      align-items: center;
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--sd-border-soft);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 4.5vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-copy {
+      font-size: 17px;
+      color: var(--sd-muted);
+      max-width: 38ch;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-tag {
+      font-size: 12.5px;
+      color: var(--sd-fg-2);
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--sd-border);
+      background: var(--sd-surface);
+    }
+
+    /* Live Interactive StaffDeck Desk (Simplified & Ultra-legible) */
+    .live-desk {
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-xl);
+      background: var(--sd-surface);
+      box-shadow: var(--sd-elev-frame);
+      overflow: hidden;
+    }
+    .desk-top {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--sd-border-soft);
+      background: var(--sd-surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .desk-stages {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .stage-pill {
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--sd-border);
+      background: var(--sd-surface);
+      color: var(--sd-muted);
+    }
+    .stage-pill.done { color: var(--sd-success); border-color: color-mix(in oklab, var(--sd-success) 32%, transparent); }
+    .stage-pill.active { color: var(--sd-fg); border-color: var(--sd-accent); background: var(--sd-accent-soft); }
+    .desk-body {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+    .state-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--sd-border);
+      background: var(--sd-bg);
+      width: fit-content;
+    }
+    .state-btn {
+      height: 30px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--sd-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .state-btn[aria-pressed="true"] {
+      background: var(--sd-surface-warm);
+      color: var(--sd-fg);
+    }
+    .proposal-card {
+      border: 1px solid var(--sd-border);
+      border-left: 3px solid var(--sd-warn);
+      border-radius: var(--r-md);
+      background: var(--sd-bg);
+      padding: 18px;
+      transition: border-left-color var(--dur-base) var(--ease-sd);
+    }
+    .proposal-card.is-approval { border-left-color: var(--sd-accent); }
+    .proposal-card.is-approved { border-left-color: var(--sd-success); }
+    .prop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .prop-title { font-size: 14px; font-weight: 600; }
+    .prop-badge { font-size: 11.5px; padding: 2px 9px; border-radius: var(--r-pill); font-weight: 500; }
+    .prop-badge.warn { background: var(--sd-warn-soft); color: var(--sd-warn); }
+    .prop-badge.info { background: var(--sd-accent-soft); color: var(--sd-accent); }
+    .prop-badge.ok { background: var(--sd-success-soft); color: var(--sd-success); }
+    .prop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .prop-table tr { border-top: 1px solid var(--sd-border-soft); }
+    .prop-table td { padding: 9px 4px; }
+    .prop-table td:first-child { color: var(--sd-meta); }
+    .prop-table td:last-child { color: var(--sd-fg); text-align: right; }
+
+    /* Screen 2: Visual Case Gallery (70% Screenshot, 30% Clean Tabs) */
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--sd-border-soft);
+    }
+    .band-warm {
+      background: var(--sd-surface-warm);
+    }
+    .sec-title {
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      margin-bottom: 36px;
+    }
+    .sec-title span {
+      color: var(--sd-muted);
+      font-weight: 400;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .case-nav {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .case-btn {
+      text-align: left;
+      padding: 20px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--sd-border);
+      background: var(--sd-surface);
+      cursor: pointer;
+      display: grid;
+      gap: 8px;
+      transition: border-color var(--dur-fast), transform var(--dur-fast);
+    }
+    .case-btn:hover {
+      border-color: var(--sd-border-strong);
+      transform: translateY(-1px);
+    }
+    .case-btn[aria-selected="true"] {
+      border-color: var(--sd-accent);
+      background: var(--sd-bg);
+    }
+    .case-btn strong {
+      font-size: 16.5px;
+      font-weight: 600;
+    }
+    .case-btn span {
+      font-size: 13.5px;
+      color: var(--sd-muted);
+    }
+    .case-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .chip {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--sd-border);
+      color: var(--sd-fg-2);
+    }
+    .case-stage {
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: #0a0c0f;
+      box-shadow: var(--sd-elev-raised);
+      min-height: 460px;
+    }
+    .case-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      transition: transform 400ms var(--ease-sd);
+    }
+    .case-stage:hover img { transform: scale(1.015); }
+
+    /* Screen 3: Typographic Guardrail Tiles (Big Code Anchors, Tiny Word Count) */
+    .guard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .guard-tile {
+      padding: 28px 24px;
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-lg);
+      background: var(--sd-surface);
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .guard-code {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--sd-fg);
+    }
+    .guard-code.warn { color: var(--sd-warn); }
+    .guard-code.accent { color: var(--sd-accent); }
+    .guard-code.ok { color: var(--sd-success); }
+    .guard-tile h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .guard-tile p {
+      font-size: 13.5px;
+      color: var(--sd-muted);
+    }
+
+    /* Screen 4: Clean Docs Entry Row */
+    .docs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .doc-tile {
+      padding: 22px 20px;
+      border: 1px solid var(--sd-border);
+      border-radius: var(--r-lg);
+      background: var(--sd-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform var(--dur-fast), border-color var(--dur-fast);
+    }
+    .doc-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--sd-accent);
+    }
+    .doc-tile strong {
+      display: block;
+      font-size: 15.5px;
+      margin-bottom: 3px;
+    }
+    .doc-tile span {
+      font-size: 13px;
+      color: var(--sd-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--sd-meta);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+      .guard-grid, .docs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav-links { display: none; }
+      .guard-grid, .docs-row { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/integerai.svg" alt="IntegerAI" width="24" height="24">
+        <span>IntegerAI</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#cases">真实闭环</a>
+        <a href="#guards">安全红线</a>
+        <a href="#docs">使用文档</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-icon" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a class="btn btn-primary" href="#docs">操作文档</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-enter>
+      <div class="wrap hero-grid">
+        <div>
+          <h1>让自主 AI 运行在<br>企业审批边界之内</h1>
+          <p class="hero-copy">
+            连接业务系统与多岗位智能组织，每一次写入都冻结确认、留痕可查。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#docs">阅读使用文档</a>
+            <a class="btn btn-ghost btn-lg" href="#cases">查看实战闭环</a>
+          </div>
+          <div class="hero-tags mono">
+            <span class="hero-tag">单企业私有部署</span>
+            <span class="hero-tag">REST · OpenAPI · MCP</span>
+            <span class="hero-tag">智能组织 /org</span>
+          </div>
+        </div>
+
+        <div class="live-desk" aria-label="提案与门禁实时状态卡片">
+          <div class="desk-top">
+            <div class="desk-stages mono">
+              <span class="stage-pill done">✓ 定损</span>
+              <span class="stage-pill done">✓ 风控</span>
+              <span class="stage-pill active" id="stage3-pill">● 采购执行</span>
+            </div>
+            <span class="mono" style="font-size:12px;color:var(--sd-meta);white-space:nowrap;">691k / 10M</span>
+          </div>
+
+          <div class="desk-body">
+            <div class="state-switch" role="group" aria-label="切换流转阶段">
+              <button class="state-btn" type="button" aria-pressed="true" data-state="confirm">1. 确认</button>
+              <button class="state-btn" type="button" aria-pressed="false" data-state="approval">2. 审批</button>
+              <button class="state-btn" type="button" aria-pressed="false" data-state="receipt">3. 回执</button>
+            </div>
+
+            <div class="proposal-card" id="proposal-card">
+              <div class="prop-head">
+                <span class="prop-title mono">create_large_replacement_po</span>
+                <span class="prop-badge warn mono" id="prop-badge">等待本人确认</span>
+              </div>
+              <table class="prop-table mono">
+                <tbody>
+                  <tr><td>供应商 / 物料</td><td>VEN-E03 · SKU-CLD-100</td></tr>
+                  <tr><td>数量与金额</td><td>12 台 · ¥19,440</td></tr>
+                  <tr><td>upstream_called</td><td id="prop-upstream">false（源端零写入）</td></tr>
+                  <tr><td>receipt_ref</td><td id="prop-receipt">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-warm" id="cases">
+      <div class="wrap">
+        <h2 class="sec-title">真实业务实景，<span>而非静态演示稿。</span></h2>
+
+        <div class="gallery-grid">
+          <div class="case-nav" role="tablist" aria-label="真实案例切换">
+            <button class="case-btn" role="tab" aria-selected="true" data-case="c1">
+              <strong>紧急售后跨岗闭环</strong>
+              <span>定损 → 风控门禁 → 跨人审批落库</span>
+              <div class="case-chips mono">
+                <span class="chip">单岗返工</span>
+                <span class="chip">PO-2026-9001</span>
+              </div>
+            </button>
+
+            <button class="case-btn" role="tab" aria-selected="false" data-case="c2">
+              <strong>三岗并行季度降本</strong>
+              <span>三线并发只读取数，汇合单一建议书</span>
+              <div class="case-chips mono">
+                <span class="chip">3 岗并行</span>
+                <span class="chip">0 写入</span>
+              </div>
+            </button>
+
+            <button class="case-btn" role="tab" aria-selected="false" data-case="c3">
+              <strong>组织 Skill 自进化</strong>
+              <span>历史返工提炼 → 体检 → 锁版发布</span>
+              <div class="case-chips mono">
+                <span class="chip">0 blocker</span>
+                <span class="chip">不可变 v5</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="case-stage">
+            <img id="case-img" src="assets/org-pipeline-closed.png" alt="紧急售后跨岗闭环交付实景">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guards">
+      <div class="wrap">
+        <h2 class="sec-title">写进网关的四道红线，<span>不受对话模式豁免。</span></h2>
+
+        <div class="guard-grid">
+          <article class="guard-tile">
+            <div class="guard-code warn mono">0 写入</div>
+            <h3>写前冻结预览</h3>
+            <p>确认前上游零调用，取消改参独立成单。</p>
+          </article>
+          <article class="guard-tile">
+            <div class="guard-code accent mono">409</div>
+            <h3>严禁自审与回放</h3>
+            <p>大额写操作强制跨人审批，旧提案自动失效。</p>
+          </article>
+          <article class="guard-tile">
+            <div class="guard-code mono">412</div>
+            <h3>乐观锁防覆盖</h3>
+            <p>If-Match 校验 ETag，源端变更即阻断写入。</p>
+          </article>
+          <article class="guard-tile">
+            <div class="guard-code ok mono">10M</div>
+            <h3>预算实耗熔断</h3>
+            <p>任务级 Token 快照封顶，超限即时熔断止损。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs" style="border-bottom:0;">
+      <div class="wrap">
+        <h2 class="sec-title">完整操作手册，<span>随模块持续同步。</span></h2>
+        <div class="docs-row">
+          <a class="doc-tile" href="#docs">
+            <div><strong>01 快速上手</strong><span>登录导览与首个闭环</span></div>
+            <span class="mono">→</span>
+          </a>
+          <a class="doc-tile" href="#docs">
+            <div><strong>02 员工工作台</strong><span>对话、知识库与确认</span></div>
+            <span class="mono">→</span>
+          </a>
+          <a class="doc-tile" href="#docs">
+            <div><strong>03 业务与 /org</strong><span>接入、审批与团队编排</span></div>
+            <span class="mono">→</span>
+          </a>
+          <a class="doc-tile" href="#docs">
+            <div><strong>04 运维与剧本</strong><span>私有部署与案例库</span></div>
+            <span class="mono">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="mono">IntegerAI · Prototype B v2 (Minimal Editorial Atlas)</span>
+      <span>StaffDeck Signal Desk · Default Dark</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STATES = {
+        confirm: { cls: "proposal-card", badge: "等待本人确认", bCls: "prop-badge warn mono", up: "false（源端零写入）", rec: "—", s3: "● 等待确认", s3Done: false },
+        approval: { cls: "proposal-card is-approval", badge: "等待经理审批", bCls: "prop-badge info mono", up: "false（自审返回 409）", rec: "待审批放行", s3: "● 等待审批", s3Done: false },
+        receipt: { cls: "proposal-card is-approved", badge: "已落库 · 禁重发", bCls: "prop-badge ok mono", up: "true（HTTP 201）", rec: "PO-2026-9001", s3: "✓ 已交付归档", s3Done: true }
+      };
+      var sBtns = document.querySelectorAll(".state-btn");
+      var card = document.getElementById("proposal-card");
+      var badge = document.getElementById("prop-badge");
+      var up = document.getElementById("prop-upstream");
+      var rec = document.getElementById("prop-receipt");
+      var s3 = document.getElementById("stage3-pill");
+      sBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var d = STATES[b.dataset.state];
+          sBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          card.className = d.cls;
+          badge.textContent = d.badge;
+          badge.className = d.bCls;
+          up.textContent = d.up;
+          rec.textContent = d.rec;
+          s3.textContent = d.s3;
+          s3.className = d.s3Done ? "stage-pill done" : "stage-pill active";
+        });
+      });
+
+      var CASES = {
+        c1: ["assets/org-pipeline-closed.png", "紧急售后跨岗闭环交付实景"],
+        c2: ["assets/org-parallel-delivery.png", "三岗并行降本调研汇总实景"],
+        c3: ["assets/org-skill-evolution.png", "组织 Skill 安全体检与 Diff 实景"]
+      };
+      var cBtns = document.querySelectorAll(".case-btn");
+      var cImg = document.getElementById("case-img");
+      cBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var item = CASES[b.dataset.case];
+          cBtns.forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+          cImg.src = item[0];
+          cImg.alt = item[1];
+        });
+      });
+
+      function applyTheme(next) {
+        document.documentElement.dataset.sdTheme = next;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = next;
+        var icon = document.getElementById("theme-icon");
+        if (icon) icon.textContent = next === "dark" ? "☀" : "☾";
+        try { localStorage.setItem("integerai-proto-theme", next); } catch (e) {}
+      }
+      applyTheme(document.documentElement.dataset.sdTheme || "dark");
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        applyTheme(document.documentElement.dataset.sdTheme === "light" ? "dark" : "light");
+      });
+      window.addEventListener("message", function (ev) {
+        if (ev.data && ev.data.type === "set-theme" && (ev.data.theme === "dark" || ev.data.theme === "light")) {
+          applyTheme(ev.data.theme);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

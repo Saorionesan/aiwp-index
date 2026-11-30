@@ -1,0 +1,324 @@
+/* ==========================================================================
+   AIWP Design System — tokens.css (homepage prototypes copy)
+   Signal Desk / 信号台 · v0.2.0
+
+   Two layers:
+   1. Shared schema tokens (--bg, --surface, --fg, --accent, type, space,
+      radius, elevation, motion, layout) consumed by every AIWP surface.
+   2. AIWP extension tokens (--aiwp-*) for shell dimensions, component
+      metrics, tinted states and z-deepseek. Extensions never replace the
+      shared contract; they only fill gaps it leaves open.
+
+   Theme model:
+   - :root is the light theme.
+   - [data-theme="dark"] can be set on <html> or on any subtree.
+   - System dark applies only when no explicit data-theme is present.
+
+   Fonts are bundled locally under assets/fonts/ (SIL OFL 1.1). CJK falls
+   back to the platform UI face; no CJK webfont is shipped.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- Surface ---------------------------------------------------------- */
+  --bg: #f6f7f9;                 /* canvas: cool paper */
+  --surface: #ffffff;            /* cards, sidebar, composer */
+  --surface-warm: #f3f3f0;       /* agent band, inset paper, quiet blocks */
+
+  /* ---- Foreground ------------------------------------------------------- */
+  --fg: #15171a;                 /* primary ink */
+  --fg-2: #3c424b;               /* body copy */
+  --muted: #5e6672;              /* secondary labels */
+  --meta: #656e7b;               /* metadata, timestamps, helper */
+
+  /* ---- Border ----------------------------------------------------------- */
+  --border: #e2e6ec;             /* card edge, control edge */
+  --border-soft: #eef1f4;        /* row divider, inner hairline */
+
+  /* ---- Accent ----------------------------------------------------------- */
+  --accent: #1f5aff;             /* AIWP cobalt: live, focus, selection, links */
+  --accent-on: #ffffff;
+  --accent-hover: #1749d6;
+  --accent-active: #123bb0;
+
+  /* ---- Status ----------------------------------------------------------- */
+  --success: #127a46;
+  --warn: #9a5b00;
+  --danger: #c22b2b;
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-display: "Geist", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Geist", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+  --text-4xl: 64px;
+
+  --leading-body: 1.6;
+  --leading-tight: 1.18;
+  --tracking-display: -0.025em;
+
+  /* ---- Spacing (4px base) ----------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-20: 80px;
+
+  --section-y-desktop: 64px;
+  --section-y-tablet: 48px;
+  --section-y-phone: 32px;
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-sm: 8px;              /* chips, small icon buttons */
+  --radius-md: 10px;             /* controls, menu items */
+  --radius-lg: 14px;             /* cards, dialogs, composer */
+  --radius-pill: 9999px;
+
+  /* ---- Elevation -------------------------------------------------------- */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 2px rgba(21, 23, 26, 0.04),
+    0 10px 28px rgba(21, 23, 26, 0.06);
+
+  /* ---- Focus ------------------------------------------------------------ */
+  --focus-ring: 0 0 0 2px var(--surface),
+    0 0 0 4px color-mix(in oklab, var(--accent), transparent 42%);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --motion-fast: 140ms;          /* hover, focus, micro feedback */
+  --motion-base: 200ms;          /* surface and layout state changes */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container-max: 1280px;
+  --container-gutter-desktop: 24px;
+  --container-gutter-tablet: 20px;
+  --container-gutter-phone: 16px;
+
+  /* ======================================================================
+     AIWP extensions
+     ====================================================================== */
+
+  /* Shell */
+  --aiwp-sidebar-w: 232px;
+  --aiwp-sidebar-collapsed-w: 64px;
+  --aiwp-header-h: 56px;
+  --aiwp-mobile-header-h: 52px;
+  --aiwp-mobile-nav-h: 64px;
+  --aiwp-content-max: 1200px;
+  --aiwp-chat-max: 760px;
+
+  /* Component metrics */
+  --aiwp-radius-xl: 20px;        /* agent cards, feature cards, empty states */
+  --aiwp-control-h-sm: 28px;
+  --aiwp-control-h-md: 34px;
+  --aiwp-control-h-lg: 40px;
+  --aiwp-touch: 44px;
+  --aiwp-row-h: 56px;
+
+  /* State tints and mixes */
+  --aiwp-hover-bg: color-mix(in oklab, var(--fg) 4%, transparent);
+  --aiwp-sunken-bg: color-mix(in oklab, var(--fg) 3%, var(--surface));
+  --aiwp-selected-bg: color-mix(in oklab, var(--accent) 7%, var(--surface));
+  --aiwp-accent-soft: color-mix(in oklab, var(--accent) 10%, var(--surface));
+  --aiwp-success-soft: color-mix(in oklab, var(--success) 11%, var(--surface));
+  --aiwp-warn-soft: color-mix(in oklab, var(--warn) 12%, var(--surface));
+  --aiwp-danger-soft: color-mix(in oklab, var(--danger) 10%, var(--surface));
+  --aiwp-border-strong: color-mix(in oklab, var(--border), var(--fg) 14%);
+  --aiwp-primary-hover: color-mix(in oklab, var(--fg), var(--bg) 12%);
+  --aiwp-primary-active: color-mix(in oklab, var(--fg), var(--bg) 20%);
+  --aiwp-scrim: rgba(10, 12, 16, 0.52);
+  --aiwp-shadow-soft: 0 8px 24px rgba(10, 12, 16, 0.08);
+  --aiwp-shadow-pop: 0 16px 48px rgba(10, 12, 16, 0.18);
+  --aiwp-shadow-modal: 0 32px 80px rgba(10, 12, 16, 0.28);
+
+  /* Data visualisation only: these hues never enter ordinary UI chrome. */
+  --aiwp-chart-1: #1f5aff;
+  --aiwp-chart-2: #0e7c86;
+  --aiwp-chart-3: #b4643c;
+  --aiwp-chart-4: #6b5bd2;
+  --aiwp-chart-5: #127a46;
+  --aiwp-chart-grid: color-mix(in oklab, var(--border) 72%, var(--surface));
+  --aiwp-chart-track: color-mix(in oklab, var(--fg) 8%, var(--surface));
+
+  /* Motion extras */
+  --aiwp-motion-enter: 220ms;
+  --aiwp-motion-exit: 150ms;
+  --aiwp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --aiwp-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layering */
+  --aiwp-z-sticky: 20;
+  --aiwp-z-header: 30;
+  --aiwp-z-overlay: 100;
+  --aiwp-z-toast: 200;
+}
+
+/* Explicit dark theme: can scope to a subtree for documentation fixtures. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d0f12;
+  --surface: #15181d;
+  --surface-warm: #1b1f25;
+
+  --fg: #f3f5f8;
+  --fg-2: #c9d0d9;
+  --muted: #9aa3b0;
+  --meta: #7e8896;
+
+  --border: #2a3038;
+  --border-soft: #20252c;
+
+  --accent: #7c9cff;
+  --accent-on: #0a0d12;
+  --accent-hover: #91acff;
+  --accent-active: #a7bcff;
+
+  --success: #4ade80;
+  --warn: #f5b545;
+  --danger: #ff7b72;
+
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 14px 36px rgba(0, 0, 0, 0.34);
+
+  --focus-ring: 0 0 0 2px var(--surface),
+    0 0 0 4px color-mix(in oklab, var(--accent), transparent 48%);
+
+  --aiwp-scrim: rgba(0, 0, 0, 0.64);
+  --aiwp-shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --aiwp-shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --aiwp-shadow-modal: 0 36px 90px rgba(0, 0, 0, 0.65);
+  --aiwp-chart-1: #7c9cff;
+  --aiwp-chart-2: #4cc9c0;
+  --aiwp-chart-3: #e0926a;
+  --aiwp-chart-4: #a99bff;
+  --aiwp-chart-5: #4ade80;
+  --aiwp-chart-grid: color-mix(in oklab, var(--border) 80%, var(--surface));
+  --aiwp-chart-track: color-mix(in oklab, var(--fg) 8%, var(--surface));
+  --aiwp-hover-bg: color-mix(in oklab, var(--fg) 6%, transparent);
+  --aiwp-sunken-bg: color-mix(in oklab, var(--fg) 5%, var(--surface));
+  --aiwp-selected-bg: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  --aiwp-accent-soft: color-mix(in oklab, var(--accent) 16%, var(--surface));
+  --aiwp-success-soft: color-mix(in oklab, var(--success) 16%, var(--surface));
+  --aiwp-warn-soft: color-mix(in oklab, var(--warn) 16%, var(--surface));
+  --aiwp-danger-soft: color-mix(in oklab, var(--danger) 14%, var(--surface));
+  --aiwp-border-strong: color-mix(in oklab, var(--border), var(--fg) 18%);
+  --aiwp-primary-hover: color-mix(in oklab, var(--fg), var(--bg) 14%);
+  --aiwp-primary-active: color-mix(in oklab, var(--fg), var(--bg) 22%);
+}
+
+/* System dark, only when the page has not chosen a theme explicitly. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+
+    --bg: #0d0f12;
+    --surface: #15181d;
+    --surface-warm: #1b1f25;
+
+    --fg: #f3f5f8;
+    --fg-2: #c9d0d9;
+    --muted: #9aa3b0;
+    --meta: #7e8896;
+
+    --border: #2a3038;
+    --border-soft: #20252c;
+
+    --accent: #7c9cff;
+    --accent-on: #0a0d12;
+    --accent-hover: #91acff;
+    --accent-active: #a7bcff;
+
+    --success: #4ade80;
+    --warn: #f5b545;
+    --danger: #ff7b72;
+
+    --elev-ring: 0 0 0 1px var(--border);
+    --elev-raised: 0 1px 2px rgba(0, 0, 0, 0.45),
+      0 14px 36px rgba(0, 0, 0, 0.34);
+
+    --focus-ring: 0 0 0 2px var(--surface),
+      0 0 0 4px color-mix(in oklab, var(--accent), transparent 48%);
+
+    --aiwp-scrim: rgba(0, 0, 0, 0.64);
+    --aiwp-shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --aiwp-shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.55);
+    --aiwp-shadow-modal: 0 36px 90px rgba(0, 0, 0, 0.65);
+    --aiwp-chart-1: #7c9cff;
+    --aiwp-chart-2: #4cc9c0;
+    --aiwp-chart-3: #e0926a;
+    --aiwp-chart-4: #a99bff;
+    --aiwp-chart-5: #4ade80;
+    --aiwp-chart-grid: color-mix(in oklab, var(--border) 80%, var(--surface));
+    --aiwp-chart-track: color-mix(in oklab, var(--fg) 8%, var(--surface));
+    --aiwp-hover-bg: color-mix(in oklab, var(--fg) 6%, transparent);
+    --aiwp-sunken-bg: color-mix(in oklab, var(--fg) 5%, var(--surface));
+    --aiwp-selected-bg: color-mix(in oklab, var(--accent) 12%, var(--surface));
+    --aiwp-accent-soft: color-mix(in oklab, var(--accent) 16%, var(--surface));
+    --aiwp-success-soft: color-mix(in oklab, var(--success) 16%, var(--surface));
+    --aiwp-warn-soft: color-mix(in oklab, var(--warn) 16%, var(--surface));
+    --aiwp-danger-soft: color-mix(in oklab, var(--danger) 14%, var(--surface));
+    --aiwp-border-strong: color-mix(in oklab, var(--border), var(--fg) 18%);
+    --aiwp-primary-hover: color-mix(in oklab, var(--fg), var(--bg) 14%);
+    --aiwp-primary-active: color-mix(in oklab, var(--fg), var(--bg) 22%);
+  }
+}
+
+/* Reduced motion collapses durations at the token layer, so every component
+   that consumes --motion-* follows automatically. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --aiwp-motion-enter: 0ms;
+    --aiwp-motion-exit: 0ms;
+  }
+}
+
+/* ==========================================================================
+   Reference: semantic roles
+   --bg            page canvas
+   --surface       card / sidebar / composer
+   --surface-warm  quiet inset band, agent artwork ground
+   --fg            headings, primary values
+   --fg-2          body copy
+   --muted         secondary labels, nav rest state
+   --meta          timestamps, helper, table meta
+   --border        structural edge
+   --border-soft   row divider
+   --accent        live state, focus, selection, links, one run action
+   --success/warn/danger  state only; never decoration
+   ========================================================================== */
