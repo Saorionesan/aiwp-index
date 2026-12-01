@@ -5,13 +5,13 @@ sidebar:
   order: 4
 ---
 
-IntegerAI 遵循 **扩展优先（Extension-First）** 原则：核心仓库保持通用、克制、易升级；企业专属中间件、数据源适配器、自定义审批钩子、网关路由或消息通道，均推荐以标准 **Python Extension** 扩展包形态交付，而非直接侵入修改核心代码。
+IntegerAI 遵循扩展优先（Extension-First）原则：核心仓库保持通用且便于升级；企业定制的中间件、数据源适配器、审批钩子、网关路由或消息通道，推荐以标准 Python Extension 扩展包的形式接入，而不是直接修改核心代码。
 
 ## 1. 安全边界：`config.yaml -> plugins:`
 
-- 扩展加载声明严格放在运维受控的 `config.yaml` 顶层 `plugins:` 列表中，**绝不放在可通过 Gateway API 动态写入的 `extensions_config.json` 中**。
-- 扩展构建钩子与运行时代码均以 Gateway 权限执行，因此只应安装来自企业内部或完全受信任源的扩展包。
-- 扩展仅在 Gateway 启动时按确定顺序加载；任何安装、升级、启用、停用或移除操作完成后，都**必须重启 Gateway** 方可生效。
+- 扩展加载清单仅写在运维受控的 `config.yaml` 顶层 `plugins:` 列表中，**不放在可通过 Gateway API 写入的 `extensions_config.json` 中**。
+- 扩展构建钩子与运行时代码均以 Gateway 权限执行，因此只应安装来自企业内部或受信任来源的扩展包。
+- 扩展只在 Gateway 启动时按固定顺序加载；任何安装、升级、启用、停用或移除操作完成后，都**必须重启 Gateway** 才会生效。
 
 ## 2. 公共契约包与八大贡献点
 

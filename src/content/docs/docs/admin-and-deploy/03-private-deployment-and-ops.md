@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-IntegerAI 采用 **单企业私有化部署** 形态，生产环境直接使用预构建镜像运行，宿主机无需安装 Node.js、Python、pnpm 或上传源码。
+IntegerAI 采用单企业私有化部署。生产环境直接运行预构建镜像，宿主机无需安装 Node.js、Python、pnpm，也不需要上传源码。
 
 ## 1. V4 推荐服务拓扑
 
@@ -101,13 +101,13 @@ stream_bridge:
 
 ## 3. 日常启停、日志与更新脚本（`aiwp.sh`）
 
-所有应用启停与更新操作统一使用 `/opt/aiwp/app/aiwp.sh`（严格限定管理 `gateway` 与 `frontend` 两个服务，绝不触碰数据库、Redis 或镜像清理）：
+所有应用启停与更新操作统一使用 `/opt/aiwp/app/aiwp.sh`（仅管理 `gateway` 与 `frontend` 两个服务，不操作数据库、Redis 或镜像清理）：
 
 | 命令 | 行为说明 |
 | --- | --- |
 | `sh /opt/aiwp/app/aiwp.sh start` | 按当前 `.env` 与 Compose 启动前后端并等待健康检查通过 |
 | `sh /opt/aiwp/app/aiwp.sh restart` | 重启已创建容器并等待健康检查（保持已有容器配置与环境变量不变） |
-| `sh /opt/aiwp/app/aiwp.sh stop` | 优雅停止前后端容器，保留镜像与挂载数据 |
+| `sh /opt/aiwp/app/aiwp.sh stop` | 正常停止前后端容器，保留镜像与挂载数据 |
 | `sh /opt/aiwp/app/aiwp.sh update` | 重新加载 `.env` 与 Compose，先拉取两个目标镜像再重建容器并等待健康检查 |
 
 - 默认健康检查超时为 `600` 秒，大版本升级时可按需放大：`AIWP_WAIT_TIMEOUT=900 sh /opt/aiwp/app/aiwp.sh update`。

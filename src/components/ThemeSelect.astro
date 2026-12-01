@@ -1,0 +1,190 @@
+---
+/**
+ * Custom segmented capsule ThemeSelect replacing Starlight's native <select>.
+ * Integrates seamlessly with StarlightThemeProvider & localStorage('starlight-theme').
+ */
+---
+
+<starlight-theme-select>
+  <div class="ia-theme-switch" role="radiogroup" aria-label={Astro.locals.t('themeSelect.accessibleLabel')}>
+    <button
+      type="button"
+      class="ia-theme-opt"
+      role="radio"
+      aria-checked="false"
+      data-theme-value="light"
+      title={Astro.locals.t('themeSelect.light')}
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <span>浅色</span>
+    </button>
+    <button
+      type="button"
+      class="ia-theme-opt"
+      role="radio"
+      aria-checked="false"
+      data-theme-value="dark"
+      title={Astro.locals.t('themeSelect.dark')}
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+      </svg>
+      <span>深色</span>
+    </button>
+    <button
+      type="button"
+      class="ia-theme-opt"
+      role="radio"
+      aria-checked="true"
+      data-theme-value="auto"
+      title={Astro.locals.t('themeSelect.auto')}
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+        <path d="M8 20h8M12 16v4"></path>
+      </svg>
+      <span>自动</span>
+    </button>
+  </div>
+</starlight-theme-select>
+
+<script is:inline>
+  (() => {
+    const stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    const current = stored === 'light' || stored === 'dark' ? stored : 'auto';
+    document.querySelectorAll('starlight-theme-select .ia-theme-opt').forEach((btn) => {
+      const active = btn.getAttribute('data-theme-value') === current;
+      btn.setAttribute('aria-checked', String(active));
+      btn.classList.toggle('is-active', active);
+    });
+  })();
+</script>
+
+<script>
+  type Theme = 'auto' | 'dark' | 'light';
+
+  const storageKey = 'starlight-theme';
+
+  const parseTheme = (theme: unknown): Theme =>
+    theme === 'auto' || theme === 'dark' || theme === 'light' ? theme : 'auto';
+
+  const loadTheme = (): Theme =>
+    parseTheme(typeof localStorage !== 'undefined' && localStorage.getItem(storageKey));
+
+  function storeTheme(theme: Theme): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(storageKey, theme === 'light' || theme === 'dark' ? theme : '');
+    }
+  }
+
+  const getPreferredColorScheme = (): 'light' | 'dark' =>
+    matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+  function syncButtons(theme: Theme): void {
+    document.querySelectorAll('starlight-theme-select .ia-theme-opt').forEach((btn) => {
+      const active = btn.getAttribute('data-theme-value') === theme;
+      btn.setAttribute('aria-checked', String(active));
+      btn.classList.toggle('is-active', active);
+      if (btn instanceof HTMLButtonElement) {
+        btn.tabIndex = active ? 0 : -1;
+      }
+    });
+  }
+
+  function applyTheme(theme: Theme): void {
+    document.documentElement.dataset.theme = theme === 'auto' ? getPreferredColorScheme() : theme;
+    storeTheme(theme);
+    syncButtons(theme);
+  }
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (loadTheme() === 'auto') applyTheme('auto');
+  });
+
+  class StarlightThemeSelect extends HTMLElement {
+    constructor() {
+      super();
+      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('.ia-theme-opt'));
+      syncButtons(loadTheme());
+
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          applyTheme(parseTheme(btn.getAttribute('data-theme-value')));
+        });
+        btn.addEventListener('keydown', (event) => {
+          let nextIdx = -1;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+            nextIdx = (idx + 1) % buttons.length;
+          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+            nextIdx = (idx - 1 + buttons.length) % buttons.length;
+          }
+          if (nextIdx !== -1) {
+            event.preventDefault();
+            const target = buttons[nextIdx];
+            target.focus();
+            applyTheme(parseTheme(target.getAttribute('data-theme-value')));
+          }
+        });
+      });
+    }
+  }
+
+  if (!customElements.get('starlight-theme-select')) {
+    customElements.define('starlight-theme-select', StarlightThemeSelect);
+  }
+</script>
+
+<style>
+  .ia-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9999px;
+    background: var(--ia-pill-track);
+    border: 1px solid var(--ia-pill-border);
+  }
+
+  .ia-theme-opt {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .ia-theme-opt:hover {
+    color: var(--sl-color-white);
+  }
+
+  .ia-theme-opt:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .ia-theme-opt.is-active {
+    background: var(--ia-pill-active-bg);
+    color: var(--ia-pill-active-fg);
+    font-weight: 600;
+    box-shadow: var(--ia-pill-active-shadow);
+  }
+
+  .ia-theme-opt.is-active svg {
+    color: var(--ia-pill-active-icon);
+  }
+</style>

@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://saorionesan.github.io',
+  site: 'https://integer-ai.top',
   base: '/',
   trailingSlash: 'ignore',
   integrations: [
@@ -27,13 +27,17 @@ export default defineConfig({
         alt: 'IntegerAI',
       },
       favicon: '/assets/integerai.svg',
+      components: {
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
+      },
       customCss: ['./src/styles/starlight-theme.css'],
       head: [
         {
           tag: 'meta',
           attrs: {
             name: 'theme-color',
-            content: '#1A1450',
+            content: '#0B0C10',
           },
         },
       ],
@@ -44,7 +48,6 @@ export default defineConfig({
       pagination: true,
       lastUpdated: false,
       sidebar: [
-        { label: '← 返回 IntegerAI 官网', link: '/' },
         { label: '文档总览', slug: 'docs' },
         {
           label: '01 · 快速开始',
