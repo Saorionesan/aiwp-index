@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+
+# Local env
+.env
+.env.*

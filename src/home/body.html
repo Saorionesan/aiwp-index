@@ -1,0 +1,2581 @@
+<a class="skip-link" href="#main-content" data-i18n="skip">跳至正文内容</a>
+
+  <!-- Inline SVG Sprite: Official IntegerAI Stepped-Ring Mark + Crisp UI Icons -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="ia-stepper-logo" viewBox="0 0 64 64">
+        <path d="M56.786 40.102L55.256 43.798L46.017 39.971L47.547 36.275Z" fill="var(--ia-mu)"/>
+        <path d="M23.898 56.786L20.202 55.256L24.029 46.017L27.725 47.547Z" fill="var(--ia-mu)"/>
+        <path d="M7.214 23.898L8.744 20.202L17.983 24.029L16.453 27.725Z" fill="var(--ia-mu)"/>
+        <path d="M55.447 20.664L56.595 23.436L51.052 25.732L49.904 22.961Z" fill="var(--ia-mu)"/>
+        <path d="M43.336 55.447L40.564 56.595L38.268 51.052L41.039 49.904Z" fill="var(--ia-mu)"/>
+        <path d="M8.553 43.336L7.405 40.564L12.948 38.268L14.096 41.039Z" fill="var(--ia-mu)"/>
+        <path d="M20.664 8.553L23.436 7.405L25.732 12.948L22.961 14.096Z" fill="var(--ia-mu)"/>
+        <path d="M40.102 7.214L43.798 8.744L39.971 17.983L36.275 16.453Z" fill="var(--ia-mu)"/>
+        <rect x="29.5" y="20" width="5" height="24" fill="var(--ia-fg)"/>
+        <path d="M40.102 7.214L43.798 8.744L39.971 17.983L36.275 16.453Z" fill="var(--ia-ac)"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 5.1M4 5v6h6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.6 3 7.8 7 9 4-1.2 7-4.4 7-9V6l-7-3Z"/><path d="m9.2 12.2 2 2 3.8-4"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 7h8M8 11h6"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+      <symbol id="i-org" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.2A.5.5 0 0 1 5 17.8V6.5Z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3 14.3 9.7 21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4.5"/><path d="m12 12 8-8m-3 0h3v3m-4 1 2 2"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       01. Header · Compact Adaptive Frosted Navigation (LoopForge-Inspired)
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#home" aria-label="IntegerAI 企业级 AI 业务中台，返回顶部" data-i18n-aria="aria.brand">
+        <svg class="ia-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <use href="#ia-stepper-logo"/>
+        </svg>
+        <span class="brand-name">IntegerAI</span>
+        <span class="brand-tag" lang="en">AIWP</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航" data-i18n-aria="aria.mainNav">
+        <a class="nav-link" id="nav-home-link" href="#home" aria-current="location">
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span data-i18n="hdr.home">首页</span>
+        </a>
+
+        <div class="nav-dropdown" id="nav-products-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger"
+            id="nav-products-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="nav-products-menu"
+          >
+            <span class="nav-active-dot" aria-hidden="true"></span>
+            <span data-i18n="hdr.products">产品</span>
+            <svg class="icon nav-dropdown-chevron" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <use href="#i-chevron"/>
+            </svg>
+          </button>
+
+          <div id="nav-products-menu" class="nav-dropdown-menu" role="menu" aria-labelledby="nav-products-btn" hidden>
+            <div class="nav-dropdown-header">
+              <span data-i18n="hdr.dd.eyebrow">IntegerAI 业务中台核心模块</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a class="nav-dd-item" role="menuitem" href="#home" data-dd-target="#home">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-grid"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.0.t">中台全景</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.0.d">一屏总览系统、知识、数据与治理底座</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#hub-systems" data-dd-target="#hub-systems">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-plug"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.1.t">业务系统连接中心</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.1.d">REST / OpenAPI / MCP 工具发布与授权</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#hub-knowledge" data-dd-target="#hub-knowledge">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-book"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.2.t">企业知识中心</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.2.d">知识库权限管理、多轮补查与原文溯源</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#hub-data" data-dd-target="#hub-data">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-db"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.3.t">受控数据源分析</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.3.d">只读 SQL、业务口径与沙箱图表交付</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#hub-governance" data-dd-target="#hub-governance">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-shield"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.4.t">受控执行与治理</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.4.d">提案冻结、确认审批与源端核验门禁</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#hub-org" data-dd-target="#hub-org">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-org"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.5.t">智能组织空间</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.5.d">多岗位协作、阶段门禁与 Skill 进化</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#ecosystem" data-dd-target="#ecosystem">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-layers"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.6.t">模型连接与生态</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.6.d">私有/共享模型纳管、能力中心与扩展</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#architecture" data-dd-target="#architecture">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-lock"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.7.t">平台架构与部署</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.7.d">企业私有部署与六层技术架构</span>
+                </span>
+              </a>
+              <a class="nav-dd-item" role="menuitem" href="#scenarios" data-dd-target="#scenarios">
+                <span class="nav-dd-icon"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-spark"/></svg></span>
+                <span class="nav-dd-copy">
+                  <span class="nav-dd-title" data-i18n="hdr.dd.8.t">业务落地场景</span>
+                  <span class="nav-dd-desc" data-i18n="hdr.dd.8.d">一套中台支撑多条企业业务线</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a class="nav-link" id="nav-docs-link" href="/docs/">
+          <span data-i18n="hdr.docs">使用文档</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle"
+          aria-label="切换中英文 / Switch Language"
+        >
+          <span class="lang-opt is-active" data-lang-opt="zh">中文</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <a class="btn btn--primary header-cta" href="#hub-governance">
+          <span data-i18n="hdr.cta">观看演示</span>
+          <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#i-arrow"/>
+          </svg>
+        </a>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="打开导航菜单"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+        >
+          <svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <use href="#i-menu"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" hidden></div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端主导航" data-i18n-aria="aria.mobileNav" hidden>
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link" href="#home">
+        <span data-i18n="hdr.home">首页</span>
+        <span class="mono">00</span>
+      </a>
+
+      <details class="mobile-accordion" open>
+        <summary>
+          <span data-i18n="hdr.products">产品</span>
+          <svg class="icon mobile-accordion-caret" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#i-chevron"/>
+          </svg>
+        </summary>
+        <div class="mobile-accordion-list">
+          <a class="mobile-sub-link" href="#home"><strong data-i18n="hdr.dd.0.t">中台全景</strong><span data-i18n="hdr.dd.0.d">一屏总览系统、知识、数据与治理底座</span></a>
+          <a class="mobile-sub-link" href="#hub-systems"><strong data-i18n="hdr.dd.1.t">业务系统连接中心</strong><span data-i18n="hdr.dd.1.d">REST / OpenAPI / MCP 工具发布与授权</span></a>
+          <a class="mobile-sub-link" href="#hub-knowledge"><strong data-i18n="hdr.dd.2.t">企业知识中心</strong><span data-i18n="hdr.dd.2.d">知识库权限管理、多轮补查与原文溯源</span></a>
+          <a class="mobile-sub-link" href="#hub-data"><strong data-i18n="hdr.dd.3.t">受控数据源分析</strong><span data-i18n="hdr.dd.3.d">只读 SQL、业务口径与沙箱图表交付</span></a>
+          <a class="mobile-sub-link" href="#hub-governance"><strong data-i18n="hdr.dd.4.t">受控执行与治理</strong><span data-i18n="hdr.dd.4.d">提案冻结、确认审批与源端核验门禁</span></a>
+          <a class="mobile-sub-link" href="#hub-org"><strong data-i18n="hdr.dd.5.t">智能组织空间</strong><span data-i18n="hdr.dd.5.d">多岗位协作、阶段门禁与 Skill 进化</span></a>
+          <a class="mobile-sub-link" href="#ecosystem"><strong data-i18n="hdr.dd.6.t">模型连接与生态</strong><span data-i18n="hdr.dd.6.d">私有/共享模型纳管、能力中心与扩展</span></a>
+          <a class="mobile-sub-link" href="#architecture"><strong data-i18n="hdr.dd.7.t">平台架构与部署</strong><span data-i18n="hdr.dd.7.d">企业私有部署与六层技术架构</span></a>
+          <a class="mobile-sub-link" href="#scenarios"><strong data-i18n="hdr.dd.8.t">业务落地场景</strong><span data-i18n="hdr.dd.8.d">一套中台支撑多条企业业务线</span></a>
+        </div>
+      </details>
+
+      <a class="mobile-nav-link" id="mobile-docs-link" href="/docs/">
+        <span data-i18n="hdr.docs">使用文档</span>
+        <span class="mono">DOCS</span>
+      </a>
+
+      <div class="mobile-lang-row">
+        <span data-i18n="mob.lang">界面语言</span>
+        <button
+          type="button"
+          id="mobile-lang-toggle"
+          class="lang-toggle lang-toggle--surface"
+          aria-label="切换中英文 / Switch Language"
+        >
+          <span class="lang-opt is-active" data-lang-opt="zh">中文</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <a class="btn btn--primary" href="#hub-governance">
+        <span data-i18n="hdr.cta">观看演示</span>
+        <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--secondary" href="#architecture" data-i18n="mob.arch">查看私有化部署架构</a>
+    </div>
+  </nav>
+
+  <div class="docs-modal-footer">
+        <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span data-i18n="docs.footer">说明：实际在线文档 URL 随各企业私有化部署环境绑定；本导览面板展示标准文档专题结构，并可直接跳转至页内对应交互窗口。</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         02. Hero · 深靛至淡紫渐变首屏（中台全景）
+         ==================================================================== -->
+    <section id="home" class="hero-section on-dark" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.pill">IntegerAI · 企业级 AI 业务中台（AIWP）</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">
+            <span class="nowrap-phrase">把企业系统、</span><span class="nowrap-phrase">知识与数据，</span><br class="hero-br">
+            <span class="nowrap-phrase">连成可治理的</span><span class="nowrap-phrase"> AI 业务中台。</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            IntegerAI（AIWP）为企业提供统一的业务系统连接、知识中心、受控数据分析、安全执行门禁与智能组织编排底座。让员工与多岗位智能体在权限边界内，通过自然语言完成查询、分析、协作与经确认的业务执行。
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="btn btn--white" href="#hub-systems">
+              <span data-i18n="hero.cta1">体验中台实操</span>
+              <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <use href="#i-arrow"/>
+              </svg>
+            </a>
+            <a class="btn btn--ghost-dark" href="#architecture" data-i18n="hero.cta2">查看技术架构</a>
+          </div>
+        </div>
+
+        <!-- Elevated 24px-Radius Mist-Violet Studio Frame: Middle-Platform Panorama -->
+        <div class="hero-showcase" id="hero-panorama" data-autoplay-section="hero">
+          <div class="fp2-shell fp2-shell--hero">
+            <div class="fp2-app" role="region" aria-label="IntegerAI 中台全景界面示意" data-i18n-aria="aria.heroApp">
+              <div class="fp2-topbar">
+                <div class="fp2-topbar-left">
+                  <span class="fp2-dot-cluster" aria-hidden="true">
+                    <span class="fp2-dot fp2-dot--primary"></span>
+                    <span class="fp2-dot"></span>
+                    <span class="fp2-dot"></span>
+                  </span>
+                  <span class="route-pill">/workspace</span>
+                  <span class="ui-tag ui-tag--violet" data-i18n="hero.console">中台全景控制台</span>
+                </div>
+                <div class="fp2-topbar-right">
+                  <span class="demo-tag" data-i18n="demo.tag">界面示意 · 演示数据</span>
+                  <button type="button" class="replay-pill" id="hero-replay" style="min-height:30px;padding:0 12px;font-size:12px;">
+                    <svg class="icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+                    <span data-i18n="replay.all">重播全景</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="fp2-body">
+                <!-- Authentic /workspace Sidebar -->
+                <aside class="ia-sidebar" aria-label="个人工作台侧栏示意" data-mobile-context="当前位置：工作台 · /workspace" data-i18n-mobile-ctx="mctx.hero">
+                  <div class="ia-sidebar-brand">
+                    <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                    <div class="ia-sidebar-brand-text">
+                      <strong>IntegerAI</strong>
+                      <span data-i18n="brand.sub">智能工作平台</span>
+                    </div>
+                  </div>
+                  <div class="ia-nav-list">
+                    <div class="ia-nav-item is-active" data-hero-nav="0"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.workspace">工作台</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.newchat">新对话</span></div>
+                    <div class="ia-nav-item" data-hero-nav="3"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.chats">对话</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav.models">模型供应商</span></div>
+                    <div class="ia-nav-item" data-hero-nav="2"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="nav.datasources">数据源</span></div>
+                    <div class="ia-nav-item" data-hero-nav="1"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav.knowledge">知识中心</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.agents">智能体中心</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.schedules">定时任务</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="nav.business">业务中心</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.capabilities">能力中心</span></div>
+                    <div class="ia-nav-group-label" data-i18n="nav.sysadmin">系统管理</div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.systems">系统连接中心</span></div>
+                    <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.depts">部门 / 业务组</span></div>
+                  </div>
+                  <div class="ia-sidebar-footer">
+                    <span class="ia-sidebar-version">v2.0.0 · IntegerAI</span>
+                    <span class="kbd-chip">⌘K</span>
+                  </div>
+                </aside>
+
+                <!-- Main Panorama Workspace -->
+                <div class="fp2-workspace">
+                  <div class="hero-win-header">
+                    <div class="hero-pillar-tabs" role="tablist" aria-label="中台全景能力节点切换">
+                      <button type="button" class="pillar-pill" role="tab" aria-selected="true" data-hero-pillar="0" data-i18n="hero.pillar.0">系统连接 · 4 已发布</button>
+                      <button type="button" class="pillar-pill" role="tab" aria-selected="false" data-hero-pillar="1" data-i18n="hero.pillar.1">知识中心 · 原文溯源</button>
+                      <button type="button" class="pillar-pill" role="tab" aria-selected="false" data-hero-pillar="2" data-i18n="hero.pillar.2">只读数据 · SQL/图表</button>
+                      <button type="button" class="pillar-pill" role="tab" aria-selected="false" data-hero-pillar="3" data-i18n="hero.pillar.3">受控门禁 · 待确认</button>
+                    </div>
+                    <span class="ui-tag ui-tag--neutral mono" id="hero-active-route">资产接入 → 系统连接中心</span>
+                  </div>
+
+                  <div class="panorama-canvas">
+                    <div class="panorama-flow" aria-label="企业资产到受控业务交付链路">
+                      <button type="button" class="focus-node pano-node is-active-node" data-hero-node="0">
+                        <div class="pano-node-top">
+                          <span class="pano-node-step">LAYER 01</span>
+                          <span class="ui-tag ui-tag--violet">REST / MCP</span>
+                        </div>
+                        <h3 data-i18n="hero.node.0.t">业务系统连接中心</h3>
+                        <p data-i18n="hero.node.0.d">纳管 ProcureFlow / CRM / ERP，按版本发布只读与单条写入业务工具。</p>
+                        <div class="pano-node-meta" data-i18n="hero.node.0.m">4 工具已发布 · 权限隔离</div>
+                      </button>
+
+                      <span class="pano-connector" data-hero-conn="0" aria-hidden="true"></span>
+
+                      <button type="button" class="focus-node pano-node" data-hero-node="1">
+                        <div class="pano-node-top">
+                          <span class="pano-node-step">LAYER 02</span>
+                          <span class="ui-tag ui-tag--neutral" data-i18n="hero.node.1.tag">知识中心</span>
+                        </div>
+                        <h3 data-i18n="hero.node.1.t">企业知识中心</h3>
+                        <p data-i18n="hero.node.1.d">制度与合同知识库按部门授权，支持分轮定向补查与原文权限复核。</p>
+                        <div class="pano-node-meta" data-i18n="hero.node.1.m">3 知识库就绪 · 原文溯源</div>
+                      </button>
+
+                      <span class="pano-connector" data-hero-conn="1" aria-hidden="true"></span>
+
+                      <button type="button" class="focus-node pano-node" data-hero-node="2">
+                        <div class="pano-node-top">
+                          <span class="pano-node-step">LAYER 03</span>
+                          <span class="ui-tag ui-tag--neutral">Read-Only</span>
+                        </div>
+                        <h3 data-i18n="hero.node.2.t">受控数据源分析</h3>
+                        <p data-i18n="hero.node.2.d">限定可见表、隐藏敏感列并加载业务口径，校验只读 SQL 生成图表文件。</p>
+                        <div class="pano-node-meta" data-i18n="hero.node.2.m">PostgreSQL · 敏感列屏蔽</div>
+                      </button>
+
+                      <span class="pano-connector" data-hero-conn="2" aria-hidden="true"></span>
+
+                      <button type="button" class="focus-node pano-node" data-hero-node="3">
+                        <div class="pano-node-top">
+                          <span class="pano-node-step">LAYER 04</span>
+                          <span class="ui-tag ui-tag--warn" data-i18n="hero.node.3.tag">硬门禁</span>
+                        </div>
+                        <h3 data-i18n="hero.node.3.t">受控执行与组织协作</h3>
+                        <p data-i18n="hero.node.3.d">写入前冻结提案，经本人确认或跨人审批后幂等执行，并核验源端回执。</p>
+                        <div class="pano-node-meta" data-i18n="hero.node.3.m">提案冻结 → 确认 → 核验</div>
+                      </button>
+                    </div>
+
+                    <!-- Live Inspector Bar driven by active pillar -->
+                    <div class="panorama-inspector" aria-live="polite">
+                      <div class="pano-inspector-copy">
+                        <strong id="hero-insp-title">系统连接中心：启用、授权与确认三权分离</strong>
+                        <p id="hero-insp-desc">通过手工 REST、选择性 OpenAPI 导入、远程 HTTP MCP 与受管 Custom Connector 纳管现有接口；员工仅可调用被授权的已发布工具版本。</p>
+                      </div>
+                      <div class="pano-inspector-facts" id="hero-insp-facts"></div>
+                    </div>
+                  </div>
+
+                  <!-- Authentic IntegerAI Chat Composer Bar -->
+                  <div class="ia-composer" aria-label="IntegerAI 工作台对话输入框示意">
+                    <div class="ia-composer-box">
+                      <div class="ia-composer-prompt">
+                        <span id="hero-composer-text">核对华东区 Q3 超预算采购单，对照采购制度生成单条审批变更提案…</span>
+                        <span class="ia-composer-placeholder" data-i18n="hero.comp.ph">今天我能为您做些什么？</span>
+                      </div>
+                      <div class="ia-composer-bar">
+                        <div class="ia-composer-chips">
+                          <span class="composer-chip">@</span>
+                          <span class="composer-chip" data-i18n="hero.comp.attach">附件</span>
+                          <span class="composer-chip" data-i18n="hero.comp.skills">技能</span>
+                          <span class="composer-chip composer-chip--active" data-i18n="hero.comp.auto">自动执行 ▾</span>
+                          <span class="composer-chip" id="hero-chip-kb" data-i18n="hero.comp.kb">知识库</span>
+                          <span class="composer-chip" id="hero-chip-db" data-i18n="hero.comp.db">选择数据库</span>
+                        </div>
+                        <div class="composer-right">
+                          <span class="composer-chip" data-i18n="hero.comp.model">DeepSeek Flash · 开启 ▾</span>
+                          <span class="composer-send" aria-hidden="true">
+                            <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-send"/></svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. Why Middle Platform · 为什么企业需要「AI 业务中台」
+         ==================================================================== -->
+    <section id="pain-points" class="section section--compact-top" aria-labelledby="pain-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">00</span>
+            <span lang="en">WHY MIDDLE PLATFORM</span>
+          </div>
+          <h2 id="pain-title" class="section-title" data-i18n="pain.title">企业落地 AI，缺的不是又一个聊天框，而是统一中台。</h2>
+          <p class="section-lead" data-i18n="pain.lead">
+            单点对话助手难以安全触达真实业务系统，也无法沉淀跨岗位协作边界。IntegerAI 将接口接入、制度检索、只读分析与写操作治理收敛为一套可管控的业务中台。
+          </p>
+        </div>
+
+        <div class="contrast-grid">
+          <article class="contrast-card">
+            <div class="contrast-num">
+              <span class="contrast-badge" data-i18n="pain.c1.b">痛点 01 · 系统接入</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="pain.c1.tag">连接治理</span>
+            </div>
+            <h3 data-i18n="pain.c1.t">业务系统异构，接口难安全开放给 AI</h3>
+            <p class="contrast-problem" data-i18n="pain.c1.p">
+              采购、ERP、CRM、工单接口分散在不同协议与认证体系中；直接把密钥交给模型既不可控，也无法追溯到具体员工账号。
+            </p>
+            <div class="contrast-solution">
+              <span class="contrast-solution-label" lang="en">IntegerAI Resolution</span>
+              <p data-i18n="pain.c1.s">统一通过 REST / OpenAPI / HTTP MCP / Custom Connector 纳管、版本化发布并按账号授权，支持平台服务账号与用户 OAuth 分离。</p>
+            </div>
+          </article>
+
+          <article class="contrast-card">
+            <div class="contrast-num">
+              <span class="contrast-badge" data-i18n="pain.c2.b">痛点 02 · 知识与数据</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="pain.c2.tag">可溯源分析</span>
+            </div>
+            <h3 data-i18n="pain.c2.t">制度文档与业务数据库割裂，结果难核验</h3>
+            <p class="contrast-problem" data-i18n="pain.c2.p">
+              制度条款躺在文档库，经营明细躺在数据库；传统问答难以同步对齐业务口径，结论缺少原文出处且存在越权查表风险。
+            </p>
+            <div class="contrast-solution">
+              <span class="contrast-solution-label" lang="en">IntegerAI Resolution</span>
+              <p data-i18n="pain.c2.s">将知识中心原文引用与受控只读 SQL 纳入同一运行上下文，严格限定可见表、隐藏敏感列，口径与出处随时可查。</p>
+            </div>
+          </article>
+
+          <article class="contrast-card">
+            <div class="contrast-num">
+              <span class="contrast-badge" data-i18n="pain.c3.b">痛点 03 · 执行与协同</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="pain.c3.tag">硬门禁编排</span>
+            </div>
+            <h3 data-i18n="pain.c3.t">停留在回答建议，不敢进入写操作与跨岗协作</h3>
+            <p class="contrast-problem" data-i18n="pain.c3.p">
+              业务变更担心模型幻觉、重复提交或缺少审批留痕；复杂跨部门任务靠人工反复搬运上下文，经验也无法持续沉淀。
+            </p>
+            <div class="contrast-solution">
+              <span class="contrast-solution-label" lang="en">IntegerAI Resolution</span>
+              <p data-i18n-html="pain.c3.s">内置「提案冻结 → 本人确认 → 组织审批 → 源端核验」硬门禁，并在独立 <code class="inline-code">/org</code> 智能组织空间支持多岗位编排与复盘沉淀。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: 业务系统连接中心 (/workspace/admin/business-systems)
+         ==================================================================== -->
+    <section id="hub-systems" class="section section--alt" aria-labelledby="systems-title" data-autoplay-section="systems">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">01</span>
+            <span lang="en">SYSTEM CONNECTION HUB</span>
+          </div>
+          <h2 id="systems-title" class="section-title" data-i18n="sys.title">把企业现有接口，发布为受控可编排的业务工具。</h2>
+          <p class="section-lead" data-i18n="sys.lead">
+            支持手工 REST、选择性 OpenAPI 导入、远程 HTTP MCP 与受管 Custom Connector。启用、授权与确认三权分离。
+          </p>
+        </div>
+
+        <div class="chapter-toolbar">
+          <div class="step-pills" role="tablist" aria-label="业务系统连接中心演示步骤" data-stepper="systems">
+            <button type="button" class="step-pill" role="tab" aria-selected="true" data-step="0"><span class="step-pill-idx">01</span><span data-i18n="sys.s0">连接配置</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="1"><span class="step-pill-idx">02</span><span data-i18n="sys.s1">OpenAPI 选择性导入</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="2"><span class="step-pill-idx">03</span><span data-i18n="sys.s2">发布业务 Tool 与护栏</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="3"><span class="step-pill-idx">04</span><span data-i18n="sys.s3">用户 Tool 授权就绪</span></button>
+          </div>
+          <button type="button" class="replay-pill" data-replay="systems">
+            <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+            <span data-i18n="replay.step">重播实操</span>
+          </button>
+        </div>
+
+        <div class="fp2-shell">
+          <div class="fp2-app" role="region" aria-label="业务系统连接中心实时操作窗口示意">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill">/workspace/admin/business-systems</span>
+                <span class="ui-tag ui-tag--violet" id="sys-topbar-status">连接管理 · 健康探测正常</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="demo.tag">界面示意 · 演示数据</span>
+              </div>
+            </div>
+
+            <div class="fp2-body">
+              <!-- Real /workspace Sidebar -->
+              <aside class="ia-sidebar" aria-label="工作台导航示意" data-mobile-context="系统管理 / 系统连接中心" data-i18n-mobile-ctx="mctx.sys">
+                <div class="ia-sidebar-brand">
+                  <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                  <div class="ia-sidebar-brand-text">
+                    <strong>IntegerAI</strong>
+                    <span data-i18n="brand.sub">智能工作平台</span>
+                  </div>
+                </div>
+                <div class="ia-nav-list">
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.workspace">工作台</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.newchat">新对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.chats">对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav.models">模型供应商</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="nav.datasources">数据源</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav.knowledge">知识中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.agents">智能体中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.schedules">定时任务</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="nav.business">业务中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.capabilities">能力中心</span></div>
+                  <div class="ia-nav-group-label" data-i18n="nav.sysadmin">系统管理</div>
+                  <div class="ia-nav-item is-active"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.systems">系统连接中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.depts">部门 / 业务组</span></div>
+                </div>
+                <div class="ia-sidebar-footer">
+                  <span class="ia-sidebar-version">v2.0.0 · IntegerAI</span>
+                  <span class="kbd-chip">⌘K</span>
+                </div>
+              </aside>
+
+              <!-- Real Secondary System Nav + Interactive Stage -->
+              <div class="fp2-workspace">
+                <div class="systems-split">
+                  <div class="sys-subnav" aria-label="ProcureFlow 采购系统二级导航">
+                    <div class="sys-selector-card">
+                      <span data-i18n="sys.curLabel">当前系统</span>
+                      <strong data-i18n="sys.curName">ProcureFlow 采购系统</strong>
+                    </div>
+                    <div class="sys-subnav-list">
+                      <div class="sys-subnav-item" data-i18n="sys.sn.overview">概览</div>
+                      <div class="sys-subnav-item is-active-node" data-sys-subnav="0"><span data-i18n="sys.sn.conn">连接管理</span><span class="mono">01</span></div>
+                      <div class="sys-subnav-item" data-sys-subnav="1"><span>API / Operation</span><span class="mono">02</span></div>
+                      <div class="sys-subnav-item" data-sys-subnav="2"><span data-i18n="sys.sn.tool">业务能力 / Tool</span><span class="mono">03</span></div>
+                      <div class="sys-subnav-item" data-sys-subnav="3"><span data-i18n="sys.sn.auth">用户 Tool 授权</span><span class="mono">04</span></div>
+                      <div class="sys-subnav-item" data-i18n="sys.sn.runs">执行记录</div>
+                      <div class="sys-subnav-item" data-i18n="sys.sn.settings">系统设置</div>
+                    </div>
+                  </div>
+
+                  <div class="sys-stage">
+                    <!-- Step 0: Connection Config -->
+                    <div data-panel="systems-0">
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="sys.p0.t">连接管理 · 协议适配与认证边界</h3>
+                          <p data-i18n="sys.p0.d">统一接入 4 类企业源系统连接，支持平台服务账号与用户个人 OAuth 授权连接分离。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--success" data-i18n="sys.p0.tag">TLS 1.3 · 探测 200 OK</span>
+                      </div>
+
+                      <div class="proto-grid" style="margin-top:12px;">
+                        <div class="focus-node proto-card is-active-node">
+                          <div class="proto-card-head">
+                            <strong data-i18n="sys.p0.c1.t">手工 REST / OpenAPI</strong>
+                            <span class="ui-tag ui-tag--violet" data-i18n="sys.p0.c1.tag">已启用</span>
+                          </div>
+                          <p data-i18n-html="sys.p0.c1.d">直连 <code class="inline-code">https://procure-api.internal/v2</code>，声明白名单主机、超时与 TLS 校验证书。</p>
+                        </div>
+                        <div class="focus-node proto-card">
+                          <div class="proto-card-head">
+                            <strong data-i18n="sys.p0.c2.t">远程 HTTP MCP</strong>
+                            <span class="ui-tag ui-tag--neutral" data-i18n="sys.p0.c2.tag">可接入</span>
+                          </div>
+                          <p data-i18n="sys.p0.c2.d">通过流式 HTTP MCP 发现远端业务工具，自动映射参数校验与租户鉴权头。</p>
+                        </div>
+                        <div class="focus-node proto-card">
+                          <div class="proto-card-head">
+                            <strong data-i18n="sys.p0.c3.t">受管 Custom Connector</strong>
+                            <span class="ui-tag ui-tag--neutral" data-i18n="sys.p0.c3.tag">扩展契约</span>
+                          </div>
+                          <p data-i18n="sys.p0.c3.d">面向专有 ERP / 私有签名的扩展适配器，源系统规则隔离在适配层内。</p>
+                        </div>
+                        <div class="focus-node proto-card">
+                          <div class="proto-card-head">
+                            <strong data-i18n="sys.p0.c4.t">用户授权连接（OAuth）</strong>
+                            <span class="ui-tag ui-tag--success" data-i18n="sys.p0.c4.tag">按人授权</span>
+                          </div>
+                          <p data-i18n="sys.p0.c4.d">区分「平台服务账号」与「员工个人 OAuth 凭据」，写操作强制携带真实操作人身份。</p>
+                        </div>
+                      </div>
+
+                      <div class="kv-strip" style="margin-top:12px;">
+                        <div class="kv-box">
+                          <span data-i18n="sys.p0.kv1.k">源端地址（演示）</span>
+                          <strong class="mono">procure-api.internal/v2</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="sys.p0.kv2.k">凭据模式</span>
+                          <strong data-i18n="sys.p0.kv2.v">用户 OAuth + 服务账号只读</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="sys.p0.kv3.k">健康探测状态</span>
+                          <strong style="color:var(--color-success)" data-i18n="sys.p0.kv3.v">已连通 · 延迟 34ms</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 1: Selective OpenAPI Import -->
+                    <div data-panel="systems-1" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="sys.p1.t">OpenAPI 选择性导入 · 仅暴露必要端点</h3>
+                          <p data-i18n-html="sys.p1.d">导入 <code class="inline-code">procureflow-openapi-v2.4.json</code> 时人工勾选允许接入的只读与单条写入端点，拒绝批量删除类高危接口。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--violet" data-i18n="sys.p1.tag">已选 3 / 42 端点</span>
+                      </div>
+
+                      <div class="table-scroll" style="margin-top:12px;">
+                        <table class="ui-table">
+                          <thead>
+                            <tr>
+                              <th data-i18n="sys.p1.th1">导入</th>
+                              <th data-i18n="sys.p1.th2">方法与路径</th>
+                              <th data-i18n="sys.p1.th3">操作标识</th>
+                              <th data-i18n="sys.p1.th4">读写类型</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="sys.p1.checked">已勾选</span></td>
+                              <td class="mono"><span class="method-badge method-get">GET</span> /orders/{id}</td>
+                              <td data-i18n="sys.p1.r1.op">查询采购单详情</td>
+                              <td data-i18n="sys.p1.ro">只读查询</td>
+                            </tr>
+                            <tr>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="sys.p1.checked">已勾选</span></td>
+                              <td class="mono"><span class="method-badge method-get">GET</span> /suppliers/{id}/risk</td>
+                              <td data-i18n="sys.p1.r2.op">读取供应商风控快照</td>
+                              <td data-i18n="sys.p1.ro">只读查询</td>
+                            </tr>
+                            <tr class="is-highlighted">
+                              <td><span class="ui-tag ui-tag--solid-violet" data-i18n="sys.p1.r3.c">已勾选 · 重点</span></td>
+                              <td class="mono"><span class="method-badge method-post">POST</span> /orders/{id}/budget-adjust</td>
+                              <td data-i18n="sys.p1.r3.op">提交单条预算调整</td>
+                              <td data-i18n="sys.p1.r3.t">单条受控写入</td>
+                            </tr>
+                            <tr>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="sys.p1.r4.c">未导入</span></td>
+                              <td class="mono">DELETE /orders/batch</td>
+                              <td data-i18n="sys.p1.r4.op">批量删除采购单</td>
+                              <td data-i18n="sys.p1.r4.t">已拦截（禁止开放）</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div class="code-panel" style="margin-top:12px;">
+<span class="code-k">operationId:</span> <span class="code-s">"submit_order_budget_adjust"</span>
+<span class="code-k">inputSchema:</span> { <span class="code-k">"order_id"</span>: <span class="code-s">"string"</span>, <span class="code-k">"target_amount"</span>: <span class="code-n">number</span>, <span class="code-k">"reason"</span>: <span class="code-s">"string"</span>, <span class="code-k">"etag"</span>: <span class="code-s">"string"</span> }
+                      </div>
+                    </div>
+
+                    <!-- Step 2: Publish Tool & Write Guardrails -->
+                    <div data-panel="systems-2" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n-html="sys.p2.t">发布业务 Tool 与写入护栏 · <span class="mono">v1.2</span></h3>
+                          <p data-i18n="sys.p2.d">把选定 Operation 封装为版本化业务工具，固化风险级别、提案有效期、幂等键与源端回查规则。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--solid-violet" data-i18n="sys.p2.tag">v1.2 已发布</span>
+                      </div>
+
+                      <div class="guard-grid" style="margin-top:12px;">
+                        <div class="focus-node guard-item is-active-node">
+                          <span data-i18n="sys.p2.g1.k">写入风险分级</span>
+                          <strong class="mono" data-i18n="sys.p2.g1.v">single_record（单条记录受控写）</strong>
+                        </div>
+                        <div class="focus-node guard-item">
+                          <span data-i18n="sys.p2.g2.k">冻结提案有效期</span>
+                          <strong data-i18n="sys.p2.g2.v">15 分钟 · 过期自动失效</strong>
+                        </div>
+                        <div class="focus-node guard-item">
+                          <span data-i18n="sys.p2.g3.k">确认与审批策略</span>
+                          <strong data-i18n="sys.p2.g3.v">本人必确认 + 超 10 万触发跨人审批</strong>
+                        </div>
+                        <div class="focus-node guard-item">
+                          <span data-i18n="sys.p2.g4.k">幂等与源端核验</span>
+                          <strong data-i18n="sys.p2.g4.v">Idempotency-Key + 写后 GET 回查确认</strong>
+                        </div>
+                      </div>
+
+                      <div class="proposal-notice" style="margin-top:12px;">
+                        <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-shield"/></svg>
+                        <span data-i18n="sys.p2.notice">即使员工在对话中开启「自动执行」模式，已发布写工具的确认与审批护栏仍由服务端强制拦截，不可绕过。</span>
+                      </div>
+                    </div>
+
+                    <!-- Step 3: User Tool Authorization -->
+                    <div data-panel="systems-3" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="sys.p3.t">用户 Tool 授权与工作台就绪</h3>
+                          <p data-i18n="sys.p3.d">按部门 / 业务组或个人授予已发布 Tool 调用权限；个人凭据绑定完成后，对话工作台即时发现该能力。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--success" data-i18n="sys.p3.tag">已授权 14 位成员</span>
+                      </div>
+
+                      <div class="table-scroll" style="margin-top:12px;">
+                        <table class="ui-table">
+                          <thead>
+                            <tr>
+                              <th data-i18n="sys.p3.th1">授权主体</th>
+                              <th data-i18n="sys.p3.th2">已发布工具</th>
+                              <th data-i18n="sys.p3.th3">凭据绑定</th>
+                              <th data-i18n="sys.p3.th4">当前状态</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="is-highlighted">
+                              <td data-i18n-html="sys.p3.r1.u"><strong>供应链采购一组</strong>（林知微 等 8 人）</td>
+                              <td class="mono">procure.budget_adjust@v1.2</td>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="sys.p3.r1.c">用户 OAuth 已绑定</span></td>
+                              <td><span class="ui-tag ui-tag--violet" data-i18n="sys.p3.r1.s">工作台可用</span></td>
+                            </tr>
+                            <tr>
+                              <td data-i18n-html="sys.p3.r2.u"><strong>财务审核组</strong>（周明远 等 6 人）</td>
+                              <td class="mono">procure.read_order@v1.2</td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="sys.p3.r2.c">平台只读服务账号</span></td>
+                              <td><span class="ui-tag ui-tag--violet" data-i18n="sys.p3.r2.s">只读可用</span></td>
+                            </tr>
+                            <tr>
+                              <td data-i18n-html="sys.p3.r3.u"><strong>外部访客 / 未授权部门</strong></td>
+                              <td class="mono">—</td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="sys.p3.r3.c">无凭据</span></td>
+                              <td><span class="ui-tag ui-tag--danger" data-i18n="sys.p3.r3.s">服务端拒绝</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div class="kv-strip" style="margin-top:12px;">
+                        <div class="kv-box">
+                          <span data-i18n="sys.p3.kv1.k">启用权</span>
+                          <strong data-i18n="sys.p3.kv1.v">系统管理员配置连接</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="sys.p3.kv2.k">授权权</span>
+                          <strong data-i18n="sys.p3.kv2.v">按部门 / 账号独立分配</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="sys.p3.kv3.k">确认权</span>
+                          <strong data-i18n="sys.p3.kv3.v">调用人本人逐单确认</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: 企业知识中心与可溯源检索 (/workspace/knowledge)
+         ==================================================================== -->
+    <section id="hub-knowledge" class="section" aria-labelledby="knowledge-title" data-autoplay-section="knowledge">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">02</span>
+            <span lang="en">ENTERPRISE KNOWLEDGE CENTER</span>
+          </div>
+          <h2 id="knowledge-title" class="section-title" data-i18n="kb.title">维护企业制度知识库，让每条结论都能回到原文。</h2>
+          <p class="section-lead" data-i18n="kb.lead">
+            统一管理企业知识库、文档索引与库级成员权限；支持分轮定向补查，打开引用时实时复核账号权限，并支持按配置扩展外部检索引擎。
+          </p>
+        </div>
+
+        <div class="chapter-toolbar">
+          <div class="step-pills" role="tablist" aria-label="企业知识中心演示步骤" data-stepper="knowledge">
+            <button type="button" class="step-pill" role="tab" aria-selected="true" data-step="0"><span class="step-pill-idx">01</span><span data-i18n="kb.s0">知识库与成员权限</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="1"><span class="step-pill-idx">02</span><span data-i18n="kb.s1">按任务划定范围</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="2"><span class="step-pill-idx">03</span><span data-i18n="kb.s2">分轮定向补查</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="3"><span class="step-pill-idx">04</span><span data-i18n="kb.s3">原文证据与复核</span></button>
+          </div>
+          <button type="button" class="replay-pill" data-replay="knowledge">
+            <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+            <span data-i18n="replay.step">重播实操</span>
+          </button>
+        </div>
+
+        <div class="fp2-shell">
+          <div class="fp2-app" role="region" aria-label="企业知识中心界面示意">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill">/workspace/knowledge</span>
+                <span class="ui-tag ui-tag--violet" data-i18n="kb.engineTag">知识中心引擎 · 支持扩展检索引擎</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="demo.tag">界面示意 · 演示数据</span>
+              </div>
+            </div>
+
+            <div class="fp2-body">
+              <!-- Real /workspace Sidebar -->
+              <aside class="ia-sidebar" aria-label="工作台导航示意" data-mobile-context="当前位置：知识中心 · /workspace/knowledge" data-i18n-mobile-ctx="mctx.kb">
+                <div class="ia-sidebar-brand">
+                  <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                  <div class="ia-sidebar-brand-text">
+                    <strong>IntegerAI</strong>
+                    <span data-i18n="brand.sub">智能工作平台</span>
+                  </div>
+                </div>
+                <div class="ia-nav-list">
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.workspace">工作台</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.newchat">新对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.chats">对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav.models">模型供应商</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="nav.datasources">数据源</span></div>
+                  <div class="ia-nav-item is-active"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav.knowledge">知识中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.agents">智能体中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.schedules">定时任务</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="nav.business">业务中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.capabilities">能力中心</span></div>
+                  <div class="ia-nav-group-label" data-i18n="nav.sysadmin">系统管理</div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.systems">系统连接中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.depts">部门 / 业务组</span></div>
+                </div>
+                <div class="ia-sidebar-footer">
+                  <span class="ia-sidebar-version">v2.0.0 · IntegerAI</span>
+                  <span class="kbd-chip">⌘K</span>
+                </div>
+              </aside>
+
+              <!-- Knowledge 3-Pane Workspace -->
+              <div class="fp2-workspace">
+                <div class="inner-tabs-bar">
+                  <div class="inner-tabs" aria-label="知识中心顶部分区">
+                    <span class="inner-tab is-active" data-kb-tab="0" data-i18n="kb.tab.0">知识库</span>
+                    <span class="inner-tab" data-kb-tab="1" data-i18n="kb.tab.1">检索调试</span>
+                    <span class="inner-tab" data-kb-tab="2" data-i18n="kb.tab.2">服务状态</span>
+                  </div>
+                  <span class="ui-tag ui-tag--success" data-i18n="kb.onlineTag">索引服务在线 · 3 个授权库</span>
+                </div>
+
+                <div class="kb-three-pane">
+                  <!-- Pane 1: Knowledge Bases & Member Permissions -->
+                  <div class="kb-pane">
+                    <div class="kb-pane-title">
+                      <span data-i18n="kb.p1.t">部门制度知识库</span>
+                      <span class="mono" data-i18n="kb.p1.b">库级鉴权</span>
+                    </div>
+                    <div class="kb-list">
+                      <div class="focus-node kb-item is-active-node" data-kb-focus="0">
+                        <strong data-i18n="kb.i1.t">采购与供应商合规制度库</strong>
+                        <div class="kb-item-meta">
+                          <span data-i18n="kb.i1.m">48 篇 · 索引就绪</span>
+                          <span class="ui-tag ui-tag--violet" data-i18n="kb.i1.tag">采购组可查</span>
+                        </div>
+                      </div>
+                      <div class="focus-node kb-item">
+                        <strong data-i18n="kb.i2.t">财务预算与报销审批手册</strong>
+                        <div class="kb-item-meta">
+                          <span data-i18n="kb.i2.m">31 篇 · 索引就绪</span>
+                          <span class="ui-tag ui-tag--neutral" data-i18n="kb.i2.tag">全员只读</span>
+                        </div>
+                      </div>
+                      <div class="focus-node kb-item">
+                        <strong data-i18n="kb.i3.t">法务标准合同与例外清单</strong>
+                        <div class="kb-item-meta">
+                          <span data-i18n="kb.i3.m">64 篇 · 索引就绪</span>
+                          <span class="ui-tag ui-tag--neutral" data-i18n="kb.i3.tag">部门授权</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Pane 2: Task Scope Selector + Multi-Round Retrieval Trace -->
+                  <div class="kb-pane">
+                    <div class="kb-pane-title">
+                      <span data-i18n="kb.p2.t">知识库范围与分轮检索调试</span>
+                      <span class="mono" id="kb-round-status">Step 01 · 成员库视图</span>
+                    </div>
+
+                    <div class="focus-node round-card" data-kb-focus="1">
+                      <div class="round-card-head">
+                        <strong data-i18n="kb.scope.t">知识库范围选择器</strong>
+                        <span class="ui-tag ui-tag--neutral" id="kb-scope-label">当前：指定知识库</span>
+                      </div>
+                      <div class="scope-pill-group" role="group" aria-label="切换知识库检索范围">
+                        <button type="button" class="scope-pill-btn" data-kb-scope="all" aria-pressed="false" data-i18n="kb.scope.all">全部允许知识库</button>
+                        <button type="button" class="scope-pill-btn" data-kb-scope="selected" aria-pressed="true" data-i18n="kb.scope.selected">指定知识库</button>
+                        <button type="button" class="scope-pill-btn" data-kb-scope="file" aria-pressed="false" data-i18n="kb.scope.file">指定文件</button>
+                      </div>
+                      <p id="kb-scope-desc">已锁定「采购与供应商合规制度库」，避免跨部门草稿文档干扰检索命中。</p>
+                    </div>
+
+                    <div class="focus-node round-card" data-kb-focus="2">
+                      <div class="round-card-head">
+                        <strong data-i18n="kb.round.t">分轮定向补查（Round 1 → Round 2）</strong>
+                        <span class="ui-tag ui-tag--violet" data-i18n="kb.round.tag">自动补查例外条款</span>
+                      </div>
+                      <p data-i18n-html="kb.round.r1"><strong>第 1 轮命中主条款：</strong>《采购预算变更管理办法 v3.2》第 4.1 条 — 单笔调整超过 ¥100,000 须由部门负责人与财务联合审批。</p>
+                      <p data-i18n-html="kb.round.r2"><strong>第 2 轮定向补查：</strong>检测到提问含「紧急交付」，自动补查《例外豁免细则》第 2.3 条 — 年度战略框架供应商紧急保供可走加急审批通道，但仍保留源端双签留痕。</p>
+                    </div>
+                  </div>
+
+                  <!-- Pane 3: Original Evidence Drawer + Real-time Permission Check -->
+                  <div class="kb-pane evidence-drawer">
+                    <div class="kb-pane-title">
+                      <span data-i18n="kb.p3.t">原文证据抽屉</span>
+                      <span class="mono" data-i18n="kb.p3.b">实时鉴权</span>
+                    </div>
+
+                    <div class="focus-node round-card" data-kb-focus="3" style="background:var(--paper);">
+                      <div class="round-card-head">
+                        <strong data-i18n="kb.ev.doc">《采购预算变更管理办法》</strong>
+                        <span class="ui-tag ui-tag--violet">§4.1 · P12</span>
+                      </div>
+                      <div class="evidence-quote" data-i18n-html="kb.ev.quote">
+                        第四章 预算调整门禁：单条采购记录调整金额<mark>高于人民币 10 万元（含）</mark>时，执行系统必须冻结变更提案，并由<mark>非发起人角色</mark>完成跨人审批后方可写回源系统。
+                      </div>
+                    </div>
+
+                    <div class="evidence-verify-box">
+                      <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><use href="#i-check"/></svg>
+                      <span data-i18n="kb.ev.verify">打开原文前实时权限复核通过（账号：lin.zhiwei · 采购一组）</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: 受控数据源与只读分析引擎 (/workspace/data-sources)
+         ==================================================================== -->
+    <section id="hub-data" class="section section--alt" aria-labelledby="data-title" data-autoplay-section="data">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">03</span>
+            <span lang="en">CONTROLLED DATA &amp; READ-ONLY ANALYTICS</span>
+          </div>
+          <h2 id="data-title" class="section-title" data-i18n="ds.title">在授权表范围与业务口径内，自然语言完成只读分析。</h2>
+          <p class="section-lead" data-i18n="ds.lead">
+            支持 PostgreSQL、MySQL、Oracle 与上传 SQLite；配置可见表、隐藏敏感列与版本化业务说明，经校验只读 SQL 后在沙箱交付图表、报告与数据文件。
+          </p>
+        </div>
+
+        <div class="chapter-toolbar">
+          <div class="step-pills" role="tablist" aria-label="受控数据源演示步骤" data-stepper="data">
+            <button type="button" class="step-pill" role="tab" aria-selected="true" data-step="0"><span class="step-pill-idx">01</span><span data-i18n="ds.s0">只读数据源与探测</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="1"><span class="step-pill-idx">02</span><span data-i18n="ds.s1">选表、隐藏列与口径</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="2"><span class="step-pill-idx">03</span><span data-i18n="ds.s2">校验只读 SQL</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="3"><span class="step-pill-idx">04</span><span data-i18n="ds.s3">沙箱图表与交付组</span></button>
+          </div>
+          <button type="button" class="replay-pill" data-replay="data">
+            <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+            <span data-i18n="replay.step">重播实操</span>
+          </button>
+        </div>
+
+        <div class="fp2-shell">
+          <div class="fp2-app" role="region" aria-label="受控数据源与只读分析界面示意">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill">/workspace/data-sources</span>
+                <span class="ui-tag ui-tag--success" data-i18n="ds.topbarTag">已验证加密 · 检测到只读访问</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="demo.tag">界面示意 · 演示数据</span>
+              </div>
+            </div>
+
+            <div class="fp2-body">
+              <!-- Real /workspace Sidebar -->
+              <aside class="ia-sidebar" aria-label="工作台导航示意" data-mobile-context="当前位置：数据源 · /workspace/data-sources" data-i18n-mobile-ctx="mctx.ds">
+                <div class="ia-sidebar-brand">
+                  <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                  <div class="ia-sidebar-brand-text">
+                    <strong>IntegerAI</strong>
+                    <span data-i18n="brand.sub">智能工作平台</span>
+                  </div>
+                </div>
+                <div class="ia-nav-list">
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.workspace">工作台</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.newchat">新对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.chats">对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav.models">模型供应商</span></div>
+                  <div class="ia-nav-item is-active"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="nav.datasources">数据源</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav.knowledge">知识中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.agents">智能体中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.schedules">定时任务</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="nav.business">业务中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.capabilities">能力中心</span></div>
+                  <div class="ia-nav-group-label" data-i18n="nav.sysadmin">系统管理</div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.systems">系统连接中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.depts">部门 / 业务组</span></div>
+                </div>
+                <div class="ia-sidebar-footer">
+                  <span class="ia-sidebar-version">v2.0.0 · IntegerAI</span>
+                  <span class="kbd-chip">⌘K</span>
+                </div>
+              </aside>
+
+              <!-- Data Sources Catalog Tree + 4-Step Stage -->
+              <div class="fp2-workspace">
+                <div class="ds-split">
+                  <div class="ds-catalog" aria-label="数据源目录树">
+                    <div class="ds-filter-pills">
+                      <span class="ds-filter-pill" data-i18n="ds.f.mine">我的</span>
+                      <span class="ds-filter-pill is-active" data-i18n="ds.f.shared">共享</span>
+                      <span class="ds-filter-pill" data-i18n="ds.f.all">全部</span>
+                    </div>
+
+                    <div class="ds-tree">
+                      <div class="focus-node ds-tree-db is-active-node" data-ds-db="0">
+                        <div class="ds-tree-db-head">
+                          <strong>erp_analytics_ro</strong>
+                          <span class="ui-tag ui-tag--violet">PG</span>
+                        </div>
+                        <div class="ds-tree-tables">
+                          <span>public.purchase_orders</span>
+                          <span>public.budget_ledger</span>
+                          <span>public.region_dim</span>
+                        </div>
+                      </div>
+                      <div class="focus-node ds-tree-db">
+                        <div class="ds-tree-db-head">
+                          <strong>crm_renewal_ro</strong>
+                          <span class="ui-tag ui-tag--neutral">MySQL</span>
+                        </div>
+                      </div>
+                      <div class="focus-node ds-tree-db">
+                        <div class="ds-tree-db-head">
+                          <strong>fin_dw_oracle</strong>
+                          <span class="ui-tag ui-tag--neutral">Oracle</span>
+                        </div>
+                      </div>
+                      <div class="focus-node ds-tree-db">
+                        <div class="ds-tree-db-head">
+                          <strong>q3_snapshot.sqlite</strong>
+                          <span class="ui-tag ui-tag--neutral">SQLite</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-security-pill" data-i18n-html="ds.secPill">
+                      ✓ TLS verify-full · 只读会话校验通过<br>禁止写语句与未授权表访问
+                    </div>
+                  </div>
+
+                  <div class="ds-stage">
+                    <!-- Step 0: Connection & Read-Only Probe -->
+                    <div data-panel="data-0">
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="ds.p0.t">只读数据源与安全探测</h3>
+                          <p data-i18n="ds.p0.d">纳管 PostgreSQL / MySQL / Oracle 及上传 SQLite 文件，自动执行 TLS 加密校验与只读账号探测。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--success" data-i18n="ds.p0.tag">探测通过</span>
+                      </div>
+
+                      <div class="kv-strip" style="margin-top:12px;">
+                        <div class="kv-box">
+                          <span data-i18n="ds.p0.kv1.k">数据源引擎</span>
+                          <strong data-i18n="ds.p0.kv1.v">PostgreSQL 16 (只读实例)</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="ds.p0.kv2.k">传输安全</span>
+                          <strong class="mono">sslmode=verify-full</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="ds.p0.kv3.k">账号权限检测</span>
+                          <strong style="color:var(--color-success)" data-i18n="ds.p0.kv3.v">检测到只读访问（SELECT ONLY）</strong>
+                        </div>
+                      </div>
+
+                      <div class="proto-grid" style="margin-top:12px;">
+                        <div class="focus-node proto-card is-active-node">
+                          <div class="proto-card-head">
+                            <strong data-i18n="ds.p0.c1.t">SQL 安全护栏</strong>
+                            <span class="ui-tag ui-tag--violet" data-i18n="ds.p0.c1.tag">AST 校验</span>
+                          </div>
+                          <p data-i18n="ds.p0.c1.d">服务端解析 SQL 语法树，自动拦截 INSERT / UPDATE / DELETE / DROP 与跨 Schema 探测。</p>
+                        </div>
+                        <div class="focus-node proto-card">
+                          <div class="proto-card-head">
+                            <strong data-i18n="ds.p0.c2.t">共享与私有隔离</strong>
+                            <span class="ui-tag ui-tag--neutral" data-i18n="ds.p0.c2.tag">部门边界</span>
+                          </div>
+                          <p data-i18n="ds.p0.c2.d">管理员发布部门共享只读库，员工亦可临时上传本地 SQLite 快照开展私有分析。</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 1: Table Scope, Hidden Columns & Business Spec -->
+                    <div data-panel="data-1" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="ds.p1.t">Agent 分析配置 · 选表范围、隐藏敏感列与业务口径</h3>
+                          <p data-i18n="ds.p1.d">将表白名单、隐藏列与版本化业务说明绑定至数据源，避免模型凭空臆断口径或读取敏感字段。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--violet" data-i18n="ds.p1.tag">口径版本 v2.1</span>
+                      </div>
+
+                      <div class="ds-config-grid" style="margin-top:12px;">
+                        <div class="focus-node ds-config-card is-active-node">
+                          <h4 data-i18n="ds.p1.c1.t">可见表与隐藏敏感列（purchase_orders）</h4>
+                          <div class="col-chip-list">
+                            <span class="col-chip">order_id</span>
+                            <span class="col-chip">region_name</span>
+                            <span class="col-chip">quarter</span>
+                            <span class="col-chip">actual_amt</span>
+                            <span class="col-chip">budget_amt</span>
+                            <span class="col-chip col-chip--masked" title="已隐藏敏感列">supplier_bank_acct</span>
+                            <span class="col-chip col-chip--masked" title="已隐藏敏感列">contact_mobile</span>
+                          </div>
+                          <p style="font-size:12px;color:var(--color-muted);" data-i18n="ds.p1.c1.d">标记为隐藏的敏感列不会进入模型 Schema 上下文，亦不可被 SQL 投影返回。</p>
+                        </div>
+
+                        <div class="focus-node ds-config-card">
+                          <h4 data-i18n="ds.p1.c2.t">版本化业务口径说明（Markdown）</h4>
+                          <div class="evidence-quote" style="font-size:12px;" data-i18n-html="ds.p1.c2.d">
+                            <strong>口径定义 · 预算执行偏差率</strong><br>
+                            • 仅统计 <code class="inline-code">status IN ('APPROVED','SETTLED')</code> 订单<br>
+                            • 剔除内部调拨单（<code class="inline-code">is_internal = false</code>）<br>
+                            • 金额统一折算为人民币万元（含税口径）
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 2: Validated Read-only SQL & Preview -->
+                    <div data-panel="data-2" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="ds.p2.t">自然语言生成并校验只读 SQL</h3>
+                          <p data-i18n="ds.p2.d">提问：「统计各区域 Q3 采购实际支出与预算对比，按偏差率排序。」自动套用业务口径并校验通过。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--success" data-i18n="ds.p2.tag">只读 SQL 校验通过 · 4 行</span>
+                      </div>
+
+                      <div class="code-panel" style="margin-top:12px;">
+<span class="code-k">SELECT</span> r.region_name, <span class="code-k">ROUND</span>(<span class="code-k">SUM</span>(o.budget_amt)/10000, 1) <span class="code-k">AS</span> budget_w,
+       <span class="code-k">ROUND</span>(<span class="code-k">SUM</span>(o.actual_amt)/10000, 1) <span class="code-k">AS</span> actual_w,
+       <span class="code-k">ROUND</span>((<span class="code-k">SUM</span>(o.actual_amt)-<span class="code-k">SUM</span>(o.budget_amt))*100.0/<span class="code-k">SUM</span>(o.budget_amt), 1) <span class="code-k">AS</span> diff_pct
+<span class="code-k">FROM</span> public.purchase_orders o <span class="code-k">JOIN</span> public.region_dim r <span class="code-k">ON</span> o.region_id = r.id
+<span class="code-k">WHERE</span> o.quarter = <span class="code-s">'2026-Q3'</span> <span class="code-k">AND</span> o.status <span class="code-k">IN</span> (<span class="code-s">'APPROVED'</span>,<span class="code-s">'SETTLED'</span>) <span class="code-k">AND</span> o.is_internal = <span class="code-n">false</span>
+<span class="code-k">GROUP BY</span> r.region_name <span class="code-k">ORDER BY</span> diff_pct <span class="code-k">DESC</span> <span class="code-k">LIMIT</span> <span class="code-n">20</span>;
+                      </div>
+
+                      <div class="table-scroll" style="margin-top:12px;">
+                        <table class="ui-table">
+                          <thead>
+                            <tr>
+                              <th data-i18n="ds.p2.th1">区域</th>
+                              <th data-i18n="ds.p2.th2">Q3 预算（万元）</th>
+                              <th data-i18n="ds.p2.th3">Q3 实际（万元）</th>
+                              <th data-i18n="ds.p2.th4">预算偏差</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="is-highlighted">
+                              <td><strong data-i18n="ds.reg.east">华东大区</strong></td>
+                              <td class="mono">420.0</td>
+                              <td class="mono">468.5</td>
+                              <td><span class="ui-tag ui-tag--warn">+11.5%</span></td>
+                            </tr>
+                            <tr>
+                              <td data-i18n="ds.reg.south">华南大区</td>
+                              <td class="mono">310.0</td>
+                              <td class="mono">302.4</td>
+                              <td><span class="ui-tag ui-tag--success">-2.5%</span></td>
+                            </tr>
+                            <tr>
+                              <td data-i18n="ds.reg.north">华北大区</td>
+                              <td class="mono">280.0</td>
+                              <td class="mono">289.0</td>
+                              <td><span class="ui-tag ui-tag--neutral">+3.2%</span></td>
+                            </tr>
+                            <tr>
+                              <td data-i18n="ds.reg.sw">西南大区</td>
+                              <td class="mono">195.0</td>
+                              <td class="mono">181.2</td>
+                              <td><span class="ui-tag ui-tag--success">-7.1%</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Step 3: Sandbox Chart & Multi-Format Delivery -->
+                    <div data-panel="data-3" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="ds.p3.t">沙箱图表与多格式交付组</h3>
+                          <p data-i18n="ds.p3.d">在隔离沙箱中完成聚合绘图，同步交付交互报告、Excel 汇总表与原始查询 CSV（可结合定时任务固定出报）。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--solid-violet" data-i18n="ds.p3.tag">3 份成果已生成</span>
+                      </div>
+
+                      <div class="chart-delivery-grid" style="margin-top:12px;">
+                        <div class="focus-node chart-card is-active-node">
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;flex-wrap:wrap;">
+                            <strong style="color:var(--ink);" data-i18n="ds.p3.chartTitle">Q3 各区域采购预算 vs 实际支出（万元 · 演示）</strong>
+                            <span style="color:var(--color-muted);font-family:var(--font-mono);" data-i18n-html="ds.p3.legend">■ 预算 &nbsp; <span style="color:var(--violet-deep);">■ 实际</span></span>
+                          </div>
+                          <svg class="chart-svg" viewBox="0 0 420 185" role="img" aria-label="华东、华南、华北、西南四大区 Q3 预算与实际支出柱状对比示意">
+                            <!-- Gridlines -->
+                            <line x1="38" y1="22" x2="404" y2="22" stroke="#E2DFFF" stroke-dasharray="3 3"/>
+                            <line x1="38" y1="62" x2="404" y2="62" stroke="#E2DFFF" stroke-dasharray="3 3"/>
+                            <line x1="38" y1="102" x2="404" y2="102" stroke="#E2DFFF" stroke-dasharray="3 3"/>
+                            <line x1="38" y1="142" x2="404" y2="142" stroke="#C3C0FF"/>
+                            <text x="30" y="26" text-anchor="end" font-size="10" fill="#635F71" font-family="monospace">500</text>
+                            <text x="30" y="66" text-anchor="end" font-size="10" fill="#635F71" font-family="monospace">330</text>
+                            <text x="30" y="106" text-anchor="end" font-size="10" fill="#635F71" font-family="monospace">170</text>
+                            <text x="30" y="146" text-anchor="end" font-size="10" fill="#635F71" font-family="monospace">0</text>
+                            <!-- East -->
+                            <rect x="64" y="41" width="24" height="101" rx="5" fill="#C3C0FF"/>
+                            <rect x="92" y="29" width="24" height="113" rx="5" fill="#4D40EC"/>
+                            <text x="90" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0D001A" data-i18n="ds.reg.eastShort">华东大区</text>
+                            <text x="104" y="23" text-anchor="middle" font-size="10" font-weight="700" fill="#321AD5">468.5</text>
+                            <!-- South -->
+                            <rect x="154" y="67" width="24" height="75" rx="5" fill="#C3C0FF"/>
+                            <rect x="182" y="69" width="24" height="73" rx="5" fill="#685FFF"/>
+                            <text x="180" y="162" text-anchor="middle" font-size="11.5" fill="#373046" data-i18n="ds.reg.southShort">华南大区</text>
+                            <text x="194" y="63" text-anchor="middle" font-size="10" fill="#5D576D">302.4</text>
+                            <!-- North -->
+                            <rect x="244" y="75" width="24" height="67" rx="5" fill="#C3C0FF"/>
+                            <rect x="272" y="72" width="24" height="70" rx="5" fill="#685FFF"/>
+                            <text x="270" y="162" text-anchor="middle" font-size="11.5" fill="#373046" data-i18n="ds.reg.northShort">华北大区</text>
+                            <text x="284" y="66" text-anchor="middle" font-size="10" fill="#5D576D">289.0</text>
+                            <!-- Southwest -->
+                            <rect x="334" y="95" width="24" height="47" rx="5" fill="#C3C0FF"/>
+                            <rect x="362" y="98" width="24" height="44" rx="5" fill="#8682FF"/>
+                            <text x="360" y="162" text-anchor="middle" font-size="11.5" fill="#373046" data-i18n="ds.reg.swShort">西南大区</text>
+                            <text x="374" y="92" text-anchor="middle" font-size="10" fill="#5D576D">181.2</text>
+                          </svg>
+                        </div>
+
+                        <div class="export-list">
+                          <div class="export-item">
+                            <div>
+                              <strong>quarterly_analysis.html</strong>
+                              <span data-i18n="ds.p3.e1">交互式经营分析报告 · 含 SQL 溯源</span>
+                            </div>
+                            <span class="ui-tag ui-tag--violet">HTML</span>
+                          </div>
+                          <div class="export-item">
+                            <div>
+                              <strong>region_summary.xlsx</strong>
+                              <span data-i18n="ds.p3.e2">多工作表预算偏差汇总表</span>
+                            </div>
+                            <span class="ui-tag ui-tag--success">XLSX</span>
+                          </div>
+                          <div class="export-item">
+                            <div>
+                              <strong>query_result.csv</strong>
+                              <span data-i18n="ds.p3.e3">已脱敏原始查询明细</span>
+                            </div>
+                            <span class="ui-tag ui-tag--neutral">CSV</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 04: 受控执行与安全治理中心（HARD CONFIRMATION GATE THEATER）
+         ==================================================================== -->
+    <section id="hub-governance" class="section" aria-labelledby="gov-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">04</span>
+            <span lang="en">CONTROLLED EXECUTION &amp; GOVERNANCE</span>
+          </div>
+          <h2 id="gov-title" class="section-title" data-i18n="gov.title">所有业务写操作，先冻结提案、再确认审批、最后核验回执。</h2>
+          <p class="section-lead" data-i18n="gov.lead">
+            源系统继续掌管核心数据与业务规则。中台为任意已发布写操作提供统一四阶段门禁：提案冻结 → 本人确认 → 按策略跨人审批 → 幂等执行与源端核验。
+          </p>
+        </div>
+
+        <div class="fp2-shell" style="margin-top:32px;">
+          <div class="fp2-app" id="gov-theater" role="region" aria-label="受控执行硬门禁交互演示窗口">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill" id="gov-route-pill">/workspace/chats</span>
+                <span class="ui-tag ui-tag--warn" id="gov-header-badge">硬门禁暂停 · 等待本人确认</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="demo.tag.click">界面示意 · 演示数据（需点击触发）</span>
+              </div>
+            </div>
+
+            <div class="fp2-body">
+              <!-- Real /workspace Sidebar (active nav syncs between 对话 / 业务中心) -->
+              <aside class="ia-sidebar" aria-label="工作台导航示意" data-mobile-context="受控执行 · 硬门禁实时操作" data-i18n-mobile-ctx="mctx.gov">
+                <div class="ia-sidebar-brand">
+                  <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                  <div class="ia-sidebar-brand-text">
+                    <strong>IntegerAI</strong>
+                    <span data-i18n="brand.sub">智能工作平台</span>
+                  </div>
+                </div>
+                <div class="ia-nav-list">
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.workspace">工作台</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.newchat">新对话</span></div>
+                  <div class="ia-nav-item is-active" id="gov-nav-chat"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.chats">对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav.models">模型供应商</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="nav.datasources">数据源</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav.knowledge">知识中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.agents">智能体中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.schedules">定时任务</span></div>
+                  <div class="ia-nav-item" id="gov-nav-activity"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="nav.business">业务中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.capabilities">能力中心</span></div>
+                  <div class="ia-nav-group-label" data-i18n="nav.sysadmin">系统管理</div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.systems">系统连接中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.depts">部门 / 业务组</span></div>
+                </div>
+                <div class="ia-sidebar-footer">
+                  <span class="ia-sidebar-version">v2.0.0 · IntegerAI</span>
+                  <span class="kbd-chip">⌘K</span>
+                </div>
+              </aside>
+
+              <!-- Governance Interactive Theater Workspace -->
+              <div class="fp2-workspace">
+                <!-- Mode Switcher Bar -->
+                <div class="gov-mode-bar">
+                  <div class="mode-pills" role="group" aria-label="选择受控写入模式">
+                    <button type="button" class="mode-pill" data-gov-mode="personal" aria-pressed="true" data-i18n="gov.modeA">模式 A：个人对话确认写（/workspace/chats）</button>
+                    <button type="button" class="mode-pill" data-gov-mode="approval" aria-pressed="false" data-i18n="gov.modeB">模式 B：组织跨人审批写（/workspace/business-activity）</button>
+                  </div>
+                  <button type="button" class="replay-pill" id="gov-reset-btn" style="min-height:36px;padding:0 14px;font-size:12.5px;">
+                    <svg class="icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+                    <span data-i18n="gov.replayBtn">重新演示</span>
+                  </button>
+                </div>
+
+                <!-- 4-Stage Authentic Track: 提案 — 确认 — 审批 — 执行 -->
+                <div class="gov-track-wrap">
+                  <div class="gov-track" aria-label="受控执行四阶段门禁轨迹">
+                    <div class="track-node is-done" id="gov-stage-proposal"><span class="track-node-dot"></span><span data-i18n="gov.st1">1. 提案</span></div>
+                    <span class="track-line is-lit" id="gov-line-1" aria-hidden="true"></span>
+                    <div class="track-node is-active-node" id="gov-stage-confirm"><span class="track-node-dot"></span><span data-i18n="gov.st2">2. 确认</span></div>
+                    <span class="track-line" id="gov-line-2" aria-hidden="true"></span>
+                    <div class="track-node is-skipped" id="gov-stage-approve"><span class="track-node-dot"></span><span id="gov-approve-label">3. 审批（本策略免跨人）</span></div>
+                    <span class="track-line" id="gov-line-3" aria-hidden="true"></span>
+                    <div class="track-node" id="gov-stage-exec"><span class="track-node-dot"></span><span data-i18n="gov.st4">4. 执行与核验</span></div>
+                  </div>
+                </div>
+
+                <div class="gov-grid">
+                  <!-- Left: Frozen Proposal Card + Outcome Branch Selector + Hard Gate Buttons -->
+                  <div class="gov-main">
+                    <div class="proposal-card">
+                      <div class="proposal-head">
+                        <div>
+                          <div class="proposal-title" id="gov-prop-title">冻结写入提案 · 更新采购单预算额度（PO-2026-9001）</div>
+                          <div class="proposal-meta">
+                            <span><span data-i18n="gov.srcLabel">源系统：</span><strong data-i18n="gov.srcVal">ProcureFlow 采购系统</strong></span>
+                            <span><span data-i18n="gov.toolLabel">工具：</span><span class="mono">procure.budget_adjust@v1.2</span></span>
+                            <span id="gov-prop-actor">发起人：lin.zhiwei（本人确认）</span>
+                          </div>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                          <span class="ui-tag ui-tag--violet mono">single_record</span>
+                          <span class="ui-tag ui-tag--neutral mono" data-i18n="gov.expTag">有效期至 14:45</span>
+                        </div>
+                      </div>
+
+                      <div class="table-scroll">
+                        <table class="ui-table" style="min-width:360px;">
+                          <thead>
+                            <tr>
+                              <th data-i18n="gov.th.field">变更字段</th>
+                              <th data-i18n="gov.th.curr">当前值</th>
+                              <th data-i18n="gov.th.next">提交值（冻结快照）</th>
+                            </tr>
+                          </thead>
+                          <tbody id="gov-diff-tbody">
+                            <tr>
+                              <td class="mono">order_id</td>
+                              <td class="mono">PO-2026-9001</td>
+                              <td class="mono">PO-2026-9001</td>
+                            </tr>
+                            <tr>
+                              <td class="mono">budget_limit</td>
+                              <td class="mono diff-old">¥82,000.00</td>
+                              <td class="mono diff-new" id="gov-diff-amount">¥94,500.00</td>
+                            </tr>
+                            <tr>
+                              <td class="mono">approval_note</td>
+                              <td class="diff-old" data-i18n="gov.oldNote">Q3 常规采购</td>
+                              <td class="diff-new" id="gov-diff-note">华东区紧急保供增补（附 §4.1 口径）</td>
+                            </tr>
+                            <tr>
+                              <td class="mono">source_etag</td>
+                              <td class="mono">v7-8a91c</td>
+                              <td class="mono" data-i18n="gov.etagCheck">v7-8a91c（乐观锁校验）</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div class="proposal-notice">
+                        <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-lock"/></svg>
+                        <span data-i18n="gov.roNotice">字段为只读预览，需要调整请在对话中重新生成提案。</span>
+                      </div>
+
+                      <!-- Outcome Branch Pre-selection -->
+                      <div class="outcome-selector">
+                        <div class="outcome-label" data-i18n="gov.outLabel">模拟执行结果分支（请先选择分支，再点击下方门禁按钮触发）：</div>
+                        <div class="outcome-pills" role="group" aria-label="选择模拟源端返回结果">
+                          <button type="button" class="outcome-pill" data-gov-outcome="verified" aria-pressed="true" data-i18n="gov.out.verified">正常核验（两阶段核验）</button>
+                          <button type="button" class="outcome-pill" data-gov-outcome="timeout" aria-pressed="false" data-i18n="gov.out.timeout">源端超时 · 待核验</button>
+                          <button type="button" class="outcome-pill" data-gov-outcome="conflict" aria-pressed="false" data-i18n="gov.out.conflict">源端版本冲突</button>
+                        </div>
+                      </div>
+
+                      <div class="gov-actions-bar">
+                        <div class="gov-action-btns">
+                          <button type="button" class="btn btn--primary btn--sm" id="gov-confirm-btn">确认提交</button>
+                          <button type="button" class="btn btn--danger btn--sm" id="gov-reject-btn">取消</button>
+                        </div>
+                        <span class="mono" style="font-size:11.5px;color:var(--color-muted);" id="gov-idemp-key">idem: prp_9001_f8a2</span>
+                      </div>
+                    </div>
+
+                    <!-- Live Status & Receipt Feedback -->
+                    <div class="gov-status-banner" id="gov-status-banner" role="status" aria-live="polite">
+                      <strong id="gov-status-title">等待确认 · 提案已冻结，尚未向源系统发送任何写请求</strong>
+                      <span id="gov-status-detail">本演示严格遵循硬门禁机制，不会自动执行。请点击「确认提交」体验两阶段幂等核验，或点击「取消」终止提案。</span>
+                    </div>
+                  </div>
+
+                  <!-- Right: Live Audit & Trace Timeline -->
+                  <div class="gov-audit" aria-label="实时审计与追踪轨迹">
+                    <div class="audit-head">
+                      <strong data-i18n="gov.auditTitle">审计与回执追踪</strong>
+                      <span class="ui-tag ui-tag--neutral mono" id="gov-audit-badge">PENDING_CONFIRM</span>
+                    </div>
+                    <div class="audit-timeline" id="gov-audit-timeline" aria-live="polite"></div>
+                    <div class="audit-kv-footer" id="gov-receipt-box"></div>
+                  </div>
+                </div>
+
+                <!-- Authentic Context Footer inside Governance Window -->
+                <div class="ia-composer" id="gov-bottom-bar">
+                  <div class="ia-composer-box">
+                    <div class="ia-composer-prompt">
+                      <span id="gov-bottom-copy">提示：如金额或原因有误，请点击「取消」并在对话中重新发起提案。</span>
+                      <span class="ui-tag ui-tag--neutral" id="gov-bottom-pill">对话上下文已绑定</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: 智能组织与多岗位协同空间 (/org)
+         ==================================================================== -->
+    <section id="hub-org" class="section section--alt" aria-labelledby="org-title" data-autoplay-section="org">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">05</span>
+            <span lang="en">INTELLIGENT ORGANIZATION SPACE</span>
+          </div>
+          <h2 id="org-title" class="section-title" data-i18n="org.title">从单人问答升级到多岗位协作、阶段门禁与经验进化。</h2>
+          <p class="section-lead" data-i18n-html="org.lead">
+            独立 <code class="inline-code">/org</code> 智能组织空间支持发布数字岗位与协作团队（阶段把关型 / 统筹委派型），内置 Token 预算护栏、在线插话、人工验收与 Skill 复盘沉淀。
+          </p>
+        </div>
+
+        <div class="chapter-toolbar">
+          <div class="step-pills" role="tablist" aria-label="智能组织空间演示步骤" data-stepper="org">
+            <button type="button" class="step-pill" role="tab" aria-selected="true" data-step="0"><span class="step-pill-idx">01</span><span data-i18n="org.s0">多岗位并行分派</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="1"><span class="step-pill-idx">02</span><span data-i18n="org.s1">阶段门禁与返工</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="2"><span class="step-pill-idx">03</span><span data-i18n="org.s2">统一交付与验收</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="3"><span class="step-pill-idx">04</span><span data-i18n="org.s3">复盘与 Skill 沉淀</span></button>
+          </div>
+          <button type="button" class="replay-pill" data-replay="org">
+            <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+            <span data-i18n="replay.step">重播实操</span>
+          </button>
+        </div>
+
+        <div class="fp2-shell">
+          <div class="fp2-app" role="region" aria-label="智能组织空间 /org 界面示意">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill" id="org-route-pill">/org/tasks/q3-cost-review</span>
+                <span class="ui-tag ui-tag--violet" data-i18n="org.teamTag">协作团队：跨部门降本联合组（阶段把关型）</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="demo.tag">界面示意 · 演示数据</span>
+              </div>
+            </div>
+
+            <div class="fp2-body">
+              <!-- Authentic /org Sidebar -->
+              <aside class="ia-sidebar" aria-label="智能组织空间侧栏示意" data-mobile-context="当前位置：智能组织空间 · /org" data-i18n-mobile-ctx="mctx.org">
+                <div class="ia-sidebar-brand">
+                  <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                  <div class="ia-sidebar-brand-text">
+                    <strong>IntegerAI</strong>
+                    <span data-i18n="org.nav.sub">智能组织空间 /org</span>
+                  </div>
+                </div>
+
+                <div class="ia-nav-list">
+                  <div class="ia-nav-item is-active" data-org-nav="task"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="org.nav.tasks">任务工作台</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="org.nav.teams">协作团队</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="org.nav.roles">数字岗位</span></div>
+                  <div class="ia-nav-item" data-org-nav="evolve"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="org.nav.evolve">复盘与进化</span></div>
+                </div>
+
+                <div class="ia-sidebar-scope">
+                  <span data-i18n="org.nav.scopeLabel">部门 / 业务组</span>
+                  <strong><span class="scope-dot" aria-hidden="true"></span><span data-i18n="org.nav.scopeAll">全部可见组</span></strong>
+                </div>
+
+                <div class="ia-sidebar-footer" style="border-top:0;padding-top:4px;">
+                  <div class="ia-back-workspace" style="width:100%;" data-i18n="org.nav.back">← 返回个人工作台</div>
+                </div>
+              </aside>
+
+              <!-- Main /org Workspace -->
+              <div class="fp2-workspace">
+                <!-- Authentic /org Topbar -->
+                <div class="org-topbar">
+                  <div class="org-topbar-group">
+                    <div class="inner-tabs">
+                      <span class="inner-tab is-active" data-i18n="org.tab.detail">详情</span>
+                      <span class="inner-tab" data-i18n="org.tab.board">看板</span>
+                    </div>
+                    <span class="ui-tag ui-tag--neutral" data-i18n="org.focusRead">专注阅读</span>
+                  </div>
+                  <div class="org-topbar-group">
+                    <div class="token-budget" aria-label="Token 预算护栏">
+                      <span data-i18n="org.budgetLabel">预算</span>
+                      <span class="token-bar"><span class="token-bar-fill" id="org-token-fill"></span></span>
+                      <strong id="org-token-text">1.9M / 10M</strong>
+                    </div>
+                    <span class="ui-tag ui-tag--neutral" data-i18n="org.themeChip">浅色 | 深色</span>
+                    <span class="ui-tag ui-tag--solid-violet" data-i18n="org.newTask">+ 发起任务</span>
+                  </div>
+                </div>
+
+                <!-- Stage Progress Pills + Colored Role Chips -->
+                <div class="org-stage-ribbon">
+                  <div class="stage-crumbs">
+                    <span class="stage-crumb is-done" id="org-crumb-1" data-i18n="org.crumb1">✓ Stage 1 · 数据与制度调研</span>
+                    <span style="color:var(--color-muted);" aria-hidden="true">›</span>
+                    <span class="stage-crumb is-active-node" id="org-crumb-2" data-i18n="org.crumb2">● Stage 2 · 方案交叉校验</span>
+                    <span style="color:var(--color-muted);" aria-hidden="true">›</span>
+                    <span class="stage-crumb" id="org-crumb-3" data-i18n="org.crumb3">! Stage 3 · 验收与沉淀</span>
+                  </div>
+                  <div class="role-chips" aria-label="3 独立角色线程">
+                    <span class="role-chip role-chip--a" data-i18n="org.role1">● 采购分析岗</span>
+                    <span class="role-chip role-chip--b" data-i18n="org.role2">● 合规审阅岗</span>
+                    <span class="role-chip role-chip--c" data-i18n="org.role3">● 财务测算岗</span>
+                  </div>
+                </div>
+
+                <!-- Main Split: Deliverable / Diff + Right Decision/Audit Rail -->
+                <div class="org-main-grid">
+                  <div class="org-deliverable">
+                    <!-- Step 0: Parallel Dispatch -->
+                    <div data-panel="org-0">
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="org.p0.t">多岗位并行分派 · 3 独立角色线程</h3>
+                          <p data-i18n="org.p0.d">任务「Q3 华东区采购降本与保供评估」拆解至 3 个已发布数字岗位并发执行，独立上下文互不污染。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--violet" data-i18n="org.p0.tag">并发运行中</span>
+                      </div>
+
+                      <div class="thread-cards" style="margin-top:12px;">
+                        <div class="focus-node thread-card is-active-node">
+                          <div class="thread-card-top">
+                            <strong data-i18n-html="org.p0.c1.t">采购分析岗 · <span class="mono">procure_findings.md</span></strong>
+                            <span class="ui-tag ui-tag--violet" data-i18n="org.p0.c1.tag">调用只读 SQL</span>
+                          </div>
+                          <p data-i18n="org.p0.c1.d">已汇总华东区 Q3 超支 Top 5 物料清单，识别 2 笔紧急加急采购溢价来源。</p>
+                        </div>
+                        <div class="focus-node thread-card">
+                          <div class="thread-card-top">
+                            <strong data-i18n-html="org.p0.c2.t">合规审阅岗 · <span class="mono">policy_check.md</span></strong>
+                            <span class="ui-tag ui-tag--success" data-i18n="org.p0.c2.tag">知识中心溯源完成</span>
+                          </div>
+                          <p data-i18n="org.p0.c2.d">核对《采购预算变更管理办法 §4.1》与框架协议条款，标出须走跨人审批项。</p>
+                        </div>
+                        <div class="focus-node thread-card">
+                          <div class="thread-card-top">
+                            <strong data-i18n-html="org.p0.c3.t">财务测算岗 · <span class="mono">cost_simulation.md</span></strong>
+                            <span class="ui-tag ui-tag--neutral" data-i18n="org.p0.c3.tag">沙箱测算中</span>
+                          </div>
+                          <p data-i18n="org.p0.c3.d">按含税人民币万元口径测算备选供应商切换后的现金流与账期影响。</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 1: Human Stage Gate & Controlled Rework -->
+                    <div data-panel="org-1" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="org.p1.t">阶段人工门禁与受控返工</h3>
+                          <p data-i18n="org.p1.d">进入最终建议书汇总前，组织负责人可在门禁节点单步打回指定岗位补充口径，或确认放行。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--warn" id="org-gate-badge">待决策门禁</span>
+                      </div>
+
+                      <div class="focus-node thread-card is-active-node" style="margin-top:12px;">
+                        <div class="thread-card-top">
+                          <strong data-i18n="org.p1.c1.t">Stage 2 把关检查点 · 跨岗口径一致性复核</strong>
+                          <span class="ui-tag ui-tag--warn" data-i18n="org.p1.c1.tag">检测到 1 处口径差异</span>
+                        </div>
+                        <p id="org-gate-copy">采购分析岗按「下单日期」统计 Q3 支出，财务测算岗按「入账日期」统计，建议先统一口径再汇总最终建议书。</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                          <button type="button" class="btn btn--secondary btn--sm" id="org-rework-btn" data-i18n="org.reworkBtn">单步打回补充口径</button>
+                          <button type="button" class="btn btn--primary btn--sm" id="org-pass-btn" data-i18n="org.passBtn">放行进入下一阶段</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 2: Unified Delivery & Acceptance -->
+                    <div data-panel="org-2" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="org.p2.t">统一交付与成果验收</h3>
+                          <p data-i18n-html="org.p2.d">3 份分岗位 <code class="inline-code">.md</code> 调研回执经统筹岗收敛为单一最终建议书，人工一键采纳并归档至部门资产。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--success" data-i18n="org.p2.tag">已采纳并归档</span>
+                      </div>
+
+                      <div class="focus-node thread-card is-active-node" style="margin-top:12px;">
+                        <div class="thread-card-top">
+                          <strong data-i18n-html="org.p2.c1.t">最终交付物 · <span class="mono">Q3_东区采购降本与保供建议书.md</span></strong>
+                          <span class="ui-tag ui-tag--success" data-i18n="org.p2.c1.tag">已采纳最终成果</span>
+                        </div>
+                        <p data-i18n-html="org.p2.c1.d">已合并 <code class="inline-code">procure_findings.md</code>、<code class="inline-code">policy_check.md</code>、<code class="inline-code">cost_simulation.md</code> 三方回执，附完整 SQL 口径、知识中心制度原文链接与待确认单条变更建议清单。</p>
+                      </div>
+
+                      <div class="kv-strip" style="margin-top:12px;">
+                        <div class="kv-box">
+                          <span data-i18n="org.p2.kv1.k">关联调研回执</span>
+                          <strong data-i18n="org.p2.kv1.v">3 份角色 .md 文件</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="org.p2.kv2.k">Token 消耗</span>
+                          <strong class="mono" data-i18n="org.p2.kv2.v">2.4M / 10M（受控）</strong>
+                        </div>
+                        <div class="kv-box">
+                          <span data-i18n="org.p2.kv3.k">验收状态</span>
+                          <strong style="color:var(--color-success)" data-i18n="org.p2.kv3.v">负责人已验收归档</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 3: Retrospection & Skill Evolution Diff -->
+                    <div data-panel="org-3" hidden>
+                      <div class="stage-head">
+                        <div>
+                          <h3 data-i18n="org.p3.t">复盘与进化 · 候选 Skill 核验规则沉淀</h3>
+                          <p data-i18n="org.p3.d">系统基于本次阶段返工记录提炼候选 Skill 修订 Diff，经管理员人工审核后发布至组织能力库。</p>
+                        </div>
+                        <span class="ui-tag ui-tag--violet" id="org-skill-status">待人工审核发布</span>
+                      </div>
+
+                      <div class="focus-node diff-box is-active-node" style="margin-top:12px;">
+                        <div class="diff-head">
+                          <span>skills/org/procurement-cost-review/SKILL.md</span>
+                          <span data-i18n="org.p3.diffMeta">+3 lines · 候选修订</span>
+                        </div>
+                        <div class="diff-line diff-line--ctx" data-i18n="org.p3.dl0">  ## 2. 跨部门数据对齐要求</div>
+                        <div class="diff-line diff-line--add" data-i18n="org.p3.dl1">+ - 在生成汇总建议书前，强制核验采购「下单口径」与财务「入账口径」是否一致。</div>
+                        <div class="diff-line diff-line--add" data-i18n="org.p3.dl2">+ - 单笔预算调整 ≥ 10 万元必须附带知识中心《采购预算变更管理办法 §4.1》引用。</div>
+                        <div class="diff-line diff-line--add" data-i18n="org.p3.dl3">+ - 输出交付物须同时保留原始只读 SQL 与待确认提案草案，不得直接绕过门禁。</div>
+                      </div>
+
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;">
+                        <button type="button" class="btn btn--primary btn--sm" id="org-publish-skill-btn">人工审核并发布 Skill</button>
+                        <span style="font-size:12px;color:var(--color-muted);" id="org-skill-note">发布后，后续同岗位任务将自动复用该核验规范。</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right Decision & Activity Rail -->
+                  <div class="org-right-rail">
+                    <div class="audit-head">
+                      <strong data-i18n="org.railTitle">组织决策与轨迹</strong>
+                      <span class="ui-tag ui-tag--violet" id="org-rail-badge">3 岗位并发中</span>
+                    </div>
+                    <div class="audit-timeline" id="org-audit-list" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <!-- Bottom Live Interjection Bar -->
+                <div class="org-interject">
+                  <div class="org-interject-input">
+                    <span class="ui-tag ui-tag--violet" data-i18n="org.interjectTag">在线插话</span>
+                    <span id="org-interject-preview" data-i18n="org.interjectText">「请财务测算岗补充华东区框架供应商 60 天账期敏感性对比」</span>
+                  </div>
+                  <button type="button" class="btn btn--secondary btn--sm" id="org-interject-btn">注入下轮上下文</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: 模型连接 (/workspace/models)、能力中心与扩展底座
+         ==================================================================== -->
+    <section id="ecosystem" class="section" aria-labelledby="eco-title" data-autoplay-section="models">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">06</span>
+            <span lang="en">MODEL CONNECTIONS &amp; EXTENSIBLE ECOSYSTEM</span>
+          </div>
+          <h2 id="eco-title" class="section-title" data-i18n="eco.title">模型连接纳管、能力中心与可扩展插件底座。</h2>
+          <p class="section-lead" data-i18n="eco.lead">
+            不锁定单一模型与厂商；通过私有/共享模型连接隔离、鉴权探测、能力来源标注与紧急撤销治理，结合能力中心与扩展契约，满足企业合规落地需求。
+          </p>
+        </div>
+
+        <!-- 4-Step Interactive Toolbar for /workspace/models -->
+        <div class="chapter-toolbar">
+          <div class="step-pills" role="tablist" aria-label="模型连接管理演示步骤" data-stepper="models">
+            <button type="button" class="step-pill" role="tab" aria-selected="true" data-step="0"><span class="step-pill-idx">01</span><span data-i18n="mod.s0">连接总览与范围隔离</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="1"><span class="step-pill-idx">02</span><span data-i18n="mod.s1">验证连接与鉴权探测</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="2"><span class="step-pill-idx">03</span><span data-i18n="mod.s2">发现模型与能力来源</span></button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="3"><span class="step-pill-idx">04</span><span data-i18n="mod.s3">凭据治理与紧急撤销</span></button>
+          </div>
+          <button type="button" class="replay-pill" data-replay="models">
+            <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-replay"/></svg>
+            <span data-i18n="replay.step">重播实操</span>
+          </button>
+        </div>
+
+        <!-- 1:1 Authentic /workspace/models Interactive Studio Window -->
+        <div class="fp2-shell">
+          <div class="fp2-app" role="region" aria-label="模型供应商连接中心 /workspace/models 界面示意">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill">/workspace/models</span>
+                <span class="ui-tag ui-tag--violet" id="models-topbar-status">连接总览 · 5 个连接已纳管</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="demo.tag">界面示意 · 演示数据</span>
+              </div>
+            </div>
+
+            <div class="fp2-body">
+              <!-- Authentic /workspace Sidebar with 模型供应商 Active -->
+              <aside class="ia-sidebar" aria-label="工作台导航示意" data-mobile-context="当前位置：模型供应商 · /workspace/models" data-i18n-mobile-ctx="mctx.mod">
+                <div class="ia-sidebar-brand">
+                  <svg class="ia-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#ia-stepper-logo"/></svg>
+                  <div class="ia-sidebar-brand-text">
+                    <strong>IntegerAI</strong>
+                    <span data-i18n="brand.sub">智能工作平台</span>
+                  </div>
+                </div>
+                <div class="ia-nav-list">
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.workspace">工作台</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="nav.newchat">新对话</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.chats">对话</span></div>
+                  <div class="ia-nav-item is-active"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav.models">模型供应商</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="nav.datasources">数据源</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav.knowledge">知识中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.agents">智能体中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="nav.schedules">定时任务</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="nav.business">业务中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.capabilities">能力中心</span></div>
+                  <div class="ia-nav-group-label" data-i18n="nav.sysadmin">系统管理</div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-plug"/></svg><span data-i18n="nav.systems">系统连接中心</span></div>
+                  <div class="ia-nav-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-org"/></svg><span data-i18n="nav.depts">部门 / 业务组</span></div>
+                </div>
+                <div class="ia-sidebar-footer">
+                  <span class="ia-sidebar-version">v2.0.0 · IntegerAI</span>
+                  <span class="kbd-chip">⌘K</span>
+                </div>
+              </aside>
+
+              <!-- Interactive /workspace/models Main Workspace -->
+              <div class="fp2-workspace">
+                <div class="models-stage">
+                  <!-- Step 0: Connections Overview & Scope Isolation -->
+                  <div data-panel="models-0">
+                    <div class="stage-head">
+                      <div>
+                        <h3 data-i18n="mod.p0.t">模型连接总览与范围隔离</h3>
+                        <p data-i18n="mod.p0.d">区分企业「共享 / 系统配置」连接与员工「私有」个人连接，点击下方范围筛选器可实时过滤列表。</p>
+                      </div>
+                      <button type="button" class="btn btn--primary btn--sm" id="models-new-btn" data-i18n="mod.p0.newBtn">+ 新建连接</button>
+                    </div>
+
+                    <div class="models-toolbar" style="margin-top:12px;">
+                      <div class="models-toolbar-left">
+                        <div class="models-filter-pills" role="group" aria-label="按连接范围筛选">
+                          <button type="button" class="models-filter-pill" data-models-filter="all" aria-pressed="true" data-i18n="mod.f.all">全部连接</button>
+                          <button type="button" class="models-filter-pill" data-models-filter="mine" aria-pressed="false" data-i18n="mod.f.mine">我的连接</button>
+                          <button type="button" class="models-filter-pill" data-models-filter="shared" aria-pressed="false" data-i18n="mod.f.shared">共享模型</button>
+                        </div>
+                        <span class="ui-tag ui-tag--neutral mono" id="models-filter-count">显示 5 / 5 条连接</span>
+                      </div>
+                    </div>
+
+                    <div class="gov-status-banner" id="models-new-notice" role="status" aria-live="polite" style="margin-top:10px;" hidden></div>
+
+                    <div class="focus-node is-active-node" style="margin-top:12px;overflow:hidden;">
+                      <div class="table-scroll" style="border:0;border-radius:0;">
+                        <table class="ui-table" id="models-conn-table">
+                          <thead>
+                            <tr>
+                              <th data-i18n="mod.th.provider">供应商</th>
+                              <th data-i18n="mod.th.name">连接名称</th>
+                              <th data-i18n="mod.th.scope">可见范围</th>
+                              <th data-i18n="mod.th.status">状态</th>
+                              <th data-i18n="mod.th.cred">凭证</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="is-highlighted" data-conn-scope="shared">
+                              <td><span class="models-provider-cell"><span class="models-provider-dot"></span>DeepSeek</span></td>
+                              <td><div class="models-conn-name"><strong data-i18n="mod.r1.name">DeepSeek 企业主网关</strong><span>deepseek-prod-gw</span></div></td>
+                              <td><span class="ui-tag ui-tag--violet" data-i18n="mod.scope.shared">共享</span></td>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="mod.st.ready">已连通 · 启用中</span></td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="mod.cred.set">已配置凭证</span></td>
+                            </tr>
+                            <tr data-conn-scope="shared">
+                              <td><span class="models-provider-cell"><span class="models-provider-dot models-provider-dot--alt"></span><span data-i18n="mod.p.bailian">阿里云百炼</span></span></td>
+                              <td><div class="models-conn-name"><strong data-i18n="mod.r2.name">百炼华东生产连接</strong><span>bailian-east-prod</span></div></td>
+                              <td><span class="ui-tag ui-tag--violet" data-i18n="mod.scope.shared">共享</span></td>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="mod.st.ready">已连通 · 启用中</span></td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="mod.cred.set">已配置凭证</span></td>
+                            </tr>
+                            <tr data-conn-scope="shared">
+                              <td><span class="models-provider-cell"><span class="models-provider-dot models-provider-dot--lilac"></span><span data-i18n="mod.p.zhipu">智谱 GLM</span></span></td>
+                              <td><div class="models-conn-name"><strong data-i18n="mod.r3.name">GLM-4.5 文档研判连接</strong><span>zhipu-doc-eval</span></div></td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="mod.scope.system">系统配置</span></td>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="mod.st.ready">已连通 · 启用中</span></td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="mod.cred.set">已配置凭证</span></td>
+                            </tr>
+                            <tr data-conn-scope="mine">
+                              <td><span class="models-provider-cell"><span class="models-provider-dot models-provider-dot--warm"></span>Kimi</span></td>
+                              <td><div class="models-conn-name"><strong data-i18n="mod.r4.name">林知微 · 长文个人连接</strong><span>kimi-personal-lin</span></div></td>
+                              <td><span class="ui-tag ui-tag--warn" data-i18n="mod.scope.private">私有</span></td>
+                              <td><span class="ui-tag ui-tag--success" data-i18n="mod.st.personal">已连通 · 个人可用</span></td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="mod.cred.set">已配置凭证</span></td>
+                            </tr>
+                            <tr data-conn-scope="mine">
+                              <td><span class="models-provider-cell"><span class="models-provider-dot"></span><span data-i18n="mod.p.oaiCompat">OpenAI 兼容网关</span></span></td>
+                              <td><div class="models-conn-name"><strong data-i18n="mod.r5.name">内部自建推理网关</strong><span>internal-vllm-oai</span></div></td>
+                              <td><span class="ui-tag ui-tag--warn" data-i18n="mod.scope.private">私有</span></td>
+                              <td><span class="ui-tag ui-tag--warn" data-i18n="mod.st.pending">待验证</span></td>
+                              <td><span class="ui-tag ui-tag--neutral" data-i18n="mod.cred.set">已配置凭证</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="models-note" style="margin-top:10px;" data-i18n="mod.p0.note">
+                      可按需配置接入 OpenAI、MiniMax、火山方舟及任意 OpenAI 兼容网关；上述名称仅示意兼容连接能力，不代表任何厂商官方合作或背书。
+                    </div>
+                  </div>
+
+                  <!-- Step 1: Verify Connection & Auth Probe -->
+                  <div data-panel="models-1" hidden>
+                    <div class="stage-head">
+                      <div>
+                        <h3 data-i18n="mod.p1.t">验证连接与鉴权探测 · DeepSeek 企业主网关</h3>
+                        <p data-i18n="mod.p1.d">服务端直连目标网关执行 TLS 握手、接口连通性与 Bearer 鉴权校验，不在浏览器暴露明文密钥。</p>
+                      </div>
+                      <button type="button" class="btn btn--primary btn--sm" id="models-probe-btn">
+                        <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-activity"/></svg>
+                        <span id="models-probe-btn-label" data-i18n="mod.p1.probeBtn">验证连接</span>
+                      </button>
+                    </div>
+
+                    <div class="focus-node models-probe-card is-active-node" style="margin-top:12px;">
+                      <div class="models-probe-head">
+                        <strong data-i18n="mod.p1.cardTitle">连接验证报告（deepseek-prod-gw）</strong>
+                        <span class="ui-tag ui-tag--success" id="models-probe-badge">TLS 1.3 · 200 OK</span>
+                      </div>
+
+                      <div class="models-probe-grid">
+                        <div class="models-probe-kv">
+                          <span data-i18n="mod.p1.k1">服务地址</span>
+                          <strong class="mono">https://llm-gw.internal/deepseek/v1</strong>
+                        </div>
+                        <div class="models-probe-kv">
+                          <span data-i18n="mod.p1.k2">协议</span>
+                          <strong class="mono">OpenAI-Compatible (HTTPS)</strong>
+                        </div>
+                        <div class="models-probe-kv">
+                          <span data-i18n="mod.p1.k3">网络 / 目标</span>
+                          <strong style="color:var(--color-success)" id="models-probe-net">TLS 1.3 · HTTP 200 OK · 延迟 42ms</strong>
+                        </div>
+                        <div class="models-probe-kv">
+                          <span data-i18n="mod.p1.k4">认证 / 权限</span>
+                          <strong style="color:var(--color-success)" id="models-probe-auth">通过 · Bearer 鉴权有效（/models 可读）</strong>
+                        </div>
+                        <div class="models-probe-kv models-probe-kv--wide">
+                          <span data-i18n="mod.p1.k5">最后验证时间</span>
+                          <strong class="mono" id="models-probe-time">2026-12-01 14:28:16 · 服务端直连探测</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="gov-status-banner is-success" id="models-probe-feedback" role="status" aria-live="polite" style="margin-top:12px;">
+                      <strong id="models-probe-fb-title">探测通过 · 网关连通且鉴权有效</strong>
+                      <span id="models-probe-fb-detail">点击右上角「验证连接」可实时重放 TLS 1.3 握手与鉴权探测链路。</span>
+                    </div>
+                  </div>
+
+                  <!-- Step 2: Discover Models & Capability Provenance -->
+                  <div data-panel="models-2" hidden>
+                    <div class="stage-head">
+                      <div>
+                        <h3 data-i18n="mod.p2.t">发现模型与可选能力验证</h3>
+                        <p data-i18n="mod.p2.d">拉取可用模型并标注能力来源，支持勾选后批量启用或按需执行真实能力探测。</p>
+                      </div>
+                      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button type="button" class="btn btn--secondary btn--sm" id="models-verify-cap-btn" data-i18n="mod.p2.verifyBtn">验证模型能力</button>
+                        <button type="button" class="btn btn--primary btn--sm" id="models-batch-enable-btn" data-i18n="mod.p2.enableBtn">批量启用</button>
+                      </div>
+                    </div>
+
+                    <div class="models-discover-list" style="margin-top:12px;">
+                      <label class="focus-node models-discover-row is-active-node" data-discover-row="0">
+                        <span class="models-discover-left">
+                          <input type="checkbox" class="models-checkbox" data-model-chk="0" checked>
+                          <span class="models-discover-meta">
+                            <strong>deepseek-chat</strong>
+                            <span data-i18n="mod.p2.m0.meta">128K 上下文 · Tool Calling / JSON Output</span>
+                          </span>
+                        </span>
+                        <span class="models-discover-tags">
+                          <span class="ui-tag ui-tag--success" data-model-prov="0" data-prov-type="probed" data-i18n="mod.prov.probed">能力实测</span>
+                          <span class="ui-tag ui-tag--violet" data-model-enabled="0" data-enabled="true" data-i18n="mod.en.yes">已启用</span>
+                        </span>
+                      </label>
+
+                      <label class="focus-node models-discover-row" data-discover-row="1">
+                        <span class="models-discover-left">
+                          <input type="checkbox" class="models-checkbox" data-model-chk="1" checked>
+                          <span class="models-discover-meta">
+                            <strong>deepseek-reasoner</strong>
+                            <span data-i18n="mod.p2.m1.meta">128K 上下文 · 深度推理 / 结构化输出</span>
+                          </span>
+                        </span>
+                        <span class="models-discover-tags">
+                          <span class="ui-tag ui-tag--violet" data-model-prov="1" data-prov-type="catalog" data-i18n="mod.prov.catalog">官方模型目录</span>
+                          <span class="ui-tag ui-tag--violet" data-model-enabled="1" data-enabled="true" data-i18n="mod.en.yes">已启用</span>
+                        </span>
+                      </label>
+
+                      <label class="focus-node models-discover-row" data-discover-row="2">
+                        <span class="models-discover-left">
+                          <input type="checkbox" class="models-checkbox" data-model-chk="2">
+                          <span class="models-discover-meta">
+                            <strong>qwen-max-latest</strong>
+                            <span data-i18n="mod.p2.m2.meta">128K 上下文 · 视觉理解 / Tool Calling</span>
+                          </span>
+                        </span>
+                        <span class="models-discover-tags">
+                          <span class="ui-tag ui-tag--neutral" data-model-prov="2" data-prov-type="vendor" data-i18n="mod.prov.vendor">厂商声明</span>
+                          <span class="ui-tag ui-tag--neutral" data-model-enabled="2" data-enabled="false" data-i18n="mod.en.no">待启用</span>
+                        </span>
+                      </label>
+
+                      <label class="focus-node models-discover-row" data-discover-row="3">
+                        <span class="models-discover-left">
+                          <input type="checkbox" class="models-checkbox" data-model-chk="3" checked>
+                          <span class="models-discover-meta">
+                            <strong>glm-4.5-air</strong>
+                            <span data-i18n="mod.p2.m3.meta">128K 上下文 · 快速路由 / Tool Calling</span>
+                          </span>
+                        </span>
+                        <span class="models-discover-tags">
+                          <span class="ui-tag ui-tag--success" data-model-prov="3" data-prov-type="probed" data-i18n="mod.prov.probed">能力实测</span>
+                          <span class="ui-tag ui-tag--violet" data-model-enabled="3" data-enabled="true" data-i18n="mod.en.yes">已启用</span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <div class="gov-status-banner" id="models-discover-feedback" role="status" aria-live="polite" style="margin-top:10px;" hidden></div>
+
+                    <div class="proposal-notice" style="margin-top:10px;">
+                      <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-shield"/></svg>
+                      <span data-i18n="mod.p2.feeNote">费用与能力透明：能力标签明确区分「厂商声明」「官方模型目录」与「能力实测」；主动执行模型能力实测会产生少量探测 Token 费用，默认按需触发。</span>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Credential Governance & Emergency Revocation -->
+                  <div data-panel="models-3" hidden>
+                    <div class="stage-head">
+                      <div>
+                        <h3 data-i18n="mod.p3.t">凭据治理与紧急撤销 · DeepSeek 企业主网关</h3>
+                        <p data-i18n="mod.p3.d">精细区分密钥轮换、清除凭证、平滑停用与应急紧急撤销，点击按钮可安全预览生效边界。</p>
+                      </div>
+                      <span class="ui-tag ui-tag--success" id="models-gov-status">当前：凭据有效 · 允许新运行</span>
+                    </div>
+
+                    <div class="models-gov-grid" style="margin-top:12px;">
+                      <div class="focus-node models-gov-card is-active-node" data-gov-card="rotate">
+                        <div class="models-gov-card-head">
+                          <strong data-i18n="mod.g1.t">替换 Key</strong>
+                          <span class="ui-tag ui-tag--violet" data-i18n="mod.g1.tag">平滑轮换</span>
+                        </div>
+                        <p data-i18n="mod.g1.d">写入新密钥并通过探测后原子切换，业务对话零中断，旧 Key 即时失效。</p>
+                        <button type="button" class="btn btn--secondary btn--sm" data-model-gov="rotate" data-i18n="mod.g1.btn">模拟替换 Key</button>
+                      </div>
+
+                      <div class="focus-node models-gov-card" data-gov-card="clear">
+                        <div class="models-gov-card-head">
+                          <strong data-i18n="mod.g2.t">清除凭证</strong>
+                          <span class="ui-tag ui-tag--neutral" data-i18n="mod.g2.tag">抹除密钥</span>
+                        </div>
+                        <p data-i18n="mod.g2.d">从加密存储中移除已保存密钥，保留连接地址与模型目录结构，待重新填入凭证。</p>
+                        <button type="button" class="btn btn--secondary btn--sm" data-model-gov="clear" data-i18n="mod.g2.btn">模拟清除凭证</button>
+                      </div>
+
+                      <div class="focus-node models-gov-card" data-gov-card="disable">
+                        <div class="models-gov-card-head">
+                          <strong data-i18n="mod.g3.t">停用连接</strong>
+                          <span class="ui-tag ui-tag--warn" data-i18n="mod.g3.tag">阻断新运行</span>
+                        </div>
+                        <p data-i18n="mod.g3.d">立即阻止新对话与新任务选择该连接，已在进行中的流式运行平稳完成不被打断。</p>
+                        <button type="button" class="btn btn--secondary btn--sm" data-model-gov="disable" data-i18n="mod.g3.btn">模拟停用</button>
+                      </div>
+
+                      <div class="focus-node models-gov-card" data-gov-card="revoke">
+                        <div class="models-gov-card-head">
+                          <strong data-i18n="mod.g4.t">紧急撤销</strong>
+                          <span class="ui-tag ui-tag--danger" data-i18n="mod.g4.tag">即时熔断</span>
+                        </div>
+                        <p data-i18n="mod.g4.d">疑似密钥泄露或额度异常时一键生效，立即阻止所有后续调用并强制写入安全审计。</p>
+                        <button type="button" class="btn btn--danger btn--sm" data-model-gov="revoke" data-i18n="mod.g4.btn">模拟紧急撤销</button>
+                      </div>
+                    </div>
+
+                    <div class="gov-status-banner" id="models-gov-feedback" role="status" aria-live="polite" style="margin-top:12px;">
+                      <strong id="models-gov-fb-title">凭据状态正常 · 已启用加密托管与审计日志</strong>
+                      <span id="models-gov-fb-detail">点击上方任一治理操作按钮，可预览停用与紧急撤销在运行时与审计面的精准差异。</span>
+                    </div>
+
+                    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                      <button type="button" class="replay-pill" id="models-gov-restore" style="min-height:34px;padding:0 13px;font-size:12px;" data-i18n="mod.gov.restore">恢复默认状态</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card">
+            <div class="eco-card-head">
+              <h3 data-i18n="eco.c1.t">模型供应商纳管</h3>
+              <span class="route-pill">/workspace/models</span>
+            </div>
+            <p data-i18n="eco.c1.d">
+              支持企业共享凭据与个人私有凭据分离、模型能力自动发现、能力来源标注与管理员一键紧急撤销，兼顾灵活性与成本边界。
+            </p>
+            <div class="chip-cloud" aria-label="支持接入的模型供应商示例">
+              <span class="provider-chip">DeepSeek</span>
+              <span class="provider-chip">OpenAI</span>
+              <span class="provider-chip" data-i18n="mod.p.bailian">阿里云百炼</span>
+              <span class="provider-chip" data-i18n="mod.p.zhipu">智谱 GLM</span>
+              <span class="provider-chip">Kimi</span>
+              <span class="provider-chip">MiniMax</span>
+              <span class="provider-chip" data-i18n="mod.p.volc">火山方舟</span>
+              <span class="provider-chip" data-i18n="mod.p.oaiCompatShort">OpenAI 兼容连接</span>
+            </div>
+            <p class="eco-disclaimer" data-i18n="eco.c1.disc">
+              说明：上述模型与接口示例仅代表平台支持的兼容接入方式，不代表任何厂商官方合作或背书。
+            </p>
+          </article>
+
+          <article class="eco-card">
+            <div class="eco-card-head">
+              <h3 data-i18n="eco.c2.t">能力中心与扩展体系</h3>
+              <span class="route-pill">/workspace/capabilities</span>
+            </div>
+            <p data-i18n="eco.c2.d">
+              围绕统一能力目录管理内置工具、远端 MCP 与团队自定义 Skills；业务定制优先走受控插件契约，保持核心底座纯净可升级。
+            </p>
+            <ul class="eco-feature-list">
+              <li data-i18n-html="eco.c2.l1"><strong>Built-in Tools &amp; MCP：</strong>内置沙箱文件、只读检索、只读 SQL 工具与标准化远程 HTTP MCP 接入。</li>
+              <li data-i18n-html="eco.c2.l2"><strong>自定义 Skills 沉淀：</strong>支持结构化工作规范、质量审查与 <code class="inline-code">/org</code> 复盘进化生成的组织级 Skill。</li>
+              <li data-i18n-html="eco.c2.l3"><strong>Python Extension 插件契约：</strong>面向企业自研系统提供标准中间件、路由、服务与适配器扩展点，可选接入飞书 / 钉钉 / Slack 等消息渠道。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 07: 平台技术与部署架构（企业私有化部署）
+         ==================================================================== -->
+    <section id="architecture" class="section section--alt" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">07</span>
+            <span lang="en">ARCHITECTURE &amp; PRIVATE DEPLOYMENT</span>
+          </div>
+          <h2 id="arch-title" class="section-title" data-i18n="arch.title">面向企业私有化部署的清晰分层架构。</h2>
+          <p class="section-lead" data-i18n="arch.lead">
+            AIWP（Autonomous AI Work Platform）支持企业私有化部署与多用户资源隔离。所有核心业务数据与规则继续保留在企业既有源系统中，中台负责统一连接、编排与治理。
+          </p>
+        </div>
+
+        <div class="arch-canvas">
+          <div class="arch-principles">
+            <span class="arch-principle-pill" data-i18n="arch.p1">● 企业私有化部署</span>
+            <span class="arch-principle-pill" data-i18n="arch.p2">● 多用户与部门资源隔离</span>
+            <span class="arch-principle-pill" data-i18n="arch.p3">● 源系统继续掌管数据与规则</span>
+            <span class="arch-principle-pill" data-i18n="arch.p4">● 服务端统一强制鉴权与审计</span>
+          </div>
+
+          <!-- 5-Layer Mist-Violet Flow Diagram with Curved Lilac Connectors -->
+          <div class="arch-diagram-wrap">
+            <svg class="arch-svg" viewBox="0 0 1060 250" role="img" aria-label="IntegerAI 五层中台核心数据与控制流架构图">
+              <defs>
+                <marker id="arrow-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#4D40EC"/>
+                </marker>
+              </defs>
+
+              <!-- Curved lilac connectors -->
+              <path d="M 192 98 C 216 98, 214 98, 232 98" fill="none" stroke="#C3C0FF" stroke-width="2.5" marker-end="url(#arrow-v)"/>
+              <path d="M 412 98 C 436 98, 434 98, 452 98" fill="none" stroke="#C3C0FF" stroke-width="2.5" marker-end="url(#arrow-v)"/>
+              <path d="M 632 98 C 656 98, 654 98, 672 98" fill="none" stroke="#C3C0FF" stroke-width="2.5" marker-end="url(#arrow-v)"/>
+              <path d="M 852 98 C 876 98, 874 98, 892 98" fill="none" stroke="#C3C0FF" stroke-width="2.5" marker-end="url(#arrow-v)"/>
+
+              <!-- Return governance curve -->
+              <path d="M 968 156 C 968 212, 540 220, 322 158" fill="none" stroke="#685FFF" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-v)"/>
+              <rect x="528" y="196" width="300" height="24" rx="12" fill="#F5F3FF" stroke="#C3C0FF"/>
+              <text x="678" y="212" text-anchor="middle" font-size="11" font-weight="600" fill="#321AD5" data-i18n="arch.svg.return">回执核验 · 审计留痕 · 经验沉淀</text>
+
+              <!-- Layer 1 -->
+              <rect x="16" y="36" width="176" height="122" rx="16" fill="#FFFFFF" stroke="#E2DFFF" stroke-width="1.5"/>
+              <text x="30" y="60" font-size="10.5" font-weight="700" fill="#4D40EC" font-family="monospace">01 ENTRY</text>
+              <text x="30" y="84" font-size="13.5" font-weight="700" fill="#0D001A" data-i18n="arch.svg.l1.t">多端交互入口</text>
+              <text x="30" y="106" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l1.a">/workspace 个人工作台</text>
+              <text x="30" y="124" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l1.b">/org 智能组织空间</text>
+              <text x="30" y="142" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l1.c">定时任务 / IM 通道</text>
+
+              <!-- Layer 2 -->
+              <rect x="236" y="36" width="176" height="122" rx="16" fill="#FFFFFF" stroke="#4D40EC" stroke-width="1.8"/>
+              <text x="250" y="60" font-size="10.5" font-weight="700" fill="#4D40EC" font-family="monospace">02 GATEWAY</text>
+              <text x="250" y="84" font-size="13.5" font-weight="700" fill="#0D001A" data-i18n="arch.svg.l2.t">统一网关与编排</text>
+              <text x="250" y="106" font-size="10.5" fill="#5D576D">Nginx + FastAPI Gateway</text>
+              <text x="250" y="124" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l2.b">LangGraph Agent 运行时</text>
+              <text x="250" y="142" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l2.c">服务端权限与预算门禁</text>
+
+              <!-- Layer 3 -->
+              <rect x="456" y="36" width="176" height="122" rx="16" fill="#F5F3FF" stroke="#C3C0FF" stroke-width="1.5"/>
+              <text x="470" y="60" font-size="10.5" font-weight="700" fill="#4D40EC" font-family="monospace">03 MIDDLE HUB</text>
+              <text x="470" y="84" font-size="13.5" font-weight="700" fill="#0D001A" data-i18n="arch.svg.l3.t">AIWP 业务中台层</text>
+              <text x="470" y="106" font-size="10.5" fill="#373046" data-i18n="arch.svg.l3.a">系统连接中心 / 能力目录</text>
+              <text x="470" y="124" font-size="10.5" fill="#373046" data-i18n="arch.svg.l3.b">冻结提案 / 跨人审批状态机</text>
+              <text x="470" y="142" font-size="10.5" fill="#373046" data-i18n="arch.svg.l3.c">DeerFlow Harness 扩展</text>
+
+              <!-- Layer 4 -->
+              <rect x="676" y="36" width="176" height="122" rx="16" fill="#FFFFFF" stroke="#E2DFFF" stroke-width="1.5"/>
+              <text x="690" y="60" font-size="10.5" font-weight="700" fill="#4D40EC" font-family="monospace">04 ASSETS</text>
+              <text x="690" y="84" font-size="13.5" font-weight="700" fill="#0D001A" data-i18n="arch.svg.l4.t">企业知识与只读数据</text>
+              <text x="690" y="106" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l4.a">企业知识中心 / 可扩展检索</text>
+              <text x="690" y="124" font-size="10.5" fill="#5D576D">PG / MySQL / Oracle / SQLite</text>
+              <text x="690" y="142" font-size="10.5" fill="#5D576D" data-i18n="arch.svg.l4.c">Shared OpenSandbox 沙箱</text>
+
+              <!-- Layer 5 -->
+              <rect x="896" y="36" width="154" height="122" rx="16" fill="#1A1450" stroke="#4D40EC" stroke-width="1.5"/>
+              <text x="910" y="60" font-size="10.5" font-weight="700" fill="#C3C0FF" font-family="monospace">05 SOURCES</text>
+              <text x="910" y="84" font-size="13.5" font-weight="700" fill="#FFFFFF" data-i18n="arch.svg.l5.t">企业既有源系统</text>
+              <text x="910" y="106" font-size="10.5" fill="#E3E0FF" data-i18n="arch.svg.l5.a">采购 / ERP / CRM</text>
+              <text x="910" y="124" font-size="10.5" fill="#E3E0FF" data-i18n="arch.svg.l5.b">工单 / 内部业务 API</text>
+              <text x="910" y="142" font-size="10.5" fill="#C3C0FF" data-i18n="arch.svg.l5.c">掌管核心数据与规则</text>
+            </svg>
+          </div>
+
+          <!-- Cross-cutting Governance Pills + Toggle Button -->
+          <div class="arch-cross-cutting">
+            <div class="arch-cross-pills">
+              <span class="arch-cross-pill" data-i18n="arch.xc.label">横切治理</span>
+              <span class="ui-tag ui-tag--neutral" data-i18n="arch.xc.p1">统一身份与部门隔离</span>
+              <span class="ui-tag ui-tag--neutral" data-i18n="arch.xc.p2">提案冻结与幂等核验</span>
+              <span class="ui-tag ui-tag--neutral" data-i18n="arch.xc.p3">Token 预算护栏</span>
+              <span class="ui-tag ui-tag--neutral" data-i18n="arch.xc.p4">全链路审计追踪</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              id="arch-toggle-btn"
+              aria-expanded="false"
+              aria-controls="arch-layers-panel"
+            >
+              <span>展开 6 层技术架构与组件明细</span>
+              <svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <!-- Toggleable 6-Layer Architecture Detail Panel (Keyboard & Esc accessible) -->
+          <div id="arch-layers-panel" class="arch-layers-panel" hidden>
+            <div class="arch-layers-head">
+              <div>
+                <h3 style="font-size:17px;font-weight:650;" data-i18n="arch.det.title">6 层技术架构与组件明细</h3>
+                <p style="font-size:13px;color:var(--color-muted);margin-top:2px;" data-i18n="arch.det.sub">按 Esc 或点击右上角按钮收起明细面板。</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" id="arch-close-btn" data-i18n="arch.det.close">收起明细</button>
+            </div>
+
+            <div class="arch-layers-grid">
+              <div class="arch-layer-card">
+                <div class="arch-layer-card-top">
+                  <strong data-i18n="arch.l1.t">L1 · 界面与接入层</strong>
+                  <span class="ui-tag ui-tag--violet mono">Next.js App Router</span>
+                </div>
+                <p data-i18n-html="arch.l1.d">提供个人工作台 <code class="inline-code">/workspace</code>、智能组织空间 <code class="inline-code">/org</code>、业务中心、数据源与系统管理界面，通过统一反向代理入口访问。</p>
+              </div>
+              <div class="arch-layer-card">
+                <div class="arch-layer-card-top">
+                  <strong data-i18n="arch.l2.t">L2 · 网关与智能体运行时</strong>
+                  <span class="ui-tag ui-tag--violet mono">Nginx + FastAPI + LangGraph</span>
+                </div>
+                <p data-i18n-html="arch.l2.d">Nginx 统一代理 <code class="inline-code">/api/*</code> 与 SSE 流式响应；FastAPI Gateway 内嵌 LangGraph 兼容运行时，执行服务端鉴权与能力准入。</p>
+              </div>
+              <div class="arch-layer-card">
+                <div class="arch-layer-card-top">
+                  <strong data-i18n="arch.l3.t">L3 · 中台扩展与编排框架</strong>
+                  <span class="ui-tag ui-tag--violet mono">AIWP Extensions + DeerFlow Harness</span>
+                </div>
+                <p data-i18n="arch.l3.d">沉淀业务系统连接中心、受控写状态机、多岗位组织编排与 Skill 审查，使用标准插件契约避免核心硬编码。</p>
+              </div>
+              <div class="arch-layer-card">
+                <div class="arch-layer-card-top">
+                  <strong data-i18n="arch.l4.t">L4 · 源系统与知识数据适配层</strong>
+                  <span class="ui-tag ui-tag--violet mono">REST / MCP / Knowledge / Read-only DB</span>
+                </div>
+                <p data-i18n="arch.l4.d">统一适配源系统 REST / OpenAPI / HTTP MCP / Custom Connector、企业知识中心（支持可扩展检索引擎）与只读业务数据库。</p>
+              </div>
+              <div class="arch-layer-card">
+                <div class="arch-layer-card-top">
+                  <strong data-i18n="arch.l5.t">L5 · 模型、沙箱与基础设施层</strong>
+                  <span class="ui-tag ui-tag--violet mono">Models + OpenSandbox + PG &amp; Redis</span>
+                </div>
+                <p data-i18n="arch.l5.d">纳管多供应商模型网关，结合 Shared OpenSandbox 隔离执行数据分析与文件生成，PostgreSQL 与 Redis 承载持久化状态与流式队列。</p>
+              </div>
+              <div class="arch-layer-card">
+                <div class="arch-layer-card-top">
+                  <strong data-i18n="arch.l6.t">L6 · 横切安全与治理层</strong>
+                  <span class="ui-tag ui-tag--violet mono">AuthZ · Freeze · Audit</span>
+                </div>
+                <p data-i18n="arch.l6.d">覆盖每条业务入口：账号与部门边界校验、冻结提案签名、确认与跨人审批策略、幂等防重发及全链路审计留痕。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08. Scenarios Matrix · 业务落地场景矩阵（一套中台支撑多条业务线）
+         ==================================================================== -->
+    <section id="scenarios" class="section" aria-labelledby="scenarios-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">08</span>
+            <span lang="en">BUSINESS SCENARIO MATRIX</span>
+          </div>
+          <h2 id="scenarios-title" class="section-title" data-i18n="scen.title">一套 AI 业务中台，支撑多条企业业务线。</h2>
+          <p class="section-lead" data-i18n="scen.lead">
+            不同业务线无需重复搭建 AI 孤岛。通过组合相同的五大中台能力，即可快速落地查询、分析、跨岗协作与受控单条写操作。
+          </p>
+        </div>
+
+        <div class="scenarios-grid">
+          <!-- Scenario 1 -->
+          <article class="scenario-card">
+            <div class="scenario-modules">
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.sys">系统连接</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.kb">知识中心</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.gov">受控执行</span>
+            </div>
+            <h3 data-i18n="scen.s1.t">采购与供应链风控</h3>
+            <p class="scenario-prompt" data-i18n="scen.s1.p">「核对 PO-2026-9001 供应商履约风险与超预算条款，生成单条预算调整提案提交审核。」</p>
+            <p class="scenario-deliverable" data-i18n-html="scen.s1.del"><strong>交付物：</strong>风控评估摘要、制度原文引用、经确认/审批核验的源端变更回执。</p>
+            <details class="scenario-chain">
+              <summary><span data-i18n="scen.chainToggle">查看中台调用链路</span><span class="mono">+</span></summary>
+              <div class="scenario-chain-body" data-i18n-html="scen.s1.chain">
+                1. 只读调用 ProcureFlow 采购单与供应商风控 API → 2. 知识中心分轮检索《采购预算管理办法》 → 3. 冻结 <code class="inline-code">single_record</code> 提案 → 4. 本人确认 + 跨人审批 → 5. 幂等执行并 GET 回查核验。
+              </div>
+            </details>
+          </article>
+
+          <!-- Scenario 2 -->
+          <article class="scenario-card">
+            <div class="scenario-modules">
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.ds">只读数据</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.kb">知识中心</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.sys">系统连接</span>
+            </div>
+            <h3 data-i18n="scen.s2.t">客户续约与回款风险</h3>
+            <p class="scenario-prompt" data-i18n="scen.s2.p">「筛查 60 天内到期且存在逾期回款的重点客户，对照合同违约条款输出续约跟进单。」</p>
+            <p class="scenario-deliverable" data-i18n-html="scen.s2.del"><strong>交付物：</strong>续约预警明细表、合同条款摘录、经确认写回 CRM 的单条跟进记录。</p>
+            <details class="scenario-chain">
+              <summary><span data-i18n="scen.chainToggle">查看中台调用链路</span><span class="mono">+</span></summary>
+              <div class="scenario-chain-body" data-i18n="scen.s2.chain">
+                1. 只读 SQL 汇总到期与回款记录（屏蔽敏感联系列） → 2. 检索标准合同例外条款 → 3. 生成客户风险清单与跟进提案 → 4. 客户经理本人确认后写回 CRM。
+              </div>
+            </details>
+          </article>
+
+          <!-- Scenario 3 -->
+          <article class="scenario-card">
+            <div class="scenario-modules">
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.org">智能组织 /org</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.ds">只读数据</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.kb">知识中心</span>
+            </div>
+            <h3 data-i18n="scen.s3.t">跨部门季度降本协同</h3>
+            <p class="scenario-prompt" data-i18n="scen.s3.p">「由采购、合规、财务三岗位并行分析华东区 Q3 支出结构，经口径把关后输出降本建议书。」</p>
+            <p class="scenario-deliverable" data-i18n-html="scen.s3.del"><strong>交付物：</strong>三岗位独立 <code class="inline-code">.md</code> 调研回执、统一降本建议书与沉淀后的组织级 Skill。</p>
+            <details class="scenario-chain">
+              <summary><span data-i18n="scen.chainToggle">查看中台调用链路</span><span class="mono">+</span></summary>
+              <div class="scenario-chain-body" data-i18n-html="scen.s3.chain">
+                1. <code class="inline-code">/org</code> 按阶段把关型模板并发分派 3 数字岗位 → 2. Stage 2 人工检查点统一日期口径 → 3. 验收归档单一建议书 → 4. 复盘提炼候选 Skill Diff 审核发布。
+              </div>
+            </details>
+          </article>
+
+          <!-- Scenario 4 -->
+          <article class="scenario-card">
+            <div class="scenario-modules">
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.ds">只读数据</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.sbx">沙箱交付</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.sched">定时任务</span>
+            </div>
+            <h3 data-i18n="scen.s4.t">经营数据只读分析与固定出报</h3>
+            <p class="scenario-prompt" data-i18n="scen.s4.p">「每周一按财务既定业务口径统计各大区预算偏差与毛利波动，输出交互图表与 Excel。」</p>
+            <p class="scenario-deliverable" data-i18n-html="scen.s4.del"><strong>交付物：</strong>可溯源只读 SQL、交互 HTML 报告、多工作表 Excel 与原始脱敏 CSV。</p>
+            <details class="scenario-chain">
+              <summary><span data-i18n="scen.chainToggle">查看中台调用链路</span><span class="mono">+</span></summary>
+              <div class="scenario-chain-body" data-i18n="scen.s4.chain">
+                1. 加载版本化业务口径 Markdown 与可见表清单 → 2. AST 校验只读 SQL 并执行 → 3. Shared OpenSandbox 生成图表与文件组 → 4. 按需挂接非交互定时任务周期交付。
+              </div>
+            </details>
+          </article>
+
+          <!-- Scenario 5 -->
+          <article class="scenario-card">
+            <div class="scenario-modules">
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.sys">系统连接</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.kb">知识中心</span>
+              <span class="ui-tag ui-tag--violet" data-i18n="scen.m.gov">受控执行</span>
+            </div>
+            <h3 data-i18n="scen.s5.t">售后高优工单与 SLA 响应</h3>
+            <p class="scenario-prompt" data-i18n="scen.s5.p">「排查高优客诉关联的历史变更与排障手册，拟定单条工单升级与回复草案等待确认。」</p>
+            <p class="scenario-deliverable" data-i18n-html="scen.s5.del"><strong>交付物：</strong>根因定位证据链、排障制度引用、经值班人确认的单条工单状态更新。</p>
+            <details class="scenario-chain">
+              <summary><span data-i18n="scen.chainToggle">查看中台调用链路</span><span class="mono">+</span></summary>
+              <div class="scenario-chain-body" data-i18n="scen.s5.chain">
+                1. 只读拉取工单上下文与关联系统记录 → 2. 知识中心定位排障与 SLA 赔付口径 → 3. 生成冻结单条升级提案 → 4. 人工确认后幂等写回工单系统并校验回执。
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         09. Final CTA · 24px 圆角全渐变卡片
+         ==================================================================== -->
+    <section id="cta" class="cta-section on-dark" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <div class="eyebrow" style="color:var(--lilac-soft);">
+              <span lang="en">GET STARTED WITH INTEGERAI</span>
+            </div>
+            <h2 id="cta-title" style="margin-top:12px;" data-i18n="cta.title">从搭建第一条受控业务能力开始。</h2>
+            <p data-i18n="cta.lead">
+              先接入 1 个核心业务系统只读接口、1 组制度知识库与 1 条受控单条写能力，在企业私有化环境中跑通从查询、分析到核验回执的完整闭环。
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--white" href="#hub-governance" data-i18n="cta.btn1">体验受控执行门禁</a>
+              <a class="btn btn--ghost-dark" href="#architecture" data-i18n="cta.btn2">查看私有化架构</a>
+            </div>
+          </div>
+
+          <div class="cta-receipt" aria-label="已核验受控执行回执示例">
+            <div class="cta-receipt-head">
+              <span class="mono">VERIFIED EXECUTION RECEIPT · DEMO</span>
+              <span class="ui-tag ui-tag--success" data-i18n="cta.r.tag">已核验</span>
+            </div>
+            <div class="cta-receipt-rows">
+              <div class="cta-receipt-row">
+                <span data-i18n="cta.r.k1">业务工具</span>
+                <strong>procure.budget_adjust@v1.2</strong>
+              </div>
+              <div class="cta-receipt-row">
+                <span data-i18n="cta.r.k2">源端单号</span>
+                <strong>PO-2026-9001</strong>
+              </div>
+              <div class="cta-receipt-row">
+                <span data-i18n="cta.r.k3">执行门禁</span>
+                <strong data-i18n="cta.r.v3">提案冻结 → 确认 → 源端回查</strong>
+              </div>
+              <div class="cta-receipt-row">
+                <span data-i18n="cta.r.k4">幂等防重发</span>
+                <strong>do_not_retry=true</strong>
+              </div>
+            </div>
+            <p class="cta-deploy-note" data-i18n="cta.note">
+              部署模式：企业私有化部署 · 支持多用户权限隔离与源系统既定审批边界。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       10. Floating 32px-Radius Night #1A1450 Footer Shell
+       ====================================================================== -->
+  <footer id="site-footer" class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-top">
+          <div>
+            <a class="brand-link" href="#home">
+              <svg class="ia-mark ia-mark--on-dark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+                <use href="#ia-stepper-logo"/>
+              </svg>
+              <span class="brand-name">IntegerAI</span>
+              <span class="brand-tag" lang="en">AIWP</span>
+            </a>
+            <p class="footer-brand-desc" data-i18n="ftr.desc">
+              Autonomous AI Work Platform（AIWP）企业级 AI 业务中台。统一纳管业务系统连接、知识中心、受控只读数据源、安全执行门禁、模型连接与智能组织编排。
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3 lang="en">Middle Platform</h3>
+            <ul class="footer-links">
+              <li><a href="#hub-systems" data-i18n="ftr.l1">业务系统连接中心</a></li>
+              <li><a href="#hub-knowledge" data-i18n="ftr.l2">企业知识中心</a></li>
+              <li><a href="#hub-data" data-i18n="ftr.l3">受控数据源分析</a></li>
+              <li><a href="#hub-governance" data-i18n="ftr.l4">安全治理与受控执行</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 lang="en">Architecture &amp; Use</h3>
+            <ul class="footer-links">
+              <li><a href="#hub-org" data-i18n="ftr.l5">智能组织空间 /org</a></li>
+              <li><a href="#ecosystem" data-i18n="ftr.l6">模型连接与能力扩展</a></li>
+              <li><a href="#architecture" data-i18n="ftr.l7">平台技术架构</a></li>
+              <li><a href="#scenarios" data-i18n="ftr.l8">业务落地场景</a></li>
+              <li><a href="/docs/" data-i18n="hdr.docs">使用文档</a></li>
+              <li><a href="#home" data-i18n="ftr.l9">返回顶部 ↑</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="ftr.copy1">© 2026 IntegerAI（AIWP）· 企业级 AI 业务中台</span>
+          <span data-i18n="ftr.copy2">页面内交互窗口使用脱敏演示数据示意，完整操作与部署手册请查阅使用文档。</span>
+        </div>
+      </div>
+    </div>
+  </footer>

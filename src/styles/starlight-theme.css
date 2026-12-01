@@ -1,0 +1,167 @@
+/* ==========================================================================
+   IntegerAI (AIWP) Starlight Documentation Theme
+   Aligned with design/relevanceai/token.css & homepage styles.css
+   Light mode: Paper #ffffff / #f9f9fb + Violet #4d40ec + Mist #f5f3ff
+   Dark mode:  Night Indigo #100c2e / #181347 + Lilac #8682ff
+   ========================================================================== */
+
+:root {
+  --sl-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --sl-font-mono: "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Dark mode palette (Relevance AI Night Indigo) */
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eceaf9;
+  --sl-color-gray-2: #c9c5e6;
+  --sl-color-gray-3: #9b95be;
+  --sl-color-gray-4: #5e5882;
+  --sl-color-gray-5: #2c2559;
+  --sl-color-gray-6: #181342;
+  --sl-color-black: #100c2c;
+
+  --sl-color-accent-low: #231b63;
+  --sl-color-accent: #685fff;
+  --sl-color-accent-high: #d3d0ff;
+
+  --sl-color-bg-nav: rgba(16, 12, 44, 0.88);
+  --sl-color-bg-sidebar: #141038;
+  --sl-color-hairline-light: rgba(195, 192, 255, 0.14);
+  --sl-color-hairline-shade: rgba(195, 192, 255, 0.1);
+}
+
+:root[data-theme='light'] {
+  /* Light mode palette (Relevance AI Paper + Violet) */
+  --sl-color-white: #0d001a;
+  --sl-color-gray-1: #231b36;
+  --sl-color-gray-2: #373046;
+  --sl-color-gray-3: #5d576d;
+  --sl-color-gray-4: #8d889c;
+  --sl-color-gray-5: #dcd9e6;
+  --sl-color-gray-6: #f5f3ff;
+  --sl-color-gray-7: #f9f9fb;
+  --sl-color-black: #ffffff;
+
+  --sl-color-accent-low: #f5f3ff;
+  --sl-color-accent: #4d40ec;
+  --sl-color-accent-high: #321ad5;
+
+  --sl-color-bg-nav: rgba(255, 255, 255, 0.9);
+  --sl-color-bg-sidebar: #f9f9fb;
+  --sl-color-hairline-light: rgba(13, 0, 26, 0.08);
+  --sl-color-hairline-shade: rgba(13, 0, 26, 0.1);
+}
+
+/* Header glass polish */
+header.header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  gap: 0.6rem;
+}
+
+.site-title img {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+/* Sidebar active item matching Relevance AI Mist-Violet pill */
+nav.sidebar a[aria-current='page'] {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+:root[data-theme='light'] nav.sidebar a[aria-current='page'] {
+  background-color: #f5f3ff;
+  color: #4d40ec;
+  box-shadow: inset 0 0 0 1px rgba(77, 64, 236, 0.16);
+}
+
+:root[data-theme='dark'] nav.sidebar a[aria-current='page'] {
+  background-color: rgba(104, 95, 255, 0.2);
+  color: #e2dfff;
+  box-shadow: inset 0 0 0 1px rgba(134, 130, 255, 0.34);
+}
+
+/* Back-to-homepage subtle pill at top of sidebar */
+nav.sidebar ul.top-level > li:first-child > a {
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 550;
+  margin-bottom: 0.35rem;
+}
+
+:root[data-theme='light'] nav.sidebar ul.top-level > li:first-child > a {
+  color: #4d40ec;
+  background: rgba(77, 64, 236, 0.06);
+}
+
+:root[data-theme='dark'] nav.sidebar ul.top-level > li:first-child > a {
+  color: #c3c0ff;
+  background: rgba(134, 130, 255, 0.12);
+}
+
+/* Clean Chinese typography & readable line-height */
+.sl-markdown-content {
+  line-height: 1.78;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Crisp screenshot framing inside documentation */
+.sl-markdown-content img {
+  border-radius: 12px;
+  border: 1px solid var(--sl-color-hairline-shade);
+  box-shadow: 0 12px 32px -18px rgba(26, 20, 80, 0.2);
+  margin-block: 1.25rem;
+}
+
+/* Card & table refinement */
+.sl-markdown-content table {
+  font-size: 0.92rem;
+}
+
+.sl-markdown-content table td:first-child,
+.sl-markdown-content table th:first-child {
+  white-space: nowrap;
+}
+
+.sl-markdown-content code:not(pre code) {
+  border-radius: 6px;
+  padding: 0.12em 0.38em;
+}
+
+:root[data-theme='light'] .sl-markdown-content code:not(pre code) {
+  background-color: #f5f3ff;
+  color: #321ad5;
+}
+
+:root[data-theme='dark'] .sl-markdown-content code:not(pre code) {
+  background-color: rgba(104, 95, 255, 0.18);
+  color: #d3d0ff;
+}
+
+/* Callout / Aside refinement */
+.starlight-aside {
+  border-radius: 12px;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+:root[data-theme='light'] .card {
+  border-color: rgba(13, 0, 26, 0.1);
+  background: #ffffff;
+}
+
+:root[data-theme='light'] .card:hover {
+  border-color: rgba(77, 64, 236, 0.35);
+}
