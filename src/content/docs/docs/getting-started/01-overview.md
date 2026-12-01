@@ -7,6 +7,8 @@ sidebar:
 
 **IntegerAI（Autonomous AI Work Platform，简称 AIWP）** 是面向企业私有化部署的 **AI 业务中台**。它将企业既有的业务系统 API、制度文档知识库、关系型分析数据库、多供应商模型以及多岗位协作流程统一纳入受控治理边界内。
 
+![IntegerAI 员工工作台首页](../images/getting-started/workspace-home.png)
+
 ## 核心治理原则
 
 1. **三权分离（启用 / 授权 / 确认）**：系统管理员负责接入与发布业务能力，部门/系统管理员控制谁能调用，写操作始终由操作人本人确认或触发跨人审批，聊天模式（`auto` / `collaborative`）绝不豁免业务门禁。
