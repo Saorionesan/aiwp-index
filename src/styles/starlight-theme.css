@@ -138,6 +138,11 @@ nav.sidebar ul.top-level > li:first-child > a {
   padding: 0.12em 0.38em;
 }
 
+.sl-markdown-content :is(h1, h2, h3) code {
+  font-size: 0.86em;
+  padding: 0.06em 0.28em;
+}
+
 :root[data-theme='light'] .sl-markdown-content code:not(pre code) {
   background-color: #f5f3ff;
   color: #321ad5;
