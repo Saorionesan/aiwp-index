@@ -1,6 +1,6 @@
 ---
 title: Python Extension 扩展契约与受控管理
-description: 了解 IntegerAI 的「扩展优先」架构边界、八大官方扩展贡献点，以及通过 deerflow extensions CLI 安全安装和升级受管扩展的规范。
+description: 了解 IntegerAI 的扩展优先架构边界、八大扩展贡献点，以及通过 make extension-* 安全安装和升级受管扩展的规范。
 sidebar:
   order: 4
 ---
@@ -13,16 +13,9 @@ IntegerAI 遵循扩展优先（Extension-First）原则：核心仓库保持通�
 - 扩展构建钩子与运行时代码均以 Gateway 权限执行，因此只应安装来自企业内部或受信任来源的扩展包。
 - 扩展只在 Gateway 启动时按固定顺序加载；任何安装、升级、启用、停用或移除操作完成后，都**必须重启 Gateway** 才会生效。
 
-## 2. 公共契约包与八大贡献点
+## 2. 扩展契约与八大贡献点
 
-所有第三方扩展依赖轻量的公共契约包 `deerflow-extension-api`（导入路径 `deerflow_extension_api.*`），并在 `pyproject.toml` 中声明一个 `deerflow.extensions` 入口点，例如：
-
-```toml
-[project.entry-points."deerflow.extensions"]
-my_enterprise_ext = "my_enterprise_ext:install"
-```
-
-扩展入口函数 `install(registry, config)` 可向平台注册以下八类受控贡献：
+所有第三方扩展基于 `aiwp-harness` 提供的轻量扩展契约包开发，通过标准 Python `pyproject.toml` 的 `entry-points` 声明扩展入口，并在入口函数 `install(registry, config)` 中向平台注册以下八类受控贡献：
 
 1. **Middleware 贡献者**：按声明顺序和语义挂载位（`MODEL_LOGICAL`、`MODEL_PHYSICAL`、`TOOL_VISIBLE` 等）观测或拦截模型与工具请求（不放宽宿主工具/Skill 授权）。
 2. **Task-Lifecycle 贡献者**：响应任务生命周期与持久化钩子。
@@ -33,9 +26,9 @@ my_enterprise_ext = "my_enterprise_ext:install"
 7. **受管浏览器运行时解析器（`registry.browser_runtime`）**：为 V4 原生 CDP 浏览器会话提供隔离租约与签名命令控制。
 8. **实验性全栈插件（`registry.plugin()`）**：同时贡献后端能力与受控前端扩展界面。
 
-## 3. 运维管理命令（`deerflow extensions`）
+## 3. 运维管理命令（`make extension-*`）
 
-平台提供带事务回滚、跨进程锁与依赖锁审计（`uv.lock`）的标准管理命令行，以及仓库根目录的 `make extension-*` 便捷封装：
+平台在仓库根目录提供 `make extension-*` 扩展管理命令，内置事务回滚、跨进程锁与依赖锁审计（`uv.lock`）：
 
 ```bash
 # 安装并启用受信本地目录快照或公开 HTTPS Git / 索引包

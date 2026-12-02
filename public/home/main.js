@@ -510,7 +510,7 @@
     'arch.svg.l3.t': 'AIWP Business Hub',
     'arch.svg.l3.a': 'Systems / Capabilities',
     'arch.svg.l3.b': 'Freeze / Approval Gate',
-    'arch.svg.l3.c': 'DeerFlow Extensions',
+    'arch.svg.l3.c': 'aiwp-harness Extensions',
     'arch.svg.l4.t': 'Knowledge & RO Data',
     'arch.svg.l4.a': 'Knowledge / Ext. Engines',
     'arch.svg.l4.c': 'Shared OpenSandbox',

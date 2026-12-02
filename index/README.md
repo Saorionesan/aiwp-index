@@ -30,5 +30,5 @@
 直接在浏览器中打开本目录下的 `index.html`，或使用任意静态服务器预览：
 
 ```bash
-python3 -m http.server 8080 --directory /Users/integer/PythonProjects/aiwp-index/new_prototypes/gemini/index
+python3 -m http.server 8080 --directory ./index
 ```
