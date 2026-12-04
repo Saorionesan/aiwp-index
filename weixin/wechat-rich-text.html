@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>整数智能中台 · 公众号首发长图文排版预览与一键复制</title>
+  <title>整数智能中台 · 公众号首发精简版排版预览与一键复制</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -17,11 +17,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(26, 20, 80, 0.96);
+      background: rgba(24, 24, 28, 0.96);
       backdrop-filter: blur(10px);
       color: #ffffff;
       padding: 12px 20px;
-      border-bottom: 1px solid rgba(195, 192, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -46,7 +46,7 @@
     .studio-title {
       font-size: 14px;
       font-weight: 600;
-      color: #f5f3ff;
+      color: #f4f4f6;
     }
     .studio-actions {
       display: flex;
@@ -66,20 +66,20 @@
     }
     .btn:active { transform: translateY(1px); }
     .btn-primary {
-      background: #685fff;
+      background: #4d40ec;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(104, 95, 255, 0.35);
+      box-shadow: 0 4px 14px rgba(77, 64, 236, 0.35);
     }
-    .btn-primary:hover { background: #5a50f2; }
+    .btn-primary:hover { background: #3f33d6; }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: #e3e0ff;
-      border: 1px solid rgba(195, 192, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
     .btn-ghost.is-active {
       background: #ffffff;
-      color: #1a1450;
+      color: #111111;
       border-color: #ffffff;
     }
     .toast {
@@ -87,13 +87,13 @@
       right: 20px;
       bottom: 24px;
       z-index: 200;
-      background: #1a1450;
+      background: #1c1c1c;
       color: #ffffff;
-      border: 1px solid #685fff;
+      border: 1px solid #4d40ec;
       padding: 12px 18px;
       border-radius: 10px;
       font-size: 13px;
-      box-shadow: 0 12px 28px rgba(13, 0, 26, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -114,33 +114,33 @@
     }
     .meta-panel {
       background: #ffffff;
-      border: 1px solid #e2dfff;
-      border-radius: 14px;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
       padding: 16px 20px;
       margin-bottom: 18px;
       font-size: 13px;
       line-height: 1.7;
-      color: #373046;
-      box-shadow: 0 6px 20px rgba(26, 20, 80, 0.05);
+      color: #333333;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     }
-    .meta-panel strong { color: #1a1450; }
+    .meta-panel strong { color: #111111; }
     .meta-row { margin-bottom: 6px; }
     .meta-row:last-child { margin-bottom: 0; }
     .paper-frame {
       background: #ffffff;
-      border-radius: 16px;
-      border: 1px solid #e2dfff;
-      box-shadow: 0 16px 40px rgba(26, 20, 80, 0.08);
+      border-radius: 14px;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
       padding: 28px 24px 36px;
       overflow: hidden;
     }
     .preview-stage.is-mobile .paper-frame {
       padding: 20px 16px 28px;
       border-radius: 24px;
-      border: 6px solid #1a1450;
+      border: 6px solid #1c1c1c;
     }
     .wx-head-mock {
-      border-bottom: 1px solid #f0eef9;
+      border-bottom: 1px solid #eeeeee;
       padding-bottom: 16px;
       margin-bottom: 22px;
     }
@@ -148,12 +148,12 @@
       font-size: 21px;
       line-height: 1.4;
       font-weight: 700;
-      color: #0d001a;
+      color: #111111;
       margin: 0 0 10px 0;
     }
     .wx-head-meta {
       font-size: 13px;
-      color: #7b768a;
+      color: #888888;
     }
     .wx-head-meta span {
       color: #4d40ec;
@@ -166,8 +166,8 @@
   <!-- Studio Helper Bar (不会被复制到公众号中) -->
   <div class="studio-bar">
     <div class="studio-bar-left">
-      <span class="studio-badge">整数智能中台 · 首发排版工具</span>
-      <span class="studio-title">全内联样式 · 适配微信公众号编辑器粘贴</span>
+      <span class="studio-badge">整数智能中台 · 精简速读版</span>
+      <span class="studio-title">约 1,800 字 · 7 张核心图 · 中性黑白深浅色模式友好</span>
     </div>
     <div class="studio-actions">
       <button type="button" class="btn btn-ghost is-active" id="btn-desktop">微信宽屏 677px</button>
@@ -181,7 +181,7 @@
     <!-- 发文元数据提示（不会被复制到正文） -->
     <div class="meta-panel">
       <div class="meta-row"><strong>推荐标题：</strong>企业落地 AI，缺的不是又一个聊天框，而是统一的业务中台</div>
-      <div class="meta-row"><strong>分享摘要：</strong>不少企业给团队开了大模型账号，写周报顺手，真要查业务、核制度或改一张采购单还是得切换四五个系统。这是整数智能中台（IntegerAI）的首篇文章：介绍平台全景架构，并用多系统靶场的真实采购演示，拆解 AI 如何在硬门禁下安全写入业务系统。</div>
+      <div class="meta-row"><strong>分享摘要：</strong>不少企业给团队开了大模型账号，写周报顺手，真要查业务、核制度或改一张采购单还是得切回四五个系统。这是整数智能中台（IntegerAI）的首篇文章：快速看懂中台全景、新增的 Data Agent 语义层，以及 AI 如何在硬门禁下安全写入业务系统。</div>
       <div class="meta-row"><strong>封面与原文：</strong>封面上传 <code>images/cover-235x100.png</code>（方图 <code>images/cover-1x1.png</code>） · 原文链接填 <code>https://integer-ai.top/#home</code></div>
     </div>
 
@@ -189,255 +189,159 @@
       <!-- 模拟公众号顶部标题区（仅预览用，复制时仅复制下方 #wechat-article-root） -->
       <div class="wx-head-mock">
         <h1 class="wx-head-title">企业落地 AI，缺的不是又一个聊天框，而是统一的业务中台</h1>
-        <div class="wx-head-meta"><span>整数智能中台</span>原创 · 首发长图文预览</div>
+        <div class="wx-head-meta"><span>整数智能中台</span>原创 · 首发精简速读版预览</div>
       </div>
 
       <!-- ==================================================================
            下方 #wechat-article-root 为实际复制到微信公众号的正文（100% 内联样式）
+           全部文字为纯中性黑白灰，深色模式下呈现纯正黑底白字；仅少量点缀用 #4d40ec
            ================================================================== -->
-      <section id="wechat-article-root" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.85; color: #241e33; letter-spacing: 0.4px; word-break: break-word;">
+      <section id="wechat-article-root" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.85; color: #2b2b2b; letter-spacing: 0.4px; word-break: break-word;">
 
-        <!-- 开篇导语卡片 -->
-        <section style="background-color: #f5f3ff; border-left: 4px solid #4d40ec; border-radius: 0 10px 10px 0; padding: 14px 16px; margin: 0 0 22px 0;">
-          <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #373046;">
-            <strong style="color: #1a1450;">发刊导读：</strong>这是「整数智能中台」的第一篇文章。前半部分带你快速看懂 <strong style="color: #321ad5;">IntegerAI（AIWP）</strong> 企业级 AI 业务中台的全景架构；后半部分用多系统业务靶场里的真实采购演示，一步步拆解 AI 如何在服务端硬门禁下安全写入业务系统。
-          </p>
+        <p style="margin: 0 0 16px 0;">你好，这里是“整数智能中台”的第一篇文章。</p>
+
+        <p style="margin: 0 0 16px 0;">不少企业都给团队开了大模型账号，润色邮件、整理纪要很顺手；可真碰到业务——核对超预算采购单、查制度例外条款、按财务口径拉报表——大家还是得切回 ERP、网盘和 Excel 手工拼数据。</p>
+
+        <p style="margin: 0 0 16px 0;">问题通常不在模型本身。企业缺的不是又一个聊天框，而是把业务系统、制度知识、经营数据和安全基座融合在一起的 AI 业务中台。</p>
+
+        <section style="background-color: #f7f7f7; border-left: 3px solid #4d40ec; border-radius: 0 8px 8px 0; padding: 13px 16px; margin: 0 0 26px 0;">
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.8; color: #333333;">这就是我们做 <strong style="color: #111111;">IntegerAI（Autonomous AI Work Platform，AIWP）</strong> 的原因。下文先看平台全貌，再用业务靶场的实测画面，演示 AI 怎么安全地写入企业系统。</p>
         </section>
-
-        <p style="margin: 0 0 16px 0;">你好，这里是「整数智能中台」的第一篇文章。</p>
-
-        <p style="margin: 0 0 16px 0;">过去一年，不少企业都已经给团队开通了大模型账号，或者在内部搭起了问答机器人。但真正跑过几个月业务的人，大多碰到过同一件事：</p>
-
-        <p style="margin: 0 0 16px 0;">员工拿 AI 润色邮件、整理会议纪要都很顺手；可一旦碰到真实业务——比如核对一笔超预算的采购单、查某条制度的例外条款、按财务口径拉一份季度预算偏差表——大家还是得回到老办法：打开 ERP 查单号，翻网盘找 PDF 制度，再找数据同学导一份 Excel。</p>
-
-        <p style="margin: 0 0 16px 0;">问题不在模型不够聪明，而在于企业缺的不是又一个孤立的聊天框，而是一套<strong style="color: #1a1450;">把业务系统、制度知识、经营数据和安全边界接在一起的 AI 业务中台</strong>。</p>
-
-        <p style="margin: 0 0 26px 0;">这就是我们做 <strong style="color: #321ad5;">IntegerAI（Autonomous AI Work Platform，简称 AIWP）</strong> 的出发点。</p>
 
         <!-- ================= SECTION 01 ================= -->
-        <section style="margin: 30px 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid #e2dfff;">
-          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">01 / WHY MIDDLE PLATFORM</span>
-          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #1a1450;">企业落地 AI，最常卡在三道关</h2>
+        <section style="margin: 30px 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid #eaeaea;">
+          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">01 / WHY MIDDLE PLATFORM</span>
+          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #111111;">企业落地 AI，最常卡在三道关</h2>
         </section>
 
-        <p style="margin: 0 0 16px 0;">我们在打磨和验证企业场景时，最常看到三道落地卡点：</p>
-
-        <section style="background-color: #f9f9fb; border: 1px solid #e8e6f4; border-radius: 12px; padding: 14px 16px; margin: 0 0 12px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #1a1450;"><span style="color: #4d40ec; margin-right: 6px;">关口 01</span>业务系统协议杂、权限散，不敢直接把接口交给 AI</p>
-          <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4a4459;">采购、ERP、CRM、售后工单分散在不同接口和认证体系里。把公用密钥配给大模型既控制不了调用边界，出了问题也没法追溯到具体员工账号。</p>
-        </section>
-
-        <section style="background-color: #f9f9fb; border: 1px solid #e8e6f4; border-radius: 12px; padding: 14px 16px; margin: 0 0 12px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #1a1450;"><span style="color: #4d40ec; margin-right: 6px;">关口 02</span>制度躺在文档里，数据躺在库里，结论没法核验</p>
-          <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4a4459;">业务判断通常既要看规则、又要看明细。传统问答要么只能搜文档、算不了数；要么直接连库写 SQL，既容易用错统计口径，又有越权查到敏感字段的风险。</p>
-        </section>
-
-        <section style="background-color: #f9f9fb; border: 1px solid #e8e6f4; border-radius: 12px; padding: 14px 16px; margin: 0 0 24px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #1a1450;"><span style="color: #4d40ec; margin-right: 6px;">关口 03</span>停留在回答建议，不敢进写操作，也撑不起跨岗协作</p>
-          <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4a4459;">一提到让 AI 发起补货单或更新工单状态，管理者最担心模型算错数、重复下单或者缺少审批留痕。而跨部门的复杂任务，靠个人在聊天框里来回粘贴上下文，既容易跑偏，经验也沉淀不下来。</p>
+        <section style="background-color: #f7f7f7; border: 1px solid #eaeaea; border-radius: 10px; padding: 14px 16px; margin: 0 0 24px 0;">
+          <p style="margin: 0 0 10px 0; font-size: 14.5px; line-height: 1.8; color: #333333;"><strong style="color: #111111;">• 系统不敢接：</strong>接口协议杂、权限分散；直接把公用密钥配给模型既管不住调用边界，出事也查不到具体员工。</p>
+          <p style="margin: 0 0 10px 0; font-size: 14.5px; line-height: 1.8; color: #333333;"><strong style="color: #111111;">• 数据算不准：</strong>制度在文档里，明细在库里；直接连库写 SQL 容易算错口径，还可能越权查到敏感字段。</p>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.8; color: #333333;"><strong style="color: #111111;">• 操作不敢放：</strong>发起补货或改工单怕算错、重单、没留痕；跨部门任务靠聊天框反复粘上下文，经验留不下来。</p>
         </section>
 
         <!-- ================= SECTION 02 ================= -->
-        <section style="margin: 32px 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid #e2dfff;">
-          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">02 / PLATFORM PANORAMA</span>
-          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #1a1450;">整数智能中台全景：六大模块拼成一套可治理底座</h2>
+        <section style="margin: 30px 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid #eaeaea;">
+          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">02 / PLATFORM PANORAMA</span>
+          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #111111;">整数智能中台全景：六大核心模块</h2>
         </section>
 
-        <p style="margin: 0 0 16px 0;">围绕这三道关，IntegerAI 把企业接入和使用 AI 的过程收敛到一套面向私有化部署的统一中台。员工登录工作台后，既可以在个人空间处理日常查数与业务操作，也可以一键切入独立的智能组织空间开展跨岗位协作。</p>
+        <p style="margin: 0 0 16px 0;">针对这三类问题，IntegerAI 做了一套支持私有化部署的统一中台，员工的日常工作台和跨部门协作都在同一个入口里。</p>
 
         <!-- 图 1 -->
-        <section data-wx-figure="01-workspace-home.png" data-wx-caption="图 1：IntegerAI 员工工作台首页，统一收敛对话、数据源、知识中心、业务中心与系统管理入口" style="margin: 18px 0 22px 0; text-align: center;">
-          <img src="images/01-workspace-home.png" alt="IntegerAI 员工工作台首页" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 1：IntegerAI 员工工作台首页，统一收敛对话、数据源、知识中心、业务中心与系统管理入口</p>
+        <section data-wx-figure="01-workspace-home.png" data-wx-caption="图 1：IntegerAI 员工工作台首页，集中了对话、数据源、知识中心、业务中心与系统管理入口" style="margin: 16px 0 22px 0; text-align: center;">
+          <img src="images/01-workspace-home.png" alt="IntegerAI 员工工作台首页" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 1：IntegerAI 员工工作台首页，集中了对话、数据源、知识中心、业务中心与系统管理入口</p>
         </section>
 
-        <p style="margin: 0 0 16px 0;">整套中台由六个核心能力域构成：</p>
-
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">1. 业务系统连接中心：把现有接口变成受控业务工具</strong><br />不用推翻重做企业原有系统。管理员可以通过手工 REST、选择性 OpenAPI 3.1 导入、远程 HTTP MCP 以及受管 Custom Connector，把现有采购、售后工单、供应商协同、CRM、ERP 接口接入中台，按版本发布为只读或单条写入工具，并在首页集中监控熔断连接与待核验写入态势。</p>
+        <p style="margin: 0 0 14px 0;"><strong style="color: #111111;">1. 业务系统连接中心：把现有业务接口变成 Agent 可调用的 Tool 工具</strong><br />不用推翻原有系统，支持 REST、选择性 OpenAPI 3.1、远程 HTTP MCP 和自定义 Custom Connector。接口按版本发布为只读或单条写入工具，区分平台账号与员工个人 OAuth；未授权的工具不会进入模型上下文。</p>
 
         <!-- 图 2 -->
-        <section data-wx-figure="02-systems-list.png" data-wx-caption="图 2：系统连接中心——全部业务系统视图，集中管理多系统接入健康度与风险态势" style="margin: 16px 0 22px 0; text-align: center;">
-          <img src="images/02-systems-list.png" alt="系统连接中心全部业务系统视图" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 2：系统连接中心——全部业务系统视图，集中管理多系统接入健康度与风险态势</p>
+        <section data-wx-figure="02-systems-list.png" data-wx-caption="图 2：系统连接中心“全部业务系统”视图，集中展示多系统接入状态与异常汇总" style="margin: 16px 0 22px 0; text-align: center;">
+          <img src="images/02-systems-list.png" alt="系统连接中心全部业务系统视图" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 2：系统连接中心“全部业务系统”视图，集中展示多系统接入状态与异常汇总</p>
         </section>
 
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">2. 企业知识中心：库级权限隔离，每条结论能回到原文</strong><br />制度手册、SLA 排障规范、合同例外清单、机密风控黑名单各自建库，按账号维护成员权限。未获授权的员工在检索前即被服务端过滤。对话中遇到主条款关联附则时，系统会自动分轮定向补查，并在结论后附上可点击的原文出处；打开原文抽屉时，服务端还会再次实时复核当前账号权限。</p>
+        <p style="margin: 0 0 16px 0;"><strong style="color: #111111;">2. 企业知识中心：库级隔离，结论回原文</strong><br />制度、排障手册与风控库按成员隔离，无权员工在检索前即被服务端过滤。主条款涉及附则时支持分轮补查，结论附原文出处，点开原文时实时复核权限。</p>
 
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">3. 受控数据源分析：先定表和口径，再生成只读 SQL 与交付件</strong><br />支持接入 PostgreSQL、MySQL、Oracle 及本地上传的 SQLite 快照。管理员可以先划定可见表白名单、隐藏银行账号或手机号等敏感列，再维护版本化的 Markdown 业务口径说明。员工用自然语言提问后，服务端先做只读 SQL 语法校验，拦截一切写入与越权探测，取数后在隔离沙箱中生成交互式 HTML 报告、Excel 汇总表或脱敏 CSV，并支持挂接定时任务按周期自动出报。</p>
+        <p style="margin: 0 0 12px 0;"><strong style="color: #111111;">3. 数据源分析与 Data Agent 语义层：定好口径与关系，取数更准</strong><br />支持 PostgreSQL、MySQL、Oracle 与 SQLite，可同对话混合绑定。在表白名单和隐藏敏感列之外，新增结构化 Data Agent 语义层，把物理表整理为业务实体、枚举含义、表间关联和认证指标：</p>
+
+        <section style="background-color: #f7f7f7; border: 1px solid #eaeaea; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px 0;">
+          <p style="margin: 0 0 10px 0; font-size: 14px; line-height: 1.8; color: #333333;"><strong style="color: #111111;">• 开箱建模：</strong>扫描表结构即可发起 AI 编译，默认开启智能画像并自动跳过隐藏列与疑似手机号、邮箱、身份证、银行卡等隐私列；自动读取物理外键并验证缺失外键、提示关联扇出风险。单人支持单步直发，共享库可按需开启双人复核。</p>
+          <p style="margin: 0 0 10px 0; font-size: 14px; line-height: 1.8; color: #333333;"><strong style="color: #111111;">• 准确取数：</strong>提问时先按实时权限裁剪，再做向量加词法混合检索并规划安全 JOIN，优先采用认证指标与已验证关系（草稿或推断假设会明确提示）。服务端强制只读与显式选列，常见 SQL 报错可在预算内自修；隔离沙箱输出图表与 Excel，支持定时出报。</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #333333;"><strong style="color: #111111;">• 越用越准：</strong>员工可在查询卡一键推荐或纠偏 SQL，维护者也能聚类挖掘历史高频查询；服务端自动脱敏隐私信息并保留常规业务常量，审阅发布后全队直接复用。</p>
+        </section>
 
         <!-- 图 3 -->
-        <section data-wx-figure="03-knowledge-and-report.png" data-wx-caption="图 3：联合业务系统记录、知识库 SLA 条款原文引用与沙箱报告文件同屏预览" style="margin: 16px 0 22px 0; text-align: center;">
-          <img src="images/03-knowledge-and-report.png" alt="知识溯源与跨系统风险体检报告同屏预览" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 3：联合业务系统记录、知识库 SLA 条款原文引用与沙箱报告文件同屏预览</p>
+        <section data-wx-figure="03-knowledge-and-report.png" data-wx-caption="图 3：联合业务系统记录、知识库条款原文引用与沙箱报告文件同屏预览" style="margin: 16px 0 22px 0; text-align: center;">
+          <img src="images/03-knowledge-and-report.png" alt="知识溯源与跨系统风险体检报告同屏预览" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 3：联合业务系统记录、知识库条款原文引用与沙箱报告文件同屏预览</p>
         </section>
 
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">4. 受控执行硬门禁：写入前冻结提案，确认审批后核验回执</strong><br />所有写操作都不依赖模型“自觉遵守提示词”，而是由服务端状态机强制管控：先冻结单条变更参数快照，再经本人确认（命中策略时升级跨人审批），最后携带幂等键写入源端并回查核验。这部分我们会在下一节完整演示。</p>
+        <p style="margin: 0 0 16px 0;"><strong style="color: #111111;">4. 危险操作受控执行：冻结提案 → 确认审批 → 幂等核验</strong><br />写操作不靠提示词约束，由服务端状态机强制完成单条快照冻结、本人确认、策略跨人审批及源端回查。</p>
 
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">5. 智能组织空间 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">/org</code>：从“单人问答”升级到“多岗位团队协作”</strong><br />跨部门复杂任务不需要全塞进一个聊天框里。在独立的 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">/org</code> 空间，企业可以把售后定损、供应商风控、财务测算、采购执行配置成可复用的数字岗位，按“阶段把关（串行门禁）”或“统筹委派（并行汇总）”编排协作团队。每个岗位跑在独立线程和权限交集内，支持单步定向返工（不浪费前面已验收的成果）、单任务 Token 预算硬熔断，任务完结后还能把返工经验提炼为组织级 Skill Diff，经静态检查与人工批准后锁版复用。</p>
+        <p style="margin: 0 0 14px 0;"><strong style="color: #111111;">5. 智能组织空间 <code style="background-color: #f2f2f2; color: #222222; padding: 1px 6px; border-radius: 4px; border: 1px solid #e5e5e5; font-family: Menlo, Consolas, monospace; font-size: 13px;">/org</code>：从单人问答到多岗位协作</strong><br />把定损、风控、财务、采购配成独立数字岗位，各自运行在独立线程和权限边界内。支持串行阶段把关（可单步打回返工，保留前置成果）、多岗并行调研与 Token 预算熔断；任务完结后可将返工经验提炼为组织级 Skill，批准后全队复用。</p>
 
         <!-- 图 4 -->
-        <section data-wx-figure="04-org-stage-gate.png" data-wx-caption="图 4：智能组织空间 /org 阶段把关视图，支持分岗位交付审阅、单步返工与实时预算监控" style="margin: 16px 0 22px 0; text-align: center;">
-          <img src="images/04-org-stage-gate.png" alt="智能组织空间 /org 阶段把关视图" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 4：智能组织空间 /org 阶段把关视图，支持分岗位交付审阅、单步返工与实时预算监控</p>
+        <section data-wx-figure="04-org-stage-gate.png" data-wx-caption="图 4：智能组织空间 /org 阶段把关视图，支持分岗位审阅、单步返工与实时预算监控" style="margin: 16px 0 22px 0; text-align: center;">
+          <img src="images/04-org-stage-gate.png" alt="智能组织空间 /org 阶段把关视图" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 4：智能组织空间 /org 阶段把关视图，支持分岗位审阅、单步返工与实时预算监控</p>
         </section>
 
-        <p style="margin: 0 0 24px 0;"><strong style="color: #1a1450;">6. 多模型纳管与私有化底座：不锁定单一模型厂商</strong><br />支持区分企业共享模型网关与员工个人私有连接，兼容 DeepSeek、OpenAI、阿里云百炼、智谱 GLM、Kimi、MiniMax、火山方舟及任意 OpenAI 兼容网关（上述名称仅表示兼容接入能力，不代表官方合作或背书），支持服务端连通探测、密钥平滑轮换与应急紧急撤销。整套平台面向企业私有化部署，核心业务数据与规则继续留在源系统，企业定制能力优先通过 Python Extension 扩展契约接入。</p>
+        <p style="margin: 0 0 24px 0;"><strong style="color: #111111;">6. 多模型纳管与私有化部署</strong><br />区分企业共享网关与个人连接，兼容 DeepSeek、OpenAI、阿里云百炼、智谱 GLM、Kimi、MiniMax、火山方舟及任意 OpenAI 兼容网关（仅表示兼容接入，不代表官方合作或背书），提供连通探测、密钥轮换和紧急撤销。核心数据留在源系统，定制能力通过 Python Extension 扩展。</p>
 
         <!-- ================= SECTION 03 ================= -->
-        <section style="margin: 34px 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid #e2dfff;">
-          <span style="display: inline-block; background-color: #1a1450; color: #c3c0ff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">03 / LIVE WALKTHROUGH</span>
-          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #1a1450;">核心实操演示：让 AI 往采购系统里写数据，我们为什么敢放行？</h2>
+        <section style="margin: 32px 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid #eaeaea;">
+          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">03 / LIVE WALKTHROUGH</span>
+          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #111111;">核心实操演示：如何让 AI 安全地往业务系统里写数据</h2>
         </section>
 
-        <p style="margin: 0 0 16px 0;">介绍完中台全貌，我们来拆解企业落地 AI 时最难、也最受关注的一环：<strong style="color: #1a1450;">受控写操作</strong>。</p>
+        <p style="margin: 0 0 18px 0;">我们在包含采购、供应商协同、售后工单和知识中心的多系统靶场上做过端到端实测，看三道关键的服务端防线。</p>
 
-        <p style="margin: 0 0 16px 0;">只靠在提示词里叮嘱模型“写数据前请向用户确认”，在生产环境里远远不够——模型可能跳过确认，员工可能中途想改数量，网络可能在源系统刚落库时超时断连。</p>
-
-        <p style="margin: 0 0 22px 0;">下面用我们在多系统业务靶场中完成六轮浏览器端到端回归的实测演示（涵盖采购系统 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">ProcureFlow</code>、供应商协同 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">VendorHub</code>、售后工单 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">TicketOps</code> 与企业知识中心），按五个步骤看清楚 IntegerAI 的服务端硬门禁怎么运作。</p>
-
-        <!-- Step 1 -->
-        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 24px 0 14px 0;">
-          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1a1450;">第 1 步：启用、授权与个人身份透传，先锁死权限边界</p>
+        <!-- 防线 1 -->
+        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 22px 0 12px 0;">
+          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #111111;">防线 ①：开了“自动执行”，写入前照样硬刹车</p>
         </section>
 
-        <p style="margin: 0 0 14px 0;">写操作的安全防线，在员工开口提问前就已经生效。</p>
-
-        <p style="margin: 0 0 14px 0;">管理员在系统连接中心把 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">ProcureFlow</code> 接口发布为版本化 Tool 时，必须明确标定风险策略：比如历史采购价查询 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">search_po_history</code> 设为 <strong style="color: #196447;">READ · 直接执行</strong>，而小额补货 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">create_small_replenishment</code> 与大额替换采购 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">create_large_replacement_po</code> 则强制标记为 <strong style="color: #874c08;">WRITE · 需确认</strong>。</p>
+        <p style="margin: 0 0 14px 0;">采购员发起一笔 2 台、¥3,000 的应急小额补货。尽管底部处于“自动执行”模式，<strong style="color: #111111;">对话模式不会豁免业务门禁</strong>：服务端立刻暂停并弹出只读冻结提案卡，标明单条影响范围与有效期，此时源系统零请求、零落库。中途想把 2 台改成 3 台，点“取消”旧提案即锁死作废（无法重放），新提案确认后再携带幂等键单次落库。</p>
 
         <!-- 图 5 -->
-        <section data-wx-figure="05-demo-tools-guardrail.png" data-wx-caption="图 5：系统连接中心按版本发布业务 Tool，服务端明确区分只读直连与写入确认策略" style="margin: 16px 0 20px 0; text-align: center;">
-          <img src="images/05-demo-tools-guardrail.png" alt="ProcureFlow 业务能力 Tool 发布与读写护栏" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 5：系统连接中心按版本发布业务 Tool，服务端明确区分只读直连与写入确认策略</p>
+        <section data-wx-figure="07-demo-frozen-proposal.png" data-wx-caption="图 5：即使开启“自动执行”，写入前仍强制冻结单条提案卡，确认前源系统零写入" style="margin: 16px 0 22px 0; text-align: center;">
+          <img src="images/07-demo-frozen-proposal.png" alt="受控写操作冻结提案确认卡" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 5：即使开启“自动执行”，写入前仍强制冻结单条提案卡，确认前源系统零写入</p>
         </section>
 
-        <p style="margin: 0 0 14px 0;">Tool 启用后默认不对所有人开放，还必须在“用户 Tool 授权”里分配给指定成员——未授权的工具连名称都不会进入该员工的模型上下文。</p>
+        <!-- 防线 2 -->
+        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 22px 0 12px 0;">
+          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #111111;">防线 ②：超额单自动升级跨人审批，发起人不能自审</p>
+        </section>
 
-        <p style="margin: 0 0 14px 0;">如果接入的是 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">VendorHub</code> 这类远程 HTTP MCP + OAuth 2.0 系统，员工首次查询时，对话中会自动弹出<strong style="color: #1a1450;">个人授权引导卡</strong>。授权完成后，后续请求端到端透传该员工的真实身份：华东采购员只能拉取华东区供应商数据，跨区查询直接由源系统拒绝，不借共享账号代为越权。</p>
+        <p style="margin: 0 0 14px 0;">遇到 12 台、¥19,440 的大额替换采购，员工确认后不会直接写库，而是转入采购经理的“业务中心 → 待我审批”（发起人尝试自审会被服务端拦截）。经理核对变更字段、关联工单与操作轨迹后点击“批准”，服务端才单次落库并回查核验；点“拒绝”则同步锁定，无法再次批准。</p>
 
         <!-- 图 6 -->
-        <section data-wx-figure="06-demo-oauth-card.png" data-wx-caption="图 6：调用需个人授权的外部系统时，中台自动弹出 OAuth 引导卡，坚持真实身份端到端透传" style="margin: 16px 0 24px 0; text-align: center;">
-          <img src="images/06-demo-oauth-card.png" alt="对话中的个人 OAuth 2.0 授权引导卡" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 6：调用需个人授权的外部系统时，中台自动弹出 OAuth 引导卡，坚持真实身份端到端透传</p>
+        <section data-wx-figure="08-demo-cross-approval.png" data-wx-caption="图 6：超额单流转至审批人待办，核对字段、未派发证明与操作轨迹后批准或拒绝" style="margin: 16px 0 22px 0; text-align: center;">
+          <img src="images/08-demo-cross-approval.png" alt="采购经理跨人审批界面" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 6：超额单流转至审批人待办，核对字段、未派发证明与操作轨迹后批准或拒绝</p>
         </section>
 
-        <!-- Step 2 -->
-        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 24px 0 14px 0;">
-          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1a1450;">第 2 步：哪怕开了“自动执行”，写入前照样硬刹车冻结提案</p>
+        <!-- 防线 3 -->
+        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 22px 0 12px 0;">
+          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #111111;">防线 ③：并发改单不覆盖，提交超时严禁重试</p>
         </section>
 
-        <p style="margin: 0 0 14px 0;">权限就绪后，采购员在对话里发起一笔应急小额补货：</p>
-
-        <section style="background-color: #f9f9fb; border-left: 3px solid #c3c0ff; padding: 12px 14px; margin: 0 0 16px 0; border-radius: 0 8px 8px 0;">
-          <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #373046;">“请使用 ProcureFlow 的 create_small_replenishment，为 VEN-E01 发起一笔 SKU-CLD-100 应急小额补货，数量 2 台，单价 ¥1,500，合计 ¥3,000，用途是补充售后备件库存。”</p>
-        </section>
-
-        <p style="margin: 0 0 14px 0;">注意下面截图的底部输入栏：此时对话处于 <strong style="color: #1a1450;">自动执行</strong> 模式。即便如此，<strong style="color: #321ad5;">对话模式绝不豁免业务门禁</strong>——Agent 核对参数与额度后，服务端强制暂停，没有向源系统发任何写请求，而是在对话中弹出一张<strong style="color: #1a1450;">冻结提案确认卡</strong>：</p>
-
-        <section style="background-color: #fef5e7; border: 1px solid #f0d7ae; border-radius: 10px; padding: 12px 15px; margin: 0 0 16px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 13.5px; font-weight: 700; color: #874c08;">冻结提案卡核心护栏</p>
-          <p style="margin: 0 0 4px 0; font-size: 13.5px; line-height: 1.75; color: #5c3b0e;">• 顶部明确标注「等待确认」与四阶段进度条（提案 → 确认 → 审批 → 执行）；</p>
-          <p style="margin: 0 0 4px 0; font-size: 13.5px; line-height: 1.75; color: #5c3b0e;">• 写明变更范围 <code style="background-color: #ffffff; color: #874c08; padding: 1px 5px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 12.5px;">single_record</code>（受控写限定单条记录）与提案有效期；</p>
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.75; color: #5c3b0e;">• 所有参数以只读表格锁定，此时源系统<strong style="color: #874c08;">零请求、零落库</strong>。</p>
-        </section>
+        <p style="margin: 0 0 14px 0;">审批期间若源端记录已被他人修改，中台通过源端版本校验拒绝本次写入，避免覆盖新数据。如果写请求发出后遭遇接口超时，中台直接记为“结果未知”并禁止自动重试或另建提案，仅通过只读查询回查源端，确认单号 <code style="background-color: #f2f2f2; color: #222222; padding: 1px 6px; border-radius: 4px; border: 1px solid #e5e5e5; font-family: Menlo, Consolas, monospace; font-size: 13px;">PO-2026-9001</code> 已落库后提醒人工核对；全链路读写、审批与核销记录均在系统连接中心留痕审计。</p>
 
         <!-- 图 7 -->
-        <section data-wx-figure="07-demo-frozen-proposal.png" data-wx-caption="图 7：即使开启「自动执行」，写入前服务端仍强制冻结单条提案卡，此时源系统零请求、零落库" style="margin: 16px 0 24px 0; text-align: center;">
-          <img src="images/07-demo-frozen-proposal.png" alt="受控写操作冻结提案确认卡" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 7：即使开启「自动执行」，写入前服务端仍强制冻结单条提案卡，此时源系统零请求、零落库</p>
-        </section>
-
-        <!-- Step 3 -->
-        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 24px 0 14px 0;">
-          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1a1450;">第 3 步：中途改单怎么防止旧提案被重放？</p>
-        </section>
-
-        <p style="margin: 0 0 14px 0;">真实业务里，看到确认卡才发现数量填错很常见。在靶场实测的“取消改参”用例中，采购员发现这笔补货需要从 2 台（¥3,000）改为 3 台（¥4,500），于是直接点击卡片上的 <strong style="color: #1a1450;">取消</strong>。</p>
-
-        <p style="margin: 0 0 10px 0;"><strong style="color: #4d40ec;">1. 旧提案彻底锁死：</strong>原 ¥3,000 提案立刻进入 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">canceled</code> 终态；即便有人重放接口尝试确认这张旧提案，服务端也会直接返回 <code style="background-color: #fdecef; color: #9e2437; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">HTTP 409</code> 拦截，彻底杜绝旧单复活。</p>
-
-        <p style="margin: 0 0 22px 0;"><strong style="color: #4d40ec;">2. 新提案独立签发：</strong>采购员在同一对话中回复“请改为采购 3 台，金额调整为 ¥4,500”，系统生成带全新操作 ID 和独立参数摘要的新冻结卡片。核对无误点击 <strong style="color: #1a1450;">确认提交</strong> 后，服务端携带唯一 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">Idempotency-Key</code> 调用源系统，单次落库唯一一笔 3 台订单。</p>
-
-        <!-- Step 4 -->
-        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 24px 0 14px 0;">
-          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1a1450;">第 4 步：超额单自动升级跨人审批，本人自审直接拦截</p>
-        </section>
-
-        <p style="margin: 0 0 14px 0;">遇到超出个人额度的大额采购时，单靠本人确认还不够。在另一组实测闭环中，紧急售后工单 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">TK-2026-1001</code> 需要向备选供应商 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">VEN-E03</code> 采购 12 台替换备件（单价 ¥1,620，总计 ¥19,440），命中了高风险写护栏策略：</p>
-
-        <p style="margin: 0 0 8px 0;">• 采购员本人确认提案后，系统不会直接写库，而是转入「等待审批」状态（源端派发状态明确标为“已证实未派发”）；</p>
-        <p style="margin: 0 0 8px 0;">• 如果发起人试图在审批接口里自己批自己，服务端直接返回 <code style="background-color: #fdecef; color: #9e2437; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">HTTP 409</code> 拦截；</p>
-        <p style="margin: 0 0 16px 0;">• 采购经理（截图右上角「王磊」）登录工作台进入 <strong style="color: #1a1450;">业务中心 → 待我审批</strong>，逐项核对变更字段、关联工单号、确认人记录与 Trace ID 后点击批准或填写理由拒绝（拒绝后的提案会被持久化锁定，再尝试批准同样返回 <code style="background-color: #fdecef; color: #9e2437; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">409</code>）。批准后，服务端单次写入源系统并回查核验。</p>
-
-        <!-- 图 8 -->
-        <section data-wx-figure="08-demo-cross-approval.png" data-wx-caption="图 8：超额采购自动流转至审批人待办，清晰展示变更字段、源端未派发证明与完整操作轨迹" style="margin: 16px 0 24px 0; text-align: center;">
-          <img src="images/08-demo-cross-approval.png" alt="采购经理跨人审批界面" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 8：超额采购自动流转至审批人待办，清晰展示变更字段、源端未派发证明与完整操作轨迹</p>
-        </section>
-
-        <!-- Step 5 -->
-        <section style="border-left: 3px solid #4d40ec; padding-left: 12px; margin: 24px 0 14px 0;">
-          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1a1450;">第 5 步：最怕的两个工程边界——并发改单与提交后超时</p>
-        </section>
-
-        <p style="margin: 0 0 14px 0;">写操作真正容易出事故的地方，往往不在正常路径，而在异常边界。中台在服务端补齐了两条关键兜底机制：</p>
-
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">边界 A · 审批期间源端已被别人改过：</strong>更新工单等存量记录时，中台校验源系统乐观锁 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">If-Match / ETag</code>。一旦源端记录在提案冻结后发生了并发变更，上游返回 <code style="background-color: #fdecef; color: #9e2437; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">HTTP 412</code>，写入安全拒绝，绝不把旧快照覆盖到新数据上。</p>
-
-        <p style="margin: 0 0 14px 0;"><strong style="color: #1a1450;">边界 B · 写请求发出后源系统卡了 16 秒超时：</strong>这是最容易引发“重复下单”的坑——普通 Agent 遇到接口超时常常会自动重试，结果一单变两单。在靶场故障注入实测中，提交后发生超时，中台直接结算为 <code style="background-color: #fef5e7; color: #874c08; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">outcome_unknown</code>，标记 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">upstream_called: true</code> 与 <code style="background-color: #fdecef; color: #9e2437; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">do_not_retry=true</code>，明确要求<strong style="color: #1a1450;">不要重试、不要复用幂等键、不要另建提案</strong>。随后 Agent 仅执行只读回查，确认单号 <code style="background-color: #e9f6f0; color: #196447; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">PO-2026-9001</code> 已以 <code style="background-color: #e9f6f0; color: #196447; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">CREATED</code> 状态唯一落库，严守“零重发”。</p>
-
-        <!-- 图 9 -->
-        <section data-wx-figure="09-demo-timeout-reconcile.png" data-wx-caption="图 9：提交后超时不自动重发，标注 upstream_called: true 并通过只读核查确认唯一落库单号" style="margin: 16px 0 22px 0; text-align: center;">
-          <img src="images/09-demo-timeout-reconcile.png" alt="提交后超时禁重发与只读核查确认落库" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 9：提交后超时不自动重发，标注 upstream_called: true 并通过只读核查确认唯一落库单号</p>
-        </section>
-
-        <p style="margin: 0 0 14px 0;">同时，所有只读查询、被拒绝的审批单、以及超时后人工核销生效的写入记录，都会统一沉淀到系统连接中心的 <strong style="color: #1a1450;">执行记录</strong> 页面，支持按状态筛查未核销异常，做到每笔调用可审计、可追溯。</p>
-
-        <!-- 图 10 -->
-        <section data-wx-figure="10-demo-executions-audit.png" data-wx-caption="图 10：系统连接中心「执行记录」留存全链路读写审计与超时人工核销状态" style="margin: 16px 0 28px 0; text-align: center;">
-          <img src="images/10-demo-executions-audit.png" alt="ProcureFlow 全链路执行记录与审计" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e2dfff;" />
-          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #6e687f;">图 10：系统连接中心「执行记录」留存全链路读写审计与超时人工核销状态</p>
+        <section data-wx-figure="09-demo-timeout-reconcile.png" data-wx-caption="图 7：提交后超时禁止自动重试，通过只读查询确认源端已落库单号，避免重复下单" style="margin: 16px 0 26px 0; text-align: center;">
+          <img src="images/09-demo-timeout-reconcile.png" alt="提交后超时禁重发与只读核查确认落库" style="display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e6e6e6;" />
+          <p style="margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.6; color: #888888;">图 7：提交后超时禁止自动重试，通过只读查询确认源端已落库单号，避免重复下单</p>
         </section>
 
         <!-- ================= SECTION 04 ================= -->
-        <section style="margin: 32px 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid #e2dfff;">
-          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">04 / QUICK START</span>
-          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #1a1450;">落地不需要大拆大建：10 分钟跑通第一条试点闭环</h2>
+        <section style="margin: 30px 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid #eaeaea;">
+          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">04 / QUICK START &amp; ONLINE DEMO</span>
+          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #111111;">10 分钟试点上手 &amp; 官网在线体验</h2>
         </section>
 
-        <p style="margin: 0 0 14px 0;">我们不建议企业在试点阶段一次性接入几十套系统。按照使用文档里的快速开始路径，上线初期只需准备三样东西：</p>
+        <p style="margin: 0 0 14px 0;">试点不用大拆大建。准备 1 个模型连接、1 组制度库和 1 个测试系统（1 读 1 写接口），约 10 分钟即可在私有化环境跑通完整流程，再按需扩展 Data Agent 语义层与 <code style="background-color: #f2f2f2; color: #222222; padding: 1px 6px; border-radius: 4px; border: 1px solid #e5e5e5; font-family: Menlo, Consolas, monospace; font-size: 13px;">/org</code> 多岗位协作。</p>
 
-        <section style="background-color: #f5f3ff; border: 1px solid #e2dfff; border-radius: 12px; padding: 14px 16px; margin: 0 0 16px 0;">
-          <p style="margin: 0 0 8px 0; font-size: 14.5px; line-height: 1.75; color: #241e33;"><strong style="color: #4d40ec;">① 1 个模型连接：</strong>在“模型供应商”配置并验证主力模型网关；</p>
-          <p style="margin: 0 0 8px 0; font-size: 14.5px; line-height: 1.75; color: #241e33;"><strong style="color: #4d40ec;">② 1 组制度知识库：</strong>上传 1～3 份真实制度或排障文档并授权测试账号；</p>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.75; color: #241e33;"><strong style="color: #4d40ec;">③ 1 个测试业务系统：</strong>先开放 1 条只读查询接口和 1 条单条写入接口。</p>
-        </section>
+        <p style="margin: 0 0 16px 0;">我们的边界很清楚：<strong style="color: #111111;">企业源系统继续掌管核心数据与规则，IntegerAI 负责把连接、知识、数据、审批与审计收拢到一处。</strong></p>
 
-        <p style="margin: 0 0 26px 0;">大约 10 分钟，就能在企业私有化环境里跑通从自然语言查询、制度原文核对、冻结提案确认到源端回执核验的完整闭环，再按需逐步扩展只读数据源分析或 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">/org</code> 多岗位协作团队。</p>
+        <p style="margin: 0 0 16px 0;">官网首页已上线各模块在线交互演示，不用部署就能直接体验；文档中心也放出了操作手册和私有化部署指南：</p>
 
-        <!-- ================= SECTION 05 & FOOTER CARD ================= -->
-        <section style="margin: 32px 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid #e2dfff;">
-          <span style="display: inline-block; background-color: #4d40ec; color: #ffffff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.8px; margin-bottom: 6px; font-family: Menlo, Consolas, monospace;">05 / EXPERIENCE ONLINE</span>
-          <h2 style="margin: 4px 0 0 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: #1a1450;">去官网直接体验交互演示与完整文档</h2>
-        </section>
-
-        <p style="margin: 0 0 16px 0;">我们坚持一条简单的边界：<strong style="color: #1a1450;">企业既有的源系统继续掌管核心数据与业务规则，IntegerAI 业务中台负责把连接、知识、数据、确认审批、幂等核验与审计治理收拢到一处。</strong></p>
-
-        <p style="margin: 0 0 18px 0;">如果你想不用部署就先直观感受一遍，我们在官网首页上线了覆盖全模块的交互演示窗口——包含业务系统接入、知识库分轮补查、只读 SQL 出图、受控写入硬门禁以及 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 13px;">/org</code> 智能组织协作，可以直接点击体验状态流转；文档中心也完整公开了操作手册、四大实测闭环脚本与私有化部署指南。</p>
-
-        <!-- 官网导流深色品牌卡（无联系方式） -->
-        <section style="background-color: #1a1450; border-radius: 14px; padding: 20px 18px; margin: 18px 0 22px 0; color: #ffffff;">
-          <p style="margin: 0 0 4px 0; font-size: 11.5px; letter-spacing: 1.2px; color: #c3c0ff; font-family: Menlo, Consolas, monospace;">INTEGERAI · AIWP</p>
+        <!-- 官网导流中性深色卡片（无联系方式） -->
+        <section style="background-color: #1c1c1c; border-top: 3px solid #4d40ec; border-radius: 10px; padding: 20px 18px; margin: 16px 0 20px 0; color: #ffffff;">
+          <p style="margin: 0 0 4px 0; font-size: 11.5px; letter-spacing: 1.2px; color: #a8a8a8; font-family: Menlo, Consolas, monospace;">INTEGERAI · AIWP</p>
           <p style="margin: 0 0 14px 0; font-size: 16px; font-weight: 700; color: #ffffff;">整数智能中台官方网站与在线文档</p>
-          <section style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(195, 192, 255, 0.24); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px 0;">
-            <p style="margin: 0 0 6px 0; font-size: 13.5px; line-height: 1.7; color: #e3e0ff;"><strong style="color: #ffffff;">官方网站：</strong><span style="font-family: Menlo, Consolas, monospace; color: #c3c0ff;">https://integer-ai.top/#home</span></p>
-            <p style="margin: 0 0 6px 0; font-size: 13.5px; line-height: 1.7; color: #e3e0ff;"><strong style="color: #ffffff;">受控门禁交互演示：</strong><span style="font-family: Menlo, Consolas, monospace; color: #c3c0ff;">https://integer-ai.top/#hub-governance</span></p>
-            <p style="margin: 0; font-size: 13.5px; line-height: 1.7; color: #e3e0ff;"><strong style="color: #ffffff;">完整使用文档：</strong><span style="font-family: Menlo, Consolas, monospace; color: #c3c0ff;">https://integer-ai.top/docs/</span></p>
+          <section style="background-color: #262626; border: 1px solid #383838; border-radius: 8px; padding: 12px 14px; margin: 0 0 12px 0;">
+            <p style="margin: 0 0 6px 0; font-size: 13.5px; line-height: 1.7; color: #e5e5e5;"><strong style="color: #ffffff;">官方网站：</strong><span style="font-family: Menlo, Consolas, monospace; color: #d4d4d4;">https://integer-ai.top/#home</span></p>
+            <p style="margin: 0 0 6px 0; font-size: 13.5px; line-height: 1.7; color: #e5e5e5;"><strong style="color: #ffffff;">受控执行演示：</strong><span style="font-family: Menlo, Consolas, monospace; color: #d4d4d4;">https://integer-ai.top/#hub-governance</span></p>
+            <p style="margin: 0; font-size: 13.5px; line-height: 1.7; color: #e5e5e5;"><strong style="color: #ffffff;">使用文档：</strong><span style="font-family: Menlo, Consolas, monospace; color: #d4d4d4;">https://integer-ai.top/docs/</span></p>
           </section>
-          <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #c3c0ff;">提示：微信公众号正文网址无法直接跳转，请点击文末左下角「阅读原文」直达官网，或复制上方链接在浏览器打开。</p>
+          <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #a8a8a8;">提示：微信公众号正文网址无法直接跳转，请点击文末左下角“阅读原文”直达官网，或复制上方链接在浏览器打开。</p>
         </section>
 
-        <p style="margin: 0 0 8px 0; font-size: 14px; line-height: 1.8; color: #5d576d;">后续「整数智能中台」公众号还会陆续拆解更多实操案例：包括 <code style="background-color: #f5f3ff; color: #321ad5; padding: 1px 6px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 12.5px;">/org</code> 智能组织的多岗位并行调研与 Skill 复盘自进化、受控只读数据源与定时周报配置，以及企业私有化部署实践。欢迎关注。</p>
+        <p style="margin: 0 0 8px 0; font-size: 14px; line-height: 1.8; color: #777777;">后续我们还会分别拆解 Data Agent 语义层与 <code style="background-color: #f2f2f2; color: #222222; padding: 1px 6px; border-radius: 4px; border: 1px solid #e5e5e5; font-family: Menlo, Consolas, monospace; font-size: 12.5px;">/org</code> 智能组织实操，欢迎关注。</p>
 
       </section>
     </div>
@@ -481,17 +385,16 @@
       if (replaceImagesWithPlaceholders) {
         clone.querySelectorAll('[data-wx-figure]').forEach((fig) => {
           const filename = fig.getAttribute('data-wx-figure') || '';
-          const caption = fig.getAttribute('data-wx-caption') || '';
           const img = fig.querySelector('img');
           if (img) {
             const box = document.createElement('section');
             box.setAttribute(
               'style',
-              'background-color: #f5f3ff; border: 1.5px dashed #8682ff; border-radius: 10px; padding: 20px 14px; text-align: center; color: #321ad5; font-size: 13.5px; line-height: 1.7;'
+              'background-color: #f7f7f7; border: 1.5px dashed #bbbbbb; border-radius: 8px; padding: 20px 14px; text-align: center; color: #333333; font-size: 13.5px; line-height: 1.7;'
             );
             box.innerHTML =
-              '<strong style="display:block; color:#1a1450; margin-bottom:4px;">【请在此处上传并替换配图】</strong>' +
-              '<span style="font-family: Menlo, Consolas, monospace; background-color:#ffffff; padding:2px 8px; border-radius:4px; border:1px solid #e2dfff;">images/' +
+              '<strong style="display:block; color:#111111; margin-bottom:4px;">【请在此处上传并替换配图】</strong>' +
+              '<span style="font-family: Menlo, Consolas, monospace; background-color:#ffffff; color:#222222; padding:2px 8px; border-radius:4px; border:1px solid #e2e2e2;">images/' +
               filename +
               '</span>';
             fig.replaceChild(box, img);
@@ -513,7 +416,7 @@
           await navigator.clipboard.write([item]);
           showToast(
             replaceImagesWithPlaceholders
-              ? '已复制排版内容（含 10 处图片上传占位框），去公众号按 ⌘+V 粘贴即可'
+              ? '已复制排版内容（含 7 处图片上传占位框），去公众号按 ⌘+V 粘贴即可'
               : '已复制含本地图的富文本内容'
           );
           return;
