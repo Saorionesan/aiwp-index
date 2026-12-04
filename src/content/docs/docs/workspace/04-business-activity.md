@@ -2,7 +2,7 @@
 title: 业务中心（我的业务活动）
 description: 在 /workspace/business-activity 集中管理个人 OAuth / 静态凭据绑定、处理分配给我的待审批提案，并查看与导出业务调用记录。
 sidebar:
-  order: 4
+  order: 5
 ---
 
 业务中心（`/workspace/business-activity`）面向普通员工与业务审批人，集中展示个人凭据绑定状态、待我审批事项、各系统已授权工具以及历史执行记录。

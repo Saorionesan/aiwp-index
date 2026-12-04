@@ -14,7 +14,7 @@ IntegerAI 采用单企业私有化部署。生产环境直接运行预构建镜�
 | **Nginx（独立部署）** | `443` / `2026` | 统一 HTTPS / 反向代理入口，转发 `/api/*`（含 `/api/langgraph/*`）与前端静态资源；**严禁对 SSE 流式接口开启缓冲或压缩** |
 | **Gateway 容器** | `127.0.0.1:8001`（单 Worker） | FastAPI Gateway + 嵌入式 LangGraph 兼容运行时，采用 Linux `host` 网络（如需内网直连可显式设 `APP_BIND_HOST=0.0.0.0` 并配合安全组限流） |
 | **Frontend 容器** | `127.0.0.1:3000` | Next.js Standalone 生产镜像（`node server.js`），与 Gateway 同处应用 Compose |
-| **PostgreSQL & Redis（独立）** | `127.0.0.1:5432` / `6379` | 持久化业务数据、迁移版本表与 Redis Streams 实时流桥接 |
+| **PostgreSQL & Redis（独立）** | `127.0.0.1:5432` / `6379` | 持久化业务数据、迁移版本表与 Redis Streams 实时流桥接（启用语义层混合检索需安装支持 HNSW 的 `pgvector` 扩展） |
 | **Shared OpenSandbox（独立）** | `127.0.0.1:18090` | 独立控制面与受隔离沙箱执行运行时（承载数据分析、产物导出与受管浏览器） |
 
 ### 标准宿主机目录结构
@@ -94,7 +94,44 @@ stream_bridge:
   redis_url: $AIWP_STREAM_BRIDGE_REDIS_URL
 ```
 
-### 2.3 旧版 Docker 兼容说明
+### 2.3 Data Agent V2 与语义层配置（可选启用）
+
+启用数据分析（`data_sources.agent.enabled: true`）后，**Data Agent V2 执行模式默认开启**（如需关闭或调整单 Run 预算，在 `data_sources.agent.v2` 下覆盖配置）。如需同时启用 [Data Agent 语义层治理](/docs/workspace/semantic-layer/)，请满足两项前提：
+
+1. **PostgreSQL 控制库就绪**：完成 AIWP 控制库迁移，并安装支持 HNSW 的 `vector`（`pgvector`）扩展，确保迁移与运行数据库角色具备扩展 Schema 与类型的 `USAGE` 权限（未装 `pgvector` 时语义层仍可运行，但在线检索会停留在词法模式）。
+2. **合并语义层配置**：在 `config.yaml` 现有 AIWP 扩展的 `config` 段中合并以下配置（不要重复声明扩展），保存后重启或更新 Gateway 生效：
+
+```yaml
+data_sources:
+  execution_retention_days: 7      # 同步决定历史 SQL 挖掘的最长回溯窗口（调大可解锁 30/90 天）
+  agent:
+    enabled: true
+    max_databases_per_thread: 3    # 单对话最多同时绑定的数据库数（混绑 4 库以上需同步调大）
+    v2:
+      enabled: true                # 省略时默认开启；设为 false 可退回基础模式
+      max_tool_attempts: 24
+      max_sql_dispatches: 10
+      max_metadata_pages: 12
+      run_wall_clock_seconds: 180
+
+semantic:
+  enabled: true
+  # 两个核心正交治理开关：
+  sampling_enabled: true           # 默认开启 Opt-out 智能画像；严禁读取源表行时设为 false
+  require_two_person_review: false # 默认单人直发；共享源需双人审批时设为 true
+  # 混合检索与编译预算：
+  hybrid_retrieval_enabled: true
+  # default_embedding_model: <已验证的共享向量模型引用>
+  compile_metadata_kb: 96
+  compile_model_response_kb: 192
+  # 反馈自进化闭环：
+  feedback_enabled: true
+  feedback_employee_submission_enabled: true
+  feedback_mining_enabled: true
+  feedback_mining_min_distinct_actors: 1  # 共享源历史挖掘人数门槛，可按需调至 2+
+```
+
+### 2.4 旧版 Docker 兼容说明
 
 - 在较早的 Docker Engine（如 Docker 19.03 / API 1.40）上，应用 Compose 中应省略容器级 `platform:` 声明且不要设置 `DOCKER_DEFAULT_PLATFORM`（CI 构建的 `linux/amd64` 镜像可直接运行在原生 `x86_64` 主机上）。
 - Compose 中的 `env_file` 统一使用字符串列表写法 `- ../.env`，兼容所有 Compose v2 / v5 独立版本。

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>整数智能中台 · 公众号品牌封面源稿（2.35:1 & 1:1）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background: #0b0820;
+      color: #ffffff;
+    }
+
+    /* Preview gallery layout when opened directly without ?mode= */
+    body.gallery {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+    .gallery-label {
+      font-size: 14px;
+      color: #c3c0ff;
+      margin-bottom: 12px;
+      letter-spacing: 0.6px;
+      font-family: Menlo, Consolas, monospace;
+    }
+    body.mode-wide .square-wrap,
+    body.mode-wide .gallery-label { display: none !important; }
+    body.mode-wide { padding: 0; margin: 0; overflow: hidden; background: transparent; }
+
+    body.mode-square .wide-wrap,
+    body.mode-square .gallery-label { display: none !important; }
+    body.mode-square { padding: 0; margin: 0; overflow: hidden; background: transparent; }
+
+    /* ============================================================
+       WIDE COVER: 1800 x 766 (Exact 2.35:1 Retina)
+       ============================================================ */
+    .cover-wide {
+      position: relative;
+      width: 1800px;
+      height: 766px;
+      overflow: hidden;
+      background:
+        radial-gradient(980px 680px at 84% 24%, rgba(104, 95, 255, 0.42) 0%, rgba(77, 64, 236, 0.14) 44%, rgba(26, 20, 80, 0) 72%),
+        radial-gradient(760px 620px at 14% 92%, rgba(77, 64, 236, 0.34) 0%, rgba(26, 20, 80, 0) 66%),
+        linear-gradient(128deg, #0f0b33 0%, #1a1450 42%, #291f88 78%, #3c30c9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 76px 96px;
+    }
+
+    /* Subtle precision architectural grid */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(195, 192, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(195, 192, 255, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 80% at 58% 45%, #000 18%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 58% 45%, #000 18%, transparent 85%);
+      pointer-events: none;
+    }
+
+    /* Decorative subtle orbital arc */
+    .bg-ring {
+      position: absolute;
+      right: -120px;
+      top: -160px;
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      border: 1px solid rgba(195, 192, 255, 0.14);
+      box-shadow: inset 0 0 120px rgba(134, 130, 255, 0.1);
+      pointer-events: none;
+    }
+    .bg-ring-2 {
+      position: absolute;
+      right: -20px;
+      top: -60px;
+      width: 660px;
+      height: 660px;
+      border-radius: 50%;
+      border: 1px dashed rgba(195, 192, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .wide-left {
+      position: relative;
+      z-index: 2;
+      width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(195, 192, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(10, 6, 40, 0.35);
+    }
+    .brand-text-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-cn {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(195, 192, 255, 0.16);
+      border: 1px solid rgba(195, 192, 255, 0.34);
+      font-size: 19px;
+      font-weight: 600;
+      color: #e3e0ff;
+      letter-spacing: 0.8px;
+      font-family: Menlo, Consolas, monospace;
+    }
+
+    .wide-headline {
+      font-size: 74px;
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+    .wide-headline .accent {
+      background: linear-gradient(90deg, #ffffff 0%, #dcd9ff 55%, #b6b1ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wide-sub {
+      font-size: 27px;
+      line-height: 1.5;
+      color: #d7d3ff;
+      font-weight: 400;
+      max-width: 860px;
+    }
+
+    .pillar-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .pillar-chip {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(195, 192, 255, 0.24);
+      font-size: 20px;
+      font-weight: 500;
+      color: #eceaff;
+      letter-spacing: 0.3px;
+    }
+    .pillar-chip.is-highlight {
+      background: rgba(104, 95, 255, 0.36);
+      border-color: rgba(195, 192, 255, 0.56);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Right Glass Receipt Panel */
+    .wide-right {
+      position: relative;
+      z-index: 2;
+      width: 590px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .receipt-card {
+      background: rgba(15, 11, 46, 0.78);
+      border: 1.5px solid rgba(195, 192, 255, 0.34);
+      border-radius: 26px;
+      padding: 34px 36px;
+      box-shadow:
+        0 34px 70px rgba(7, 3, 30, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .receipt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(195, 192, 255, 0.16);
+      margin-bottom: 22px;
+    }
+    .receipt-eyebrow {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #c3c0ff;
+      font-family: Menlo, Consolas, monospace;
+    }
+    .status-pill-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(25, 160, 108, 0.2);
+      border: 1px solid rgba(92, 225, 172, 0.45);
+      color: #8bf2c8;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ce3a8;
+    }
+
+    .gate-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(104, 95, 255, 0.14);
+      border: 1px solid rgba(195, 192, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .gate-step {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .gate-arrow {
+      font-size: 16px;
+      color: #9e99ff;
+      font-family: Menlo, Consolas, monospace;
+    }
+
+    .receipt-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+    }
+    .receipt-k {
+      color: #b4afd6;
+    }
+    .receipt-v {
+      color: #ffffff;
+      font-weight: 600;
+      font-family: Menlo, Consolas, monospace;
+    }
+    .receipt-v.cn {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    .receipt-foot {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(195, 192, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      color: #c3c0ff;
+    }
+    .receipt-url {
+      font-family: Menlo, Consolas, monospace;
+      color: #e3e0ff;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SQUARE COVER: 1080 x 1080 (Exact 1:1 Share / Secondary Cover)
+       ============================================================ */
+    .cover-square {
+      position: relative;
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background:
+        radial-gradient(740px 740px at 50% 24%, rgba(104, 95, 255, 0.44) 0%, rgba(77, 64, 236, 0.16) 46%, rgba(26, 20, 80, 0) 74%),
+        linear-gradient(155deg, #0f0b33 0%, #1a1450 48%, #2e2396 86%, #4537da 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 112px 92px 96px;
+      text-align: center;
+    }
+    .sq-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 860px;
+      height: 860px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(195, 192, 255, 0.14);
+      pointer-events: none;
+    }
+    .sq-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .sq-logo-box {
+      width: 124px;
+      height: 124px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid rgba(195, 192, 255, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 46px rgba(10, 6, 40, 0.45);
+    }
+    .sq-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(195, 192, 255, 0.16);
+      border: 1px solid rgba(195, 192, 255, 0.35);
+      font-size: 24px;
+      font-weight: 600;
+      color: #e6e3ff;
+      letter-spacing: 1px;
+      font-family: Menlo, Consolas, monospace;
+    }
+    .sq-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+    .sq-title {
+      font-size: 86px;
+      line-height: 1.22;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+    .sq-sub {
+      font-size: 38px;
+      line-height: 1.48;
+      color: #dcd9ff;
+      font-weight: 500;
+      max-width: 820px;
+    }
+    .sq-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: rgba(15, 11, 46, 0.72);
+      border: 1.5px solid rgba(195, 192, 255, 0.3);
+      border-radius: 22px;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sq-gate-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .sq-gate-row span.sep {
+      color: #8682ff;
+      font-family: Menlo, Consolas, monospace;
+    }
+    .sq-url {
+      font-size: 24px;
+      color: #c3c0ff;
+      font-family: Menlo, Consolas, monospace;
+      letter-spacing: 0.6px;
+    }
+  </style>
+</head>
+<body class="gallery">
+  <!-- Inline SVG Symbol: Official IntegerAI Stepped-Ring Logo -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="ia-stepper-logo" viewBox="0 0 64 64">
+        <path d="M56.786 40.102L55.256 43.798L46.017 39.971L47.547 36.275Z" fill="#C3C0FF"/>
+        <path d="M23.898 56.786L20.202 55.256L24.029 46.017L27.725 47.547Z" fill="#C3C0FF"/>
+        <path d="M7.214 23.898L8.744 20.202L17.983 24.029L16.453 27.725Z" fill="#C3C0FF"/>
+        <path d="M55.447 20.664L56.595 23.436L51.052 25.732L49.904 22.961Z" fill="#C3C0FF"/>
+        <path d="M43.336 55.447L40.564 56.595L38.268 51.052L41.039 49.904Z" fill="#C3C0FF"/>
+        <path d="M8.553 43.336L7.405 40.564L12.948 38.268L14.096 41.039Z" fill="#C3C0FF"/>
+        <path d="M20.664 8.553L23.436 7.405L25.732 12.948L22.961 14.096Z" fill="#C3C0FF"/>
+        <path d="M40.102 7.214L43.798 8.744L39.971 17.983L36.275 16.453Z" fill="#8682FF"/>
+        <rect x="29.5" y="20" width="5" height="24" fill="#FFFFFF"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. WIDE COVER (2.35:1 · 1800 x 766) -->
+  <div class="wide-wrap">
+    <div class="gallery-label">COVER 01 · 头图封面 2.35:1（1800 × 766）</div>
+    <div class="cover-wide">
+      <div class="bg-grid"></div>
+      <div class="bg-ring"></div>
+      <div class="bg-ring-2"></div>
+
+      <div class="wide-left">
+        <div class="brand-lockup">
+          <div class="brand-icon-box">
+            <svg width="42" height="42" viewBox="0 0 64 64"><use href="#ia-stepper-logo"/></svg>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-cn">整数智能中台</span>
+            <span class="brand-pill">IntegerAI · AIWP</span>
+          </div>
+        </div>
+
+        <h1 class="wide-headline">
+          把系统、知识与数据<br />
+          <span class="accent">连成可治理的 AI 业务中台</span>
+        </h1>
+
+        <p class="wide-sub">企业私有化部署 · 中台全景与受控写入硬门禁实操演示</p>
+
+        <div class="pillar-strip">
+          <span class="pillar-chip">系统连接中心</span>
+          <span class="pillar-chip">知识原文溯源</span>
+          <span class="pillar-chip">只读 SQL 分析</span>
+          <span class="pillar-chip is-highlight">硬门禁受控写入</span>
+          <span class="pillar-chip">智能组织 /org</span>
+        </div>
+      </div>
+
+      <div class="wide-right">
+        <div class="receipt-card">
+          <div class="receipt-top">
+            <span class="receipt-eyebrow">CONTROLLED EXECUTION GATE</span>
+            <span class="status-pill-ok"><span class="status-dot"></span>已核验</span>
+          </div>
+
+          <div class="gate-steps">
+            <span class="gate-step">提案冻结</span>
+            <span class="gate-arrow">→</span>
+            <span class="gate-step">本人确认</span>
+            <span class="gate-arrow">→</span>
+            <span class="gate-step">跨人审批</span>
+            <span class="gate-arrow">→</span>
+            <span class="gate-step">源端核验</span>
+          </div>
+
+          <div class="receipt-rows">
+            <div class="receipt-row">
+              <span class="receipt-k">写操作范围</span>
+              <span class="receipt-v">single_record</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-k">防重放 / 自审拦截</span>
+              <span class="receipt-v">HTTP 409</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-k">超时防重发</span>
+              <span class="receipt-v">do_not_retry=true</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-k">部署方式</span>
+              <span class="receipt-v cn">企业私有化部署</span>
+            </div>
+          </div>
+
+          <div class="receipt-foot">
+            <span>首发长图文 · 实操演示</span>
+            <span class="receipt-url">integer-ai.top</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SQUARE COVER (1:1 · 1080 x 1080) -->
+  <div class="square-wrap">
+    <div class="gallery-label">COVER 02 · 分享方图 / 次条封面 1:1（1080 × 1080）</div>
+    <div class="cover-square">
+      <div class="bg-grid"></div>
+      <div class="sq-ring"></div>
+
+      <div class="sq-top">
+        <div class="sq-logo-box">
+          <svg width="82" height="82" viewBox="0 0 64 64"><use href="#ia-stepper-logo"/></svg>
+        </div>
+        <div class="sq-pill">IntegerAI · AIWP</div>
+      </div>
+
+      <div class="sq-center">
+        <div class="sq-title">整数智能中台</div>
+        <div class="sq-sub">企业级 AI 业务中台<br />全景架构与受控写入实操演示</div>
+      </div>
+
+      <div class="sq-bottom">
+        <div class="sq-gate-row">
+          <span>提案冻结</span><span class="sep">·</span>
+          <span>确认</span><span class="sep">·</span>
+          <span>跨人审批</span><span class="sep">·</span>
+          <span>源端核验</span>
+        </div>
+        <div class="sq-url">https://integer-ai.top</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+    if (mode === 'wide') {
+      document.body.className = 'mode-wide';
+    } else if (mode === 'square') {
+      document.body.className = 'mode-square';
+    }
+  </script>
+</body>
+</html>

@@ -21,7 +21,7 @@ IntegerAI（AIWP）AI 业务中台使用文档基于真实业务系统多轮评�
       <span class="ia-hub-arrow">→</span>
     </div>
     <div class="ia-hub-card-title">员工工作台</div>
-    <div class="ia-hub-card-desc">智能对话模式、企业知识中心溯源、受控只读数据源、业务中心、定时任务与智能体。</div>
+    <div class="ia-hub-card-desc">智能对话模式、企业知识中心溯源、受控数据源与语义层治理、业务中心与定时任务。</div>
   </a>
 
   <a class="ia-hub-card" href="/docs/business-systems/01-overview/">
@@ -83,6 +83,7 @@ IntegerAI（AIWP）AI 业务中台使用文档基于真实业务系统多轮评�
 - [员工工作台、智能对话与协作模式](/docs/workspace/01-overview/)
 - [企业知识中心：维护、权限与原文溯源](/docs/workspace/02-knowledge-center/)
 - [受控数据源分析](/docs/workspace/03-data-sources/)
+- [Data Agent 语义层治理](/docs/workspace/semantic-layer/)
 - [业务中心（我的业务活动）](/docs/workspace/04-business-activity/)
 - [定时任务、个人智能体与能力中心](/docs/workspace/05-schedules-agents-capabilities/)
 
