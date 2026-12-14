@@ -21,6 +21,7 @@ sidebar:
 | **`/org` 阶段把关与单步返工** | 紧急售后三阶段团队（Stage 1/2/3） | Stage 2 门禁驳回仅重跑一岗，Stage 1 原产物 ID/SHA 完整保留；放行并跨人审批后自动续跑归档 |
 | **`/org` 三岗并行与预算熔断** | 季度降本调研团队（10M 与 2,000 探针） | 三岗实现 60s+ 并行、单岗 30 次只读查询零写入交付单一报告；2,000 预算实耗触发硬熔断 |
 | **`/org` Skill 复盘自进化** | 完结任务提炼 → 审查 → 锁版复跑 | 0 Blocker / 0 Error / 0 Warning 体检通过；审批前不生效；发布至 v5/v6 后同类任务首次零返工 |
+| **Data Agent 语义层 SQL 评测** | BIRD 50 题中文无提示五轮配对盲测 | 开箱冷启动 Strict EX +10.0pp（42%→52%）；叠加 DBC 与反馈闭环达 Relaxed 66.0%（+12.0pp）、四项零故障、Max 耗时 -67.3% |
 
 ## 如实披露的当前边界与环境说明
 
@@ -33,4 +34,5 @@ sidebar:
 ## 继续阅读
 
 - [四大实测端到端业务闭环手册](/docs/playbooks/02-end-to-end-playbooks/)
+- [Data Agent 语义层 SQL 评测报告](/docs/data-analysis/04-sql-benchmark/)
 - [安全护栏与高频故障排查 FAQ](/docs/playbooks/03-troubleshooting-and-faq/)

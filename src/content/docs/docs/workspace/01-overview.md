@@ -37,6 +37,7 @@ sidebar:
 ## 延伸阅读
 
 - [企业知识中心：维护、权限与原文溯源](/docs/workspace/02-knowledge-center/)
-- [受控数据源分析](/docs/workspace/03-data-sources/)
-- [Data Agent 语义层治理](/docs/workspace/semantic-layer/)
+- [数据分析快速开始](/docs/data-analysis/01-quickstart/)
+- [数据源接入与对话分析](/docs/data-analysis/02-data-sources/)
+- [Data Agent 语义层治理](/docs/data-analysis/03-semantic-layer/)
 - [业务中心：OAuth 绑定、待我审批与执行记录](/docs/workspace/04-business-activity/)

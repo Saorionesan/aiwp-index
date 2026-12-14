@@ -58,19 +58,23 @@ export default defineConfig({
           autogenerate: { directory: 'docs/workspace' },
         },
         {
-          label: '03 · 业务系统连接中心',
+          label: '03 · 数据分析',
+          autogenerate: { directory: 'docs/data-analysis' },
+        },
+        {
+          label: '04 · 业务系统连接中心',
           autogenerate: { directory: 'docs/business-systems' },
         },
         {
-          label: '04 · 智能组织空间 /org',
+          label: '05 · 智能组织空间 /org',
           autogenerate: { directory: 'docs/org-space' },
         },
         {
-          label: '05 · 平台管理与私有部署',
+          label: '06 · 平台管理与私有部署',
           autogenerate: { directory: 'docs/admin-and-deploy' },
         },
         {
-          label: '06 · 实测场景手册与 FAQ',
+          label: '07 · 实测场景手册与 FAQ',
           autogenerate: { directory: 'docs/playbooks' },
         },
       ],

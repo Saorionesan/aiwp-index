@@ -1,0 +1,225 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","label":"品牌名称","default":"IntegerAI"},
+    {"id":"brandSubtitle","type":"string","label":"品牌副标题","default":"企业级 AI 业务中台"},
+    {"id":"heroLine1","type":"string","label":"开场主标题第一行","default":"把业务系统、数据与知识"},
+    {"id":"heroLine2","type":"string","label":"开场主标题高亮行","default":"融合成一个 AI 工作台"},
+    {"id":"ctaText","type":"string","label":"片尾行动口号","default":"系统 · 数据 · 知识，一屏融合的 AI 业务中台"},
+    {"id":"accentStart","type":"color","label":"渐变起始色","default":"#2563EB"},
+    {"id":"accentEnd","type":"color","label":"渐变结束色","default":"#6D28D9"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      :root {
+        --ground: #f8faff;
+        --ink: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --accent-start: #2563eb;
+        --accent-end: #6d28d9;
+        --font-sans: "Noto Sans SC", "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", "Inter", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .root-backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.085) 0%, rgba(37, 99, 235, 0) 46%),
+          radial-gradient(circle at 84% 78%, rgba(109, 40, 217, 0.085) 0%, rgba(109, 40, 217, 0) 48%),
+          linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+        z-index: 0;
+      }
+      .scene-slot {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="74"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="root-backdrop" data-layout-ignore></div>
+
+      <!-- Track 1: Back-to-back scenes (74.0s total) -->
+      <div
+        id="s01-intro"
+        class="clip scene-slot"
+        data-composition-id="s01-intro"
+        data-composition-src="compositions/s01-intro.html"
+        data-start="0"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="s02-prompt"
+        class="clip scene-slot"
+        data-composition-id="s02-prompt"
+        data-composition-src="compositions/s02-prompt.html"
+        data-start="5.5"
+        data-duration="9.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="s03-fusion"
+        class="clip scene-slot"
+        data-composition-id="s03-fusion"
+        data-composition-src="compositions/s03-fusion.html"
+        data-start="14.5"
+        data-duration="12.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="s04-warroom"
+        class="clip scene-slot"
+        data-composition-id="s04-warroom"
+        data-composition-src="compositions/s04-warroom.html"
+        data-start="27.0"
+        data-duration="11.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="s05-write"
+        class="clip scene-slot"
+        data-composition-id="s05-write"
+        data-composition-src="compositions/s05-write.html"
+        data-start="38.0"
+        data-duration="11.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+
+      <div
+        id="s06-schedule"
+        class="clip scene-slot"
+        data-composition-id="s06-schedule"
+        data-composition-src="compositions/s06-schedule.html"
+        data-start="49.0"
+        data-duration="8.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6"
+      ></div>
+
+      <div
+        id="s07-org"
+        class="clip scene-slot"
+        data-composition-id="s07-org"
+        data-composition-src="compositions/s07-org.html"
+        data-start="57.5"
+        data-duration="8.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 7"
+      ></div>
+
+      <div
+        id="s08-finale"
+        class="clip scene-slot"
+        data-composition-id="s08-finale"
+        data-composition-src="compositions/s08-finale.html"
+        data-start="65.5"
+        data-duration="8.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 8"
+      ></div>
+
+      <!-- Track 2: Restrained, Warm, Zero-Ding UI Sound Effects (12 silky cues) -->
+      <audio id="sfx-01-title" class="clip" src="assets/sfx/air-soft.mp3" data-start="2.5" data-duration="0.57" data-track-index="2" data-volume="0.28"></audio>
+      <audio id="sfx-02-workspace" class="clip" src="assets/sfx/air-soft.mp3" data-start="5.55" data-duration="0.57" data-track-index="2" data-volume="0.26"></audio>
+      <audio id="sfx-03-pill" class="clip" src="assets/sfx/tap-soft.mp3" data-start="8.15" data-duration="0.37" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-04-type" class="clip" src="assets/sfx/keys-soft.mp3" data-start="9.2" data-duration="1.5" data-track-index="2" data-volume="0.22"></audio>
+      <audio id="sfx-05-send" class="clip" src="assets/sfx/tap-soft.mp3" data-start="13.2" data-duration="0.37" data-track-index="2" data-volume="0.42"></audio>
+      <audio id="sfx-06-fusion-in" class="clip" src="assets/sfx/air-soft.mp3" data-start="14.55" data-duration="0.57" data-track-index="2" data-volume="0.28"></audio>
+      <audio id="sfx-07-engine" class="clip" src="assets/sfx/thump-warm.mp3" data-start="22.8" data-duration="2.0" data-track-index="2" data-volume="0.32"></audio>
+      <audio id="sfx-08-warroom" class="clip" src="assets/sfx/air-soft.mp3" data-start="27.05" data-duration="0.57" data-track-index="2" data-volume="0.26"></audio>
+      <audio id="sfx-09-write-in" class="clip" src="assets/sfx/air-soft.mp3" data-start="38.05" data-duration="0.57" data-track-index="2" data-volume="0.26"></audio>
+      <audio id="sfx-10-approve" class="clip" src="assets/sfx/tap-soft.mp3" data-start="43.1" data-duration="0.37" data-track-index="2" data-volume="0.42"></audio>
+      <audio id="sfx-11-verified" class="clip" src="assets/sfx/thump-warm.mp3" data-start="43.65" data-duration="2.0" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-12-org-whip" class="clip" src="assets/sfx/air-soft.mp3" data-start="62.2" data-duration="0.57" data-track-index="2" data-volume="0.28"></audio>
+      <audio id="sfx-13-end-lock" class="clip" src="assets/sfx/thump-warm.mp3" data-start="70.05" data-duration="2.0" data-track-index="2" data-volume="0.36"></audio>
+
+      <!-- Track 3: Steady Composed 90 BPM Corporate Tech BGM (bar-aligned 74.0s master, normalized -16 LUFS) -->
+      <audio id="bgm-main" class="clip" src="assets/bgm/promo-bgm.mp3" data-start="0" data-duration="74" data-track-index="3" data-volume="0.95"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

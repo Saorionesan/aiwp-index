@@ -1,0 +1,328 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans SC", "Inter", sans-serif;
+    }
+    .s04-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 24%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0) 44%),
+        radial-gradient(circle at 80% 78%, rgba(109, 40, 217, 0.09) 0%, rgba(109, 40, 217, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8ff 100%);
+    }
+    .s04-title-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 0 180px;
+    }
+    .s04-h2 {
+      font-size: 84px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .s04-accent {
+      background: linear-gradient(95deg, #2563eb 0%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .s04-sub {
+      font-size: 32px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .s04-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .s04-window {
+      position: absolute;
+      left: 96px;
+      top: 72px;
+      width: 1220px;
+      height: 840px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 30px 76px rgba(15, 23, 42, 0.12);
+    }
+    .s04-img-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    .s04-screen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right top;
+      display: block;
+    }
+    .s04-panel {
+      position: absolute;
+      left: 1352px;
+      top: 72px;
+      width: 472px;
+      height: 840px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s04-panel-head {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1.5px solid rgba(37, 99, 235, 0.24);
+      padding: 26px 28px;
+      box-shadow: 0 18px 44px rgba(37, 99, 235, 0.08);
+    }
+    .s04-panel-tag {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .s04-panel-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.22;
+    }
+    .s04-kpi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .s04-kpi-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      padding: 18px 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s04-kpi-label {
+      font-size: 28px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .s04-kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s04-kpi-val {
+      font-size: 38px;
+      font-weight: 800;
+      color: #0f172a;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .s04-kpi-val-blue { color: #1d4ed8; }
+    .s04-kpi-val-green { color: #047857; }
+    .s04-kpi-val-rose { color: #be123c; }
+    .s04-kpi-note {
+      font-size: 28px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .s04-kpi-note-warn {
+      color: #92400e;
+      background: #fffbeb;
+    }
+
+    .s04-bottom-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      margin-left: -490px;
+      width: 980px;
+      height: 66px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .s04-bottom-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04-warroom" data-width="1920" data-height="1080">
+    <div class="s04-bg" data-layout-ignore></div>
+
+    <div id="s04-title-card" class="s04-title-card" data-beat="warroom-title">
+      <div id="s04-h2" class="s04-h2">跨源分析，<span class="s04-accent">大屏一键交付</span></div>
+      <div id="s04-sub" class="s04-sub">HTML 作战室 · CSV 导出 · 数据口径可追溯</div>
+    </div>
+
+    <div id="s04-stage" class="s04-stage" data-beat="warroom-dashboard">
+      <!-- Real product screenshot container with 2 live outputs -->
+      <div id="s04-window" class="s04-window" data-layout-allow-overflow>
+        <div id="s04-shot-warroom" class="s04-img-wrap">
+          <img class="s04-screen" src="assets/screens/chat-warroom-preview.png" alt="星禾智选双十二作战室" />
+        </div>
+        <div id="s04-shot-brief" class="s04-img-wrap">
+          <img class="s04-screen" src="assets/screens/chat-emergency-brief.png" alt="双十二应急处置简报" />
+        </div>
+      </div>
+
+      <!-- Right Verified Metrics Panel (switches cleanly between Warroom & Emergency Brief) -->
+      <div id="s04-panel-1" class="s04-panel">
+        <div class="s04-panel-head">
+          <div class="s04-panel-tag">交互式 HTML 成果</div>
+          <div class="s04-panel-title">双十二全渠道作战室</div>
+        </div>
+        <div class="s04-kpi-list">
+          <div id="s04-k1" class="s04-kpi-card">
+            <div class="s04-kpi-label">Q4 净成交额（全渠道）</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val s04-kpi-val-blue">¥161,763</span>
+              <span class="s04-kpi-note">净额率 88.8%</span>
+            </div>
+          </div>
+          <div id="s04-k2" class="s04-kpi-card">
+            <div class="s04-kpi-label">综合经营净毛利率</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val s04-kpi-val-green">43.7%</span>
+              <span class="s04-kpi-note">口径已对齐</span>
+            </div>
+          </div>
+          <div id="s04-k3" class="s04-kpi-card">
+            <div class="s04-kpi-label">综合退款率</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val">11.2%</span>
+              <span class="s04-kpi-note">低于红线 3.8pp</span>
+            </div>
+          </div>
+          <div id="s04-k4" class="s04-kpi-card">
+            <div class="s04-kpi-label">黑金 VIP 90 天复购</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val">6.5 次</span>
+              <span class="s04-kpi-note">LTV ¥12,931</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s04-panel-2" class="s04-panel">
+        <div class="s04-panel-head">
+          <div class="s04-panel-tag">全链路闭环简报</div>
+          <div class="s04-panel-title">应急处置与执行回执</div>
+        </div>
+        <div class="s04-kpi-list">
+          <div class="s04-kpi-card">
+            <div class="s04-kpi-label">P0 断货红线 SKU</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val s04-kpi-val-rose">1 个</span>
+              <span class="s04-kpi-note s04-kpi-note-warn">DOI 1.47 天</span>
+            </div>
+          </div>
+          <div class="s04-kpi-card">
+            <div class="s04-kpi-label">已落库紧急补货单</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val s04-kpi-val-blue">220 件</span>
+              <span class="s04-kpi-note">¥118,800</span>
+            </div>
+          </div>
+          <div class="s04-kpi-card">
+            <div class="s04-kpi-label">抖音渠道异常退货率</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val s04-kpi-val-rose">64.71%</span>
+              <span class="s04-kpi-note s04-kpi-note-warn">触发限流熔断</span>
+            </div>
+          </div>
+          <div class="s04-kpi-card">
+            <div class="s04-kpi-label">OMS 风控限流落库</div>
+            <div class="s04-kpi-row">
+              <span class="s04-kpi-val s04-kpi-val-green">LIMITED</span>
+              <span class="s04-kpi-note">ETag v2 核验</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s04-bottom-pill" class="s04-bottom-pill">
+        <span class="s04-bottom-dot"></span>
+        <span>每个数字均附数据来源、查询窗口与制度依据 · 工作区实时预览与下载</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // 1. Chapter title
+    tl.fromTo("#s04-h2", { opacity: 0, filter: "blur(8px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s04-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.24);
+    tl.fromTo("#s04-title-card", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.28, ease: "power3.in", immediateRender: false }, 2.35);
+
+    // 2. Stage & Warroom enter
+    tl.fromTo("#s04-stage", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.55);
+
+    tl.fromTo("#s04-window", { opacity: 0, x: -38, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.58, ease: "expo.out" }, 2.6);
+    tl.fromTo("#s04-panel-1", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.52, ease: "expo.out" }, 2.72);
+
+    // Stagger verified KPI cards
+    tl.fromTo("#s04-k1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.95);
+    tl.fromTo("#s04-k2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 3.12);
+    tl.fromTo("#s04-k3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 3.29);
+    tl.fromTo("#s04-k4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 3.46);
+
+    // Gentle punch-in on Warroom dashboard screenshot
+    tl.fromTo("#s04-shot-warroom", { scale: 1, x: 0, y: 0 }, { scale: 1.07, x: -24, y: -12, duration: 3.1, ease: "power2.inOut" }, 3.5);
+    tl.fromTo("#s04-bottom-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.6);
+
+    // 3. Smooth wipe to Emergency Brief + panel swap at 7.1s
+    tl.fromTo(
+      "#s04-shot-brief",
+      { clipPath: "inset(0 0 0 100%)" },
+      { clipPath: "inset(0 0 0 0%)", duration: 0.62, ease: "power2.inOut" },
+      7.1
+    );
+    tl.fromTo("#s04-panel-1", { opacity: 1, x: 0 }, { opacity: 0, x: -24, duration: 0.28, ease: "power3.in", immediateRender: false }, 7.05);
+    tl.fromTo("#s04-panel-2", { opacity: 0, x: 32 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 7.3);
+
+    // Clean exit
+    tl.fromTo("#s04-stage", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.98, duration: 0.3, ease: "power3.in", immediateRender: false }, 10.62);
+
+    window.__timelines["s04-warroom"] = tl;
+  </script>
+</template>

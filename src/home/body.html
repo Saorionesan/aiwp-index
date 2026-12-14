@@ -36,6 +36,7 @@
       <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
       <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4.5"/><path d="m12 12 8-8m-3 0h3v3m-4 1 2 2"/></symbol>
       <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></symbol>
     </defs>
   </svg>
 
@@ -271,6 +272,12 @@
                 <use href="#i-arrow"/>
               </svg>
             </a>
+            <a class="btn btn--ghost-dark hero-video-btn" href="#promo-film" id="hero-watch-film-btn">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-play"/>
+              </svg>
+              <span data-i18n="hero.ctaFilm">视频实操 · 01:14</span>
+            </a>
             <a class="btn btn--ghost-dark" href="#architecture" data-i18n="hero.cta2">查看技术架构</a>
           </div>
         </div>
@@ -427,6 +434,102 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02.5. Product Film · 74 秒实拍宣传片（三源融合 · 一屏闭环）
+         ==================================================================== -->
+    <section id="promo-film" class="section promo-film-section" aria-labelledby="promo-film-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-num">FILM</span>
+            <span lang="en">PRODUCT SHOWCASE</span>
+          </div>
+          <h2 id="promo-film-title" class="section-title" data-i18n="film.title">系统 · 数据 · 知识一屏融合。</h2>
+          <p class="section-lead" data-i18n="film.lead">
+            从挂载业务系统、数据库与制度知识库，到生成交互式作战大屏、人工审核写入、每日定时巡检与智能组织多岗协同。
+          </p>
+        </div>
+
+        <div class="fp2-shell promo-film-shell">
+          <div class="fp2-app promo-film-app">
+            <div class="fp2-topbar">
+              <div class="fp2-topbar-left">
+                <span class="fp2-dot-cluster" aria-hidden="true">
+                  <span class="fp2-dot fp2-dot--primary"></span>
+                  <span class="fp2-dot"></span>
+                  <span class="fp2-dot"></span>
+                </span>
+                <span class="route-pill" data-i18n="film.badge">IntegerAI · 官方宣传片</span>
+                <span class="ui-tag ui-tag--violet" data-i18n="film.meta">01:14 · 1080P · 真实工作区实景</span>
+              </div>
+              <div class="fp2-topbar-right">
+                <span class="demo-tag" data-i18n="film.soundNote">含背景音乐与柔和交互音效</span>
+              </div>
+            </div>
+
+            <div class="promo-video-stage" id="promo-video-stage">
+              <video
+                id="promo-video-player"
+                class="promo-video-el"
+                controls
+                playsinline
+                loading="lazy"
+                preload="none"
+                width="1280"
+                height="720"
+                poster="/media/integerai-promo-poster.webp"
+                aria-label="IntegerAI 企业级 AI 业务中台宣传视频"
+                data-i18n-aria="aria.promoVideo"
+              >
+                <source src="/media/integerai-promo.mp4" type="video/mp4" />
+              </video>
+
+              <button
+                type="button"
+                class="promo-video-cover"
+                id="promo-video-cover"
+                aria-label="播放 IntegerAI 宣传片"
+                data-i18n-aria="aria.promoPlay"
+              >
+                <span class="promo-play-circle" aria-hidden="true">
+                  <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                    <use href="#i-play"/>
+                  </svg>
+                </span>
+                <span class="promo-play-label">
+                  <strong data-i18n="film.playTitle">播放产品宣传片</strong>
+                  <span class="mono" data-i18n="film.playSub">01:14 · 三源融合全链路演示</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="promo-chapters-bar" role="group" aria-label="宣传片章节快速跳转" data-i18n-aria="aria.promoChapters">
+              <button type="button" class="promo-chapter-btn is-active" data-video-seek="5.5">
+                <span class="promo-chapter-time mono">00:05</span>
+                <span data-i18n="film.ch0">一句话开工</span>
+              </button>
+              <button type="button" class="promo-chapter-btn" data-video-seek="14.5">
+                <span class="promo-chapter-time mono">00:14</span>
+                <span data-i18n="film.ch1">三源实时融合</span>
+              </button>
+              <button type="button" class="promo-chapter-btn" data-video-seek="27">
+                <span class="promo-chapter-time mono">00:27</span>
+                <span data-i18n="film.ch2">决策大屏交付</span>
+              </button>
+              <button type="button" class="promo-chapter-btn" data-video-seek="38">
+                <span class="promo-chapter-time mono">00:38</span>
+                <span data-i18n="film.ch3">受控写入审批</span>
+              </button>
+              <button type="button" class="promo-chapter-btn" data-video-seek="49">
+                <span class="promo-chapter-time mono">00:49</span>
+                <span data-i18n="film.ch4">定时巡检与 /org</span>
+              </button>
             </div>
           </div>
         </div>

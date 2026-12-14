@@ -96,7 +96,7 @@ stream_bridge:
 
 ### 2.3 Data Agent V2 与语义层配置（可选启用）
 
-启用数据分析（`data_sources.agent.enabled: true`）后，**Data Agent V2 执行模式默认开启**（如需关闭或调整单 Run 预算，在 `data_sources.agent.v2` 下覆盖配置）。如需同时启用 [Data Agent 语义层治理](/docs/workspace/semantic-layer/)，请满足两项前提：
+启用数据分析（`data_sources.agent.enabled: true`）后，**Data Agent V2 执行模式默认开启**（如需关闭或调整单 Run 预算，在 `data_sources.agent.v2` 下覆盖配置）。如需同时启用 [Data Agent 语义层治理](/docs/data-analysis/03-semantic-layer/)，请满足两项前提：
 
 1. **PostgreSQL 控制库就绪**：完成 AIWP 控制库迁移，并安装支持 HNSW 的 `vector`（`pgvector`）扩展，确保迁移与运行数据库角色具备扩展 Schema 与类型的 `USAGE` 权限（未装 `pgvector` 时语义层仍可运行，但在线检索会停留在词法模式）。
 2. **合并语义层配置**：在 `config.yaml` 现有 AIWP 扩展的 `config` 段中合并以下配置（不要重复声明扩展），保存后重启或更新 Gateway 生效：

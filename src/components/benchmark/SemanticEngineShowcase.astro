@@ -1,0 +1,166 @@
+---
+import './benchmark.css';
+
+const assetSegments = [
+  { label: '字段语义（Attribute）', count: 798, color: '#7b72ff' },
+  { label: '业务术语（Glossary）', count: 166, color: '#38bdf8' },
+  { label: '业务实体（Entity）', count: 75, color: '#34d399' },
+  { label: 'SQL 样例 / 指标 / 派生', count: 16, color: '#fbbf24' },
+];
+const totalAssets = 1055;
+
+const retrievalProgress = [
+  {
+    label: '显式多表首屏全部目标可见率',
+    before: '82.2%（37/45）',
+    after: '100.0%（36/36）',
+    pctBefore: 82.2,
+    pctAfter: 100,
+    tag: '彻底解决漏表',
+  },
+  {
+    label: '显式多表首屏实得详情条目占比',
+    before: '53.1%（60/113）',
+    after: '91.7%（77/84）',
+    pctBefore: 53.1,
+    pctAfter: 91.7,
+    tag: '+38.6 pp',
+  },
+  {
+    label: '宽表按需补列 describe_auto 占比',
+    before: '14.7%（10/68）',
+    after: '80.6%（50/62）',
+    pctBefore: 14.7,
+    pctAfter: 80.6,
+    tag: 'full 降 79.3%',
+  },
+  {
+    label: '检索工具零报错率（含超限防护）',
+    before: '95.7%（7 次报错）',
+    after: '100.0%（0 次报错）',
+    pctBefore: 95.7,
+    pctAfter: 100,
+    tag: '报错归零',
+  },
+];
+---
+
+<div class="ia-bm-root ia-bm-section">
+  <div class="ia-bm-two-col">
+    <!-- Left Card: Auto-Compiled Semantic Asset Inventory -->
+    <div class="ia-bm-card">
+      <div class="ia-bm-card-header" style="margin-bottom: 0.75rem;">
+        <div>
+          <div class="ia-bm-card-title">开箱即用：一键 AI 编译自动产出</div>
+          <div class="ia-bm-card-subtitle">75 张物理表 · 无需手写 YAML · <code>qwen3.7-text-embedding</code> (1024d) + Rerank</div>
+        </div>
+        <span class="ia-bm-delta ia-bm-delta--violet">1,055 条已索引</span>
+      </div>
+
+      <!-- Stacked proportion bar -->
+      <div style="display: flex; height: 14px; border-radius: 9999px; overflow: hidden; margin-bottom: 0.75rem; border: 1px solid var(--sl-color-hairline-light);">
+        {assetSegments.map((seg) => (
+          <div
+            style={`width: ${(seg.count / totalAssets) * 100}%; background: ${seg.color};`}
+            title={`${seg.label}: ${seg.count}`}
+          />
+        ))}
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.9rem;">
+        {assetSegments.map((seg) => (
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; padding: 0.35rem 0.55rem; border-radius: 8px; background: var(--bm-chart-bg); border: 1px solid var(--sl-color-hairline-light);">
+            <span style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--sl-color-gray-2);">
+              <span class="ia-bm-swatch" style={`background: ${seg.color}; width: 8px; height: 8px;`}></span>
+              {seg.label}
+            </span>
+            <strong style="font-family: var(--sl-font-mono); color: var(--sl-color-white);">{seg.count}</strong>
+          </div>
+        ))}
+      </div>
+
+      <!-- 4 Highlight Capabilities -->
+      <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+        <div class="ia-bm-cap-row">
+          <span class="ia-bm-cap-title">逻辑外键数据实证（2.5× 扩展）</span>
+          <span class="ia-bm-cap-val">AI 发现关联 <strong>6 → 15 条</strong>（业务实证 <strong>5 → 10</strong>，0 误连；跨库误连自动拦在 <code>candidate</code>）</span>
+        </div>
+        <div class="ia-bm-cap-row">
+          <span class="ia-bm-cap-title">时间列语义角色自动区分</span>
+          <span class="ia-bm-cap-val">未定时间列 <strong>27 → 16 (-40.7%)</strong>；精准区分业务发生日（<code>lifecycle</code> 6）、审计时间（<code>observation</code> 7）与生日属性（<code>attribute</code> 4）</span>
+        </div>
+        <div class="ia-bm-cap-row">
+          <span class="ia-bm-cap-title">状态规则恢复与防幻觉机制</span>
+          <span class="ia-bm-cap-val">精准识别 <strong>21/21</strong> 真实流程状态列；对无注释单字母盲码拒绝臆造中文含义，仅保留真实采样值 <code>observed_values</code></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: Retrieval Engineering Efficiency -->
+    <div class="ia-bm-card">
+      <div class="ia-bm-card-header" style="margin-bottom: 0.75rem;">
+        <div>
+          <div class="ia-bm-card-title">在线检索工程指标（Run08 → Run10）</div>
+          <div class="ia-bm-card-subtitle">紧凑视图 + 路径去重 + 宽表按需补列，彻底消除检索截断与超限报错</div>
+        </div>
+        <span class="ia-bm-delta ia-bm-delta--up">0 次报错</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+        {retrievalProgress.map((item) => (
+          <div style="padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--bm-chart-bg); border: 1px solid var(--sl-color-hairline-light);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.4rem;">
+              <span style="font-size: 0.79rem; font-weight: 600; color: var(--sl-color-white);">{item.label}</span>
+              <span class="ia-bm-delta ia-bm-delta--up">{item.tag}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 3.1rem; font-size: 0.7rem; color: var(--sl-color-gray-3);">Run08</span>
+                <div class="ia-bm-bar-track" style="flex: 1; height: 7px;">
+                  <div class="ia-bm-bar-fill" style={`width: ${item.pctBefore}%; background: var(--bm-muted-bar);`} />
+                </div>
+                <span style="min-width: 6.4rem; text-align: right; font-family: var(--sl-font-mono); font-size: 0.71rem; color: var(--sl-color-gray-3);">{item.before}</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 3.1rem; font-size: 0.7rem; font-weight: 650; color: var(--sl-color-white);">Run10</span>
+                <div class="ia-bm-bar-track" style="flex: 1; height: 7px;">
+                  <div class="ia-bm-bar-fill" style={`width: ${item.pctAfter}%; background: var(--bm-emerald);`} />
+                </div>
+                <span style="min-width: 6.4rem; text-align: right; font-family: var(--sl-font-mono); font-size: 0.71rem; font-weight: 680; color: var(--bm-emerald-fg);">{item.after}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.75rem; color: var(--sl-color-gray-3); padding-top: 0.6rem; border-top: 1px solid var(--sl-color-hairline-light);">
+        <span>顶层冗余路径边：<strong style="color: var(--sl-color-white);">607 → 215（-64.6%）</strong></span>
+        <span>CSV 并发导出：<strong style="color: var(--bm-emerald-fg);">50/50 HTTP 200（0 次 429）</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ia-bm-cap-row {
+    padding: 0.58rem 0.75rem;
+    border-radius: 10px;
+    background: var(--bm-chart-bg);
+    border: 1px solid var(--sl-color-hairline-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .ia-bm-cap-title {
+    font-size: 0.78rem;
+    font-weight: 640;
+    color: var(--sl-color-white);
+  }
+
+  .ia-bm-cap-val {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+</style>

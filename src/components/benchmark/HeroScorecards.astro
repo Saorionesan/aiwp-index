@@ -1,0 +1,69 @@
+---
+import './benchmark.css';
+---
+
+<div class="ia-bm-root ia-bm-section">
+  <div class="ia-bm-meta-bar" aria-label="评测基准参数">
+    <span class="ia-bm-chip"><span class="ia-bm-chip-dot"></span>MySQL 8.0 · 75 表 / 798 列</span>
+    <span class="ia-bm-chip"><span class="ia-bm-chip-dot"></span>BIRD 中文 50 题盲测（无 Evidence）</span>
+    <span class="ia-bm-chip"><span class="ia-bm-chip-dot"></span>11 个跨行业真实域</span>
+    <span class="ia-bm-chip"><span class="ia-bm-chip-dot"></span>DeepSeek Flash · 3 并发</span>
+    <span class="ia-bm-chip"><span class="ia-bm-chip-dot ia-bm-chip-dot--green"></span>0 外网请求 · 100% 纯净审计</span>
+  </div>
+
+  <div class="ia-bm-kpi-grid">
+    <div class="ia-bm-kpi" style="--kpi-accent: var(--bm-violet);">
+      <span class="ia-bm-kpi-label">宽松执行准确率（Relaxed EX）</span>
+      <div class="ia-bm-kpi-value-row">
+        <span class="ia-bm-kpi-value">66.0%</span>
+        <span class="ia-bm-delta ia-bm-delta--up">+12.0 pp</span>
+      </div>
+      <span class="ia-bm-kpi-foot">33/50 题通过（无语义 54% → 冷启动 62% → 闭环 66%）</span>
+    </div>
+
+    <div class="ia-bm-kpi" style="--kpi-accent: var(--bm-cyan);">
+      <span class="ia-bm-kpi-label">严格执行准确率（Strict EX）</span>
+      <div class="ia-bm-kpi-value-row">
+        <span class="ia-bm-kpi-value">52.0%</span>
+        <span class="ia-bm-delta ia-bm-delta--up">+10.0 pp</span>
+      </div>
+      <span class="ia-bm-kpi-foot">26/50 题精确同列同值；一键冷启动即实现全部 +10pp</span>
+    </div>
+
+    <div class="ia-bm-kpi" style="--kpi-accent: var(--bm-emerald);">
+      <span class="ia-bm-kpi-label">最大单题耗时收敛</span>
+      <div class="ia-bm-kpi-value-row">
+        <span class="ia-bm-kpi-value">79.1s</span>
+        <span class="ia-bm-delta ia-bm-delta--up">-67.3%</span>
+      </div>
+      <span class="ia-bm-kpi-foot">从 241.9s 降至 79.1s；中位耗时 24.3s，无百秒长尾</span>
+    </div>
+
+    <div class="ia-bm-kpi" style="--kpi-accent: var(--bm-amber);">
+      <span class="ia-bm-kpi-label">运行时四项零故障</span>
+      <div class="ia-bm-kpi-value-row">
+        <span class="ia-bm-kpi-value">0</span>
+        <span class="ia-bm-delta ia-bm-delta--violet">100% 稳定</span>
+      </div>
+      <span class="ia-bm-kpi-foot">0 超时 · 0 SQL 失败（159/159）· 0 检索报错 · 0 导出 429</span>
+    </div>
+  </div>
+
+  <div class="ia-bm-stage-strip" aria-label="三段式演进总览">
+    <div class="ia-bm-stage-box">
+      <span class="ia-bm-stage-tag">Stage 0 · 无语义层对照组（Run06）</span>
+      <span class="ia-bm-stage-main">Strict 42.0% · Relaxed 54.0%</span>
+      <span class="ia-bm-stage-sub">仅依赖物理表结构猜写 SQL；题均 184k Token，210 条 SQL，最大耗时 241.9s。</span>
+    </div>
+    <div class="ia-bm-stage-box">
+      <span class="ia-bm-stage-tag">Stage 1 · 一键 AI 编译冷启动（Run09 v1）</span>
+      <span class="ia-bm-stage-main">Strict 52.0% (+10pp) · Relaxed 62.0% (+8pp)</span>
+      <span class="ia-bm-stage-sub">零人工写规则、零外部提示开箱即用；多表首屏全可见 100%，P95 耗时直降 36.1%。</span>
+    </div>
+    <div class="ia-bm-stage-box ia-bm-stage-box--highlight">
+      <span class="ia-bm-stage-tag">Stage 2 · DBC + 在线反馈闭环（Run10 v7）</span>
+      <span class="ia-bm-stage-main">Relaxed 66.0% (+12pp) · 题均 188k Token</span>
+      <span class="ia-bm-stage-sub">17.6s 增量编译 + 一句话纠偏；总 Token 回到无语义层同等成本，SQL 派发减少 24.3%。</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,147 @@
+---
+import './benchmark.css';
+import { CLOSED_LOOP_GROUPS } from './benchmarkData';
+---
+
+<div class="ia-bm-root ia-bm-section">
+  <div class="ia-bm-card">
+    <div class="ia-bm-card-header">
+      <div>
+        <div class="ia-bm-card-title">越用越准：DBC 增量编译 + 在线反馈闭环对照实验</div>
+        <div class="ia-bm-card-subtitle">针对冷启动无法猜出的私有业务盲码与行业阈值，验证低成本沉淀口径后的复测跃升（11 题配对对照）</div>
+      </div>
+      <span class="ia-bm-delta ia-bm-delta--up">Relaxed 36.4% → 90.9%</span>
+    </div>
+
+    <!-- Closed-loop 4-step workflow strip -->
+    <div class="ia-bm-flow">
+      <div class="ia-bm-flow-step">
+        <span class="ia-bm-flow-num">01</span>
+        <div class="ia-bm-flow-title">业务口径输入（零代码）</div>
+        <div class="ia-bm-flow-desc">DBC 写入 2 条中文规则，或在对话查询卡用自然语言提交一句纠偏（无需手写 SQL）。</div>
+      </div>
+      <div class="ia-bm-flow-step">
+        <span class="ia-bm-flow-num">02</span>
+        <div class="ia-bm-flow-title">极速增量编译 / 自动提炼</div>
+        <div class="ia-bm-flow-desc">DBC 跳过 75 张未变表，仅 <strong>17.6s / 1 次 LLM</strong>；反馈自动脱敏隐私值并 AI 提炼草案。</div>
+      </div>
+      <div class="ia-bm-flow-step">
+        <span class="ia-bm-flow-num">03</span>
+        <div class="ia-bm-flow-title">实库试跑 & 原子热发布</div>
+        <div class="ia-bm-flow-desc">草案在源库只读试跑（<strong>&lt;300ms</strong>）校验通过后一键发布，后台秒级重建向量索引。</div>
+      </div>
+      <div class="ia-bm-flow-step ia-bm-flow-step--final">
+        <span class="ia-bm-flow-num">04</span>
+        <div class="ia-bm-flow-title">全量复现 Top 1 命中</div>
+        <div class="ia-bm-flow-desc">沉淀资产检索全部排 <strong>Top 1</strong>；Run10 全量 50 题并发中 <strong>6/6（100%）</strong> 稳定复现。</div>
+      </div>
+    </div>
+
+    <!-- Before vs After visual grouped bars -->
+    <div style="margin-top: 1.1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem;" class="ia-bm-loop-grid">
+      {CLOSED_LOOP_GROUPS.map((g, idx) => {
+        const bPct = (g.beforeRelaxed / g.total) * 100;
+        const aPct = (g.afterRelaxed / g.total) * 100;
+        const gain = aPct - bPct;
+        return (
+          <div style="padding: 0.85rem 0.95rem; border-radius: 12px; background: var(--bm-chart-bg); border: 1px solid var(--sl-color-hairline-light);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.25rem;">
+              <span style="font-size: 0.86rem; font-weight: 660; color: var(--sl-color-white);">{g.name}</span>
+              <span class={`ia-bm-delta ${idx === 3 ? 'ia-bm-delta--violet' : 'ia-bm-delta--up'}`}>
+                {idx === 3 ? '0 回归' : `+${gain.toFixed(1)} pp`}
+              </span>
+            </div>
+            <div style="font-size: 0.74rem; color: var(--sl-color-gray-3); margin-bottom: 0.65rem;">{g.desc}</div>
+
+            <div class="ia-bm-bar-list" style="gap: 0.45rem;">
+              <div>
+                <div class="ia-bm-bar-head" style="font-size: 0.74rem;">
+                  <span style="color: var(--sl-color-gray-3);">沉淀前（冷启动 v1）</span>
+                  <span class="ia-bm-bar-val">{g.beforeRelaxed}/{g.total} ({bPct.toFixed(1)}%)</span>
+                </div>
+                <div class="ia-bm-bar-track">
+                  <div class="ia-bm-bar-fill" style={`width: ${bPct}%; background: var(--bm-muted-bar);`} />
+                </div>
+              </div>
+              <div>
+                <div class="ia-bm-bar-head" style="font-size: 0.74rem;">
+                  <span style="color: var(--sl-color-white); font-weight: 620;">沉淀后（v7 闭环）</span>
+                  <span class="ia-bm-bar-val" style="color: var(--bm-emerald-fg);">{g.afterRelaxed}/{g.total} ({aPct.toFixed(1)}%)</span>
+                </div>
+                <div class="ia-bm-bar-track">
+                  <div class="ia-bm-bar-fill" style={`width: ${aPct}%; background: var(--bm-emerald);`} />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--sl-color-hairline-light); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; font-size: 0.73rem; color: var(--sl-color-gray-3);">
+              <span>SQL：<strong style="color: var(--sl-color-gray-1);">{g.sqlNote}</strong></span>
+              <span>成本：<strong style="color: var(--bm-emerald-fg);">{g.tokenNote}</strong></span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="ia-bm-callout-note">
+      <strong>隐私与隔离保障：</strong>所有评测线程因带有 <code>eval_suite</code> 标记会被反馈服务自动拒收（<code>excluded_source</code>），防止测试数据污染生产语义库；真实员工提交自然语言纠偏时，服务端先经 AST 脱敏剥离隐私值，再提炼只读结构化草案，不同员工的投稿记录完全隔离。
+    </div>
+  </div>
+</div>
+
+<style>
+  .ia-bm-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 760px) {
+    .ia-bm-flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ia-bm-loop-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ia-bm-flow {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ia-bm-flow-step {
+    padding: 0.75rem 0.85rem;
+    border-radius: 11px;
+    background: var(--bm-chart-bg);
+    border: 1px solid var(--sl-color-hairline-shade);
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .ia-bm-flow-step--final {
+    border-color: var(--ia-accent-border);
+    background: var(--ia-callout-bg);
+  }
+
+  .ia-bm-flow-num {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--bm-violet);
+  }
+
+  .ia-bm-flow-title {
+    font-size: 0.82rem;
+    font-weight: 660;
+    color: var(--sl-color-white);
+  }
+
+  .ia-bm-flow-desc {
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+</style>

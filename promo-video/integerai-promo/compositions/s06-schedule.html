@@ -1,0 +1,307 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans SC", "Inter", sans-serif;
+    }
+    .s06-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0) 44%),
+        radial-gradient(circle at 82% 75%, rgba(109, 40, 217, 0.09) 0%, rgba(109, 40, 217, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8ff 100%);
+    }
+    .s06-title-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 0 180px;
+    }
+    .s06-h2 {
+      font-size: 84px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .s06-accent {
+      background: linear-gradient(95deg, #2563eb 0%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .s06-sub {
+      font-size: 32px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .s06-stage {
+      position: absolute;
+      inset: 0;
+    }
+    /* Morning Clock Capsule Strip */
+    .s06-top-bar {
+      position: absolute;
+      left: 160px;
+      top: 52px;
+      width: 1600px;
+      height: 82px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.10);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .s06-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s06-clock-pill {
+      padding: 10px 22px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .s06-bar-label {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .s06-progress-track {
+      width: 360px;
+      height: 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .s06-progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb 0%, #6d28d9 100%);
+      transform-origin: left center;
+    }
+    .s06-run-status {
+      font-size: 28px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .s06-window {
+      position: absolute;
+      left: 160px;
+      top: 158px;
+      width: 1600px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 30px 76px rgba(15, 23, 42, 0.11);
+    }
+    .s06-screen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Delivered Morning Briefing Toast */
+    .s06-toast {
+      position: absolute;
+      right: 192px;
+      top: 186px;
+      width: 650px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 2px solid #10b981;
+      box-shadow: 0 28px 68px rgba(16, 185, 129, 0.22), 0 10px 24px rgba(15, 23, 42, 0.08);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 30;
+    }
+    .s06-toast-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #ecfdf5;
+      color: #059669;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s06-toast-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .s06-toast-sub {
+      font-size: 28px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    .s06-bottom-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      margin-left: -460px;
+      width: 920px;
+      height: 64px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+      z-index: 25;
+    }
+    .s06-bottom-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s06-schedule" data-width="1920" data-height="1080">
+    <div class="s06-bg" data-layout-ignore></div>
+
+    <div id="s06-title-card" class="s06-title-card" data-beat="schedule-title">
+      <div id="s06-h2" class="s06-h2">定时巡检，<span class="s06-accent">晨报自动送达</span></div>
+      <div id="s06-sub" class="s06-sub">固定模板 · 只读取数 · 7×24 交付</div>
+    </div>
+
+    <div id="s06-stage" class="s06-stage" data-beat="schedule-briefing">
+      <div id="s06-top-bar" class="s06-top-bar">
+        <div class="s06-bar-left">
+          <div id="s06-clock" class="s06-clock-pill">08:55:00</div>
+          <div class="s06-bar-label">星禾智选每日经营与异常巡检日报</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div class="s06-progress-track">
+            <div id="s06-progress-fill" class="s06-progress-fill"></div>
+          </div>
+          <div id="s06-run-status" class="s06-run-status">准备执行</div>
+        </div>
+      </div>
+
+      <div id="s06-window" class="s06-window">
+        <img id="s06-img" class="s06-screen" src="assets/screens/scheduled-reports.png" alt="定时业务报告" />
+      </div>
+
+      <div id="s06-toast" class="s06-toast">
+        <div class="s06-toast-icon">✓</div>
+        <div>
+          <div class="s06-toast-title">早上好，今日巡检日报已送达</div>
+          <div class="s06-toast-sub">09:00:02 · 按本人权限生成</div>
+        </div>
+      </div>
+
+      <div id="s06-bottom-pill" class="s06-bottom-pill">
+        <span class="s06-bottom-dot"></span>
+        <span>每日 09:00 自动取数 · 历史报告随时回看</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const clockEl = document.getElementById("s06-clock");
+    const statusEl = document.getElementById("s06-run-status");
+    const timeState = { sec: 0 };
+
+    // 1. Chapter title
+    tl.fromTo("#s06-h2", { opacity: 0, filter: "blur(8px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s06-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.24);
+    tl.fromTo("#s06-title-card", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.26, ease: "power3.in", immediateRender: false }, 2.15);
+
+    // 2. Scheduled report stage
+    tl.fromTo("#s06-stage", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.38);
+    tl.fromTo("#s06-top-bar", { opacity: 0, y: -22 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.42);
+    tl.fromTo("#s06-window", { opacity: 0, y: 36, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.52, ease: "expo.out" }, 2.5);
+    tl.fromTo("#s06-bottom-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.8);
+
+    // 3. Deterministic morning clock sweep 08:55:00 -> 09:00:02
+    tl.fromTo("#s06-progress-fill", { scaleX: 0.08 }, { scaleX: 1, duration: 2.35, ease: "power2.inOut" }, 2.75);
+    tl.fromTo(
+      timeState,
+      { sec: 0 },
+      {
+        sec: 302,
+        duration: 2.35,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          const total = Math.floor(8 * 3600 + 55 * 60 + timeState.sec);
+          const hh = String(Math.floor(total / 3600)).padStart(2, "0");
+          const mm = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+          const ss = String(total % 60).padStart(2, "0");
+          clockEl.textContent = `${hh}:${mm}:${ss}`;
+          if (timeState.sec >= 298) {
+            statusEl.textContent = "✓ 晨报已送达";
+            statusEl.style.background = "#ecfdf5";
+            statusEl.style.color = "#065f46";
+          } else if (timeState.sec >= 120) {
+            statusEl.textContent = "自动取数分析中";
+            statusEl.style.background = "#eff6ff";
+            statusEl.style.color = "#1d4ed8";
+          } else {
+            statusEl.textContent = "09:00 巡检待命";
+            statusEl.style.background = "#f1f5f9";
+            statusEl.style.color = "#475569";
+          }
+        }
+      },
+      2.75
+    );
+
+    // 4. Morning toast arrives right at 09:00:02 (t=5.1s -> abs 54.1s)
+    tl.fromTo("#s06-toast", { opacity: 0, y: -26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "back.out(1.25)" }, 5.1);
+
+    // Exit
+    tl.fromTo("#s06-stage", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power3.in", immediateRender: false }, 8.15);
+
+    window.__timelines["s06-schedule"] = tl;
+  </script>
+</template>

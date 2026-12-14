@@ -1,0 +1,152 @@
+---
+import './benchmark.css';
+---
+
+<div class="ia-bm-root ia-bm-section">
+  <div tabindex="0" role="region" aria-labelledby="bm-master-table-caption" class="ia-bm-table-region">
+    <table>
+      <caption id="bm-master-table-caption">
+        五轮全量参数对照表（BIRD 中文无 Evidence 50 题 · MySQL 8.0 bird2 · DeepSeek Flash）
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">评测维度 / 参数</th>
+          <th scope="col">Run06<br /><span style="font-weight: 450; color: var(--sl-color-gray-3);">无语义层</span></th>
+          <th scope="col">Run07<br /><span style="font-weight: 450; color: var(--sl-color-gray-3);">旧语义层</span></th>
+          <th scope="col">Run08<br /><span style="font-weight: 450; color: var(--sl-color-gray-3);">Batch 0/1</span></th>
+          <th scope="col">Run09<br /><span style="font-weight: 450; color: var(--sl-color-gray-3);">冷启动 v1</span></th>
+          <th scope="col" class="is-highlight-col" style="color: var(--bm-violet);">Run10<br /><span style="font-weight: 500;">语义+闭环 v7</span></th>
+          <th scope="col">Run10 vs Run06</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Strict EX（严格准确率）</th>
+          <td>21/50 (42.0%)</td>
+          <td>24/50 (48.0%)</td>
+          <td>25/50 (50.0%)</td>
+          <td>26/50 (52.0%)</td>
+          <td class="is-highlight-col is-best">26/50 (52.0%)</td>
+          <td class="is-best">+10.0 pp (+5 题)</td>
+        </tr>
+        <tr>
+          <th scope="row">Relaxed EX（宽松准确率）</th>
+          <td>27/50 (54.0%)</td>
+          <td>29/50 (58.0%)</td>
+          <td>30/50 (60.0%)</td>
+          <td>31/50 (62.0%)</td>
+          <td class="is-highlight-col is-best">33/50 (66.0%)</td>
+          <td class="is-best">+12.0 pp (+6 题)</td>
+        </tr>
+        <tr>
+          <th scope="row">Moderate 中等题 Relaxed</th>
+          <td>12/26 (46.2%)</td>
+          <td>—</td>
+          <td>14/26 (53.8%)</td>
+          <td>15/26 (57.7%)</td>
+          <td class="is-highlight-col is-best">17/26 (65.4%)</td>
+          <td class="is-best">+19.2 pp (+5 题)</td>
+        </tr>
+        <tr>
+          <th scope="row">Challenging 困难题 Relaxed</th>
+          <td>3/10 (30.0%)</td>
+          <td>—</td>
+          <td>3/10 (30.0%)</td>
+          <td>3/10 (30.0%)</td>
+          <td class="is-highlight-col is-best">5/10 (50.0%)</td>
+          <td class="is-best">+20.0 pp (+2 题)</td>
+        </tr>
+        <tr>
+          <th scope="row">单主查询规范回执</th>
+          <td>49/50 (98%)</td>
+          <td>48/50 (96%)</td>
+          <td>50/50 (100%)</td>
+          <td>50/50 (100%)</td>
+          <td class="is-highlight-col is-best">50/50 (100%)</td>
+          <td>+2.0 pp</td>
+        </tr>
+        <tr>
+          <th scope="row">总 Token 消耗</th>
+          <td>9,214,540</td>
+          <td>12,968,748</td>
+          <td>12,658,064</td>
+          <td>11,274,691</td>
+          <td class="is-highlight-col is-best">9,411,659</td>
+          <td>+2.1%（vs R09 -16.5%）</td>
+        </tr>
+        <tr>
+          <th scope="row">题均 Token</th>
+          <td>184,291</td>
+          <td>259,375</td>
+          <td>253,161</td>
+          <td>225,494</td>
+          <td class="is-highlight-col is-best">188,233</td>
+          <td>几乎同成本（-27.4% vs R07）</td>
+        </tr>
+        <tr>
+          <th scope="row">输入缓存命中率</th>
+          <td>—</td>
+          <td>85.8%</td>
+          <td>93.8%</td>
+          <td>93.5%</td>
+          <td class="is-highlight-col is-best">94.0%</td>
+          <td>净输入降 69.3% vs R07</td>
+        </tr>
+        <tr>
+          <th scope="row">模型总调用次数</th>
+          <td>—</td>
+          <td>486</td>
+          <td>496</td>
+          <td>467</td>
+          <td class="is-highlight-col is-best">395</td>
+          <td>-18.7% vs R07</td>
+        </tr>
+        <tr>
+          <th scope="row">实际派发 SQL / 执行失败</th>
+          <td>210 / —</td>
+          <td>203 / 0</td>
+          <td>208 / 4</td>
+          <td>197 / 0</td>
+          <td class="is-highlight-col is-best">159 / 0</td>
+          <td class="is-best">SQL -24.3% · 0 失败</td>
+        </tr>
+        <tr>
+          <th scope="row">语义检索报错次数</th>
+          <td>—</td>
+          <td>3</td>
+          <td>7</td>
+          <td>1</td>
+          <td class="is-highlight-col is-best">0</td>
+          <td class="is-best">归零</td>
+        </tr>
+        <tr>
+          <th scope="row">CSV 并发导出 HTTP 200 / 429</th>
+          <td>—</td>
+          <td>47 / 1</td>
+          <td>47 / 3</td>
+          <td>47 / 3</td>
+          <td class="is-highlight-col is-best">50 / 0</td>
+          <td class="is-best">429 彻底归零</td>
+        </tr>
+        <tr>
+          <th scope="row">题均耗时 / P50 中位耗时</th>
+          <td>33.6s / 23.6s</td>
+          <td>47.6s / 32.1s</td>
+          <td>37.7s / 27.6s</td>
+          <td>30.3s / 26.5s</td>
+          <td class="is-highlight-col is-best">29.8s / 24.3s</td>
+          <td>均时 -11.3%</td>
+        </tr>
+        <tr>
+          <th scope="row">P95 / Max 最大单题耗时</th>
+          <td>93.8s / 241.9s</td>
+          <td>155.1s / 240.0s</td>
+          <td>108.3s / 201.3s</td>
+          <td>59.9s / 101.9s</td>
+          <td class="is-highlight-col is-best">68.1s / 79.1s</td>
+          <td class="is-best">P95 -27.4% · Max -67.3%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

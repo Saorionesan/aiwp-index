@@ -1,0 +1,650 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 74,
+    "samples": [
+      4.111,
+      12.333,
+      20.556,
+      28.778,
+      37,
+      45.222,
+      53.444,
+      61.667,
+      69.889,
+      73.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.111,
+      20.556,
+      37,
+      53.444,
+      69.889
+    ],
+    "checked": 51,
+    "passed": 51
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"跨源查数 · 制度对齐 · 受控写入\" (11 words) is on screen 2.40 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "跨源查数 · 制度对齐 · 受控写入",
+        "selector": "#s01-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-intro.html",
+        "bbox": {
+          "x": 725.69,
+          "y": 644.69,
+          "width": 468.6100000000001,
+          "height": 44
+        },
+        "time": 3.039,
+        "words": 11,
+        "seconds": 2.398,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 2.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3,
+            "opacity": 0.23,
+            "heightPx": 44
+          },
+          {
+            "time": 3.125,
+            "opacity": 0.85,
+            "heightPx": 44
+          },
+          {
+            "time": 3.25,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 3.375,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 3.5,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5.375,
+            "opacity": 0.8,
+            "heightPx": 44
+          },
+          {
+            "time": 5.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HTML 作战室 · CSV 导出 · 数据口径可追溯\" (9 words) is on screen 2.30 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HTML 作战室 · CSV 导出 · 数据口径可追溯",
+        "selector": "#s04-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 641.5,
+          "y": 575.41,
+          "width": 637,
+          "height": 46
+        },
+        "time": 27.305,
+        "words": 9,
+        "seconds": 2.297,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 27,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.375,
+            "opacity": 0.89,
+            "heightPx": 46
+          },
+          {
+            "time": 27.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 27.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 27.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 29.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 29.25,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 29.375,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 29.5,
+            "opacity": 0.92,
+            "heightPx": 46
+          },
+          {
+            "time": 29.625,
+            "opacity": 0.36,
+            "heightPx": 46
+          },
+          {
+            "time": 29.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"人工确认 · 乐观锁核验 · 全链路审计\" (9 words) is on screen 2.20 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "人工确认 · 乐观锁核验 · 全链路审计",
+        "selector": "#s05-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-write.html",
+        "bbox": {
+          "x": 689.59,
+          "y": 575.41,
+          "width": 540.82,
+          "height": 46
+        },
+        "time": 38.305,
+        "words": 9,
+        "seconds": 2.195,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 0.89,
+            "heightPx": 46
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 40,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 40.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 40.25,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 40.375,
+            "opacity": 0.97,
+            "heightPx": 46
+          },
+          {
+            "time": 40.5,
+            "opacity": 0.36,
+            "heightPx": 46
+          },
+          {
+            "time": 40.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"制度依据：POL-CS-2026-02 第 2.1 节 · 黑金 VIP 超 24h SLA 红线赔付规范（已自动校验）\" (23 words) is on screen 5.37 s (±0.01 s), under its 5.55 s floor: hold it about 0.5 s + 0.3 s a word (7.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "制度依据：POL-CS-2026-02 第 2.1 节 · 黑金 VIP 超 24h SLA 红线赔付规范（已自动校验）",
+        "selector": "div.s05-policy",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-write.html",
+        "bbox": {
+          "x": 329.32,
+          "y": 566.68,
+          "width": 1120.14,
+          "height": 39.35000000000002
+        },
+        "time": 41.039,
+        "words": 23,
+        "seconds": 5.367,
+        "floorSeconds": 5.55,
+        "measured": [
+          {
+            "time": 40.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 41,
+            "opacity": 0.48,
+            "heightPx": 38
+          },
+          {
+            "time": 41.125,
+            "opacity": 0.87,
+            "heightPx": 39
+          },
+          {
+            "time": 41.25,
+            "opacity": 0.98,
+            "heightPx": 40
+          },
+          {
+            "time": 41.375,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 41.5,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 46,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 46.125,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 46.25,
+            "opacity": 0.98,
+            "heightPx": 40
+          },
+          {
+            "time": 46.375,
+            "opacity": 0.66,
+            "heightPx": 39
+          },
+          {
+            "time": 46.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"固定模板 · 只读取数 · 7×24 交付\" (8 words) is on screen 2.10 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "固定模板 · 只读取数 · 7×24 交付",
+        "selector": "#s06-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-schedule.html",
+        "bbox": {
+          "x": 706.61,
+          "y": 575.41,
+          "width": 506.7700000000001,
+          "height": 46
+        },
+        "time": 49.305,
+        "words": 8,
+        "seconds": 2.102,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 49,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.375,
+            "opacity": 0.89,
+            "heightPx": 46
+          },
+          {
+            "time": 49.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 49.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 49.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 51,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 51.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 51.25,
+            "opacity": 0.99,
+            "heightPx": 46
+          },
+          {
+            "time": 51.375,
+            "opacity": 0.52,
+            "heightPx": 46
+          },
+          {
+            "time": 51.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"专属智能体 · 9 大数字岗位 · 多岗协同\" (10 words) is on screen 2.10 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "专属智能体 · 9 大数字岗位 · 多岗协同",
+        "selector": "#s07-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-org.html",
+        "bbox": {
+          "x": 676.86,
+          "y": 575.41,
+          "width": 566.2700000000001,
+          "height": 46
+        },
+        "time": 57.805,
+        "words": 10,
+        "seconds": 2.102,
+        "floorSeconds": 2.625,
+        "measured": [
+          {
+            "time": 57.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.875,
+            "opacity": 0.89,
+            "heightPx": 46
+          },
+          {
+            "time": 58,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 58.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 58.25,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 59.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 59.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 59.75,
+            "opacity": 0.99,
+            "heightPx": 46
+          },
+          {
+            "time": 59.875,
+            "opacity": 0.52,
+            "heightPx": 46
+          },
+          {
+            "time": 60,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 60.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 60.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 592
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,393 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans SC", "Inter", sans-serif;
+    }
+    .s05-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 22%, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0) 44%),
+        radial-gradient(circle at 78% 78%, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+    }
+    .s05-title-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 0 180px;
+    }
+    .s05-h2 {
+      font-size: 84px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .s05-accent {
+      background: linear-gradient(95deg, #2563eb 0%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .s05-sub {
+      font-size: 32px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .s05-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .s05-bg-window {
+      position: absolute;
+      left: 140px;
+      top: 56px;
+      width: 1640px;
+      height: 920px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 28px 72px rgba(15, 23, 42, 0.10);
+    }
+    .s05-screen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .s05-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(248, 250, 255, 0.70);
+    }
+
+    /* Rebuilt 1.65x Authentic Controlled Write Proposal Card */
+    .s05-card {
+      position: absolute;
+      left: 250px;
+      top: 144px;
+      width: 1420px;
+      background: #ffffff;
+      border-radius: 26px;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 36px 96px rgba(15, 23, 42, 0.14);
+      padding: 36px 42px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .s05-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .s05-card-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .s05-status-badge {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      white-space: nowrap;
+    }
+    .s05-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .s05-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .s05-step-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .s05-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .s05-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 28px;
+    }
+    .s05-key {
+      color: #475569;
+      font-weight: 600;
+    }
+    .s05-val {
+      color: #0f172a;
+      font-weight: 700;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+    }
+    .s05-policy {
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e40af;
+    }
+    .s05-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .s05-etag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #065f46;
+      font-size: 28px;
+      font-weight: 700;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+    }
+    .s05-confirm-btn {
+      padding: 18px 40px;
+      border-radius: 16px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+      white-space: nowrap;
+    }
+
+    /* Audit overlay window */
+    .s05-audit-window {
+      position: absolute;
+      left: 140px;
+      top: 56px;
+      width: 1640px;
+      height: 896px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 32px 84px rgba(15, 23, 42, 0.14);
+    }
+
+    .s05-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 40;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.28));
+    }
+    .s05-bottom-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      margin-left: -490px;
+      width: 980px;
+      height: 66px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+      z-index: 45;
+    }
+    .s05-bottom-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05-write" data-width="1920" data-height="1080">
+    <div class="s05-bg" data-layout-ignore></div>
+
+    <div id="s05-title-card" class="s05-title-card" data-beat="write-title">
+      <div id="s05-h2" class="s05-h2">不仅能查，更能<span class="s05-accent">安全地办</span></div>
+      <div id="s05-sub" class="s05-sub">人工确认 · 乐观锁核验 · 全链路审计</div>
+    </div>
+
+    <div id="s05-stage" class="s05-stage" data-beat="write-proposal">
+      <div id="s05-bg-window" class="s05-bg-window">
+        <img class="s05-screen" src="assets/screens/chat-write-proposal.png" alt="受控写入对话" />
+        <div id="s05-dim" class="s05-dim" data-layout-ignore></div>
+      </div>
+
+      <!-- Pop-out Authentic Proposal Card -->
+      <div id="s05-card" class="s05-card">
+        <div class="s05-card-head">
+          <div class="s05-card-title">提交售后工单处理决策与 VIP 赔付方案（需人工确认）</div>
+          <div id="s05-status-badge" class="s05-status-badge">● 待确认提案</div>
+        </div>
+
+        <div class="s05-stepper">
+          <div id="s05-st1" class="s05-step"><span id="s05-sd1" class="s05-step-dot"></span><span>1. 生成提案</span></div>
+          <div id="s05-st2" class="s05-step"><span id="s05-sd2" class="s05-step-dot"></span><span>2. 人工确认</span></div>
+          <div id="s05-st3" class="s05-step"><span id="s05-sd3" class="s05-step-dot"></span><span>3. 策略审批</span></div>
+          <div id="s05-st4" class="s05-step"><span id="s05-sd4" class="s05-step-dot"></span><span>4. 执行核验</span></div>
+        </div>
+
+        <div class="s05-grid">
+          <div class="s05-field"><span class="s05-key">售后工单号</span><span class="s05-val">AS-20261206-001</span></div>
+          <div class="s05-field"><span class="s05-key">会员等级</span><span class="s05-val">BLACK_GOLD (黑金VIP)</span></div>
+          <div class="s05-field"><span class="s05-key">赔付金额</span><span class="s05-val">¥100 · APPROVED</span></div>
+          <div class="s05-field"><span class="s05-key">并发乐观锁</span><span class="s05-val" id="s05-etag-val">ETag "v1"</span></div>
+        </div>
+
+        <div class="s05-policy">
+          制度依据：POL-CS-2026-02 第 2.1 节 · 黑金 VIP 超 24h SLA 红线赔付规范（已自动校验）
+        </div>
+
+        <div class="s05-actions">
+          <div id="s05-etag-pill" class="s05-etag-pill">✓ HTTP 200 · ETag v1→v2 核验</div>
+          <div id="s05-confirm-btn" class="s05-confirm-btn">确认并写入 OMS</div>
+        </div>
+      </div>
+
+      <!-- Real Business Activity & Audit Trail Screen -->
+      <div id="s05-audit-window" class="s05-audit-window">
+        <img class="s05-screen" src="assets/screens/business-activity-audit.png" alt="业务中心执行审计" />
+      </div>
+
+      <svg id="s05-cursor" class="s05-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+        <path d="M9 6L37 22.5L23.5 25.8L17.8 39L9 6Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+
+      <div id="s05-bottom-pill" class="s05-bottom-pill">
+        <span class="s05-bottom-dot"></span>
+        <span id="s05-bottom-text">关键节点人来拍板 · 25 条业务执行全程留痕</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const badgeEl = document.getElementById("s05-status-badge");
+    const btnEl = document.getElementById("s05-confirm-btn");
+    const etagValEl = document.getElementById("s05-etag-val");
+    const stateObj = { phase: 0 };
+
+    // 1. Title card
+    tl.fromTo("#s05-h2", { opacity: 0, filter: "blur(8px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s05-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.24);
+    tl.fromTo("#s05-title-card", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.28, ease: "power3.in", immediateRender: false }, 2.25);
+
+    // 2. Stage & background screenshot enter, then proposal card pops out
+    tl.fromTo("#s05-stage", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.48);
+    tl.fromTo("#s05-bg-window", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 2.52);
+    tl.fromTo("#s05-dim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 2.85);
+    tl.fromTo("#s05-card", { opacity: 0, scale: 0.88, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.52, ease: "expo.out" }, 2.95);
+    tl.fromTo("#s05-st1", { color: "#94a3b8" }, { color: "#047857", duration: 0.2 }, 3.25);
+    tl.fromTo("#s05-sd1", { backgroundColor: "#cbd5e1" }, { backgroundColor: "#10b981", duration: 0.2 }, 3.25);
+    tl.fromTo("#s05-bottom-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.35);
+
+    // 3. Cursor glides to "确认并写入 OMS" button and clicks at t=5.1s (abs 43.1s)
+    tl.fromTo("#s05-cursor", { x: 1820, y: 920, opacity: 0 }, { x: 1415, y: 708, opacity: 1, duration: 0.72, ease: "power2.inOut" }, 4.28);
+    tl.fromTo("#s05-confirm-btn", { scale: 1 }, { scale: 0.92, duration: 0.12, ease: "power2.out" }, 5.08);
+    tl.fromTo("#s05-confirm-btn", { scale: 0.92, backgroundColor: "#2563eb" }, { scale: 1, backgroundColor: "#047857", duration: 0.24, ease: "back.out(1.4)", immediateRender: false }, 5.2);
+
+    // Deterministic label updates on confirm
+    tl.fromTo(
+      stateObj,
+      { phase: 0 },
+      {
+        phase: 1,
+        duration: 0.05,
+        onUpdate: () => {
+          if (stateObj.phase >= 0.5) {
+            badgeEl.textContent = "✓ 写入成功 · 已核验";
+            badgeEl.style.background = "#ecfdf5";
+            badgeEl.style.color = "#065f46";
+            badgeEl.style.borderColor = "#a7f3d0";
+            btnEl.textContent = "✓ 已写入 RetailFlow OMS";
+            etagValEl.textContent = 'ETag "v1" → "v2"';
+          } else {
+            badgeEl.textContent = "● 待确认提案";
+            badgeEl.style.background = "#fffbeb";
+            badgeEl.style.color = "#92400e";
+            badgeEl.style.borderColor = "#fde68a";
+            btnEl.textContent = "确认并写入 OMS";
+            etagValEl.textContent = 'ETag "v1"';
+          }
+        }
+      },
+      5.2
+    );
+
+    // Light up steps 2 -> 3 -> 4 + ETag readback badge
+    tl.fromTo("#s05-card", { borderColor: "#cbd5e1" }, { borderColor: "#10b981", duration: 0.3, immediateRender: false }, 5.25);
+    tl.fromTo("#s05-st2", { color: "#94a3b8" }, { color: "#047857", duration: 0.2 }, 5.25);
+    tl.fromTo("#s05-sd2", { backgroundColor: "#cbd5e1" }, { backgroundColor: "#10b981", duration: 0.2 }, 5.25);
+    tl.fromTo("#s05-st3", { color: "#94a3b8" }, { color: "#047857", duration: 0.2 }, 5.45);
+    tl.fromTo("#s05-sd3", { backgroundColor: "#cbd5e1" }, { backgroundColor: "#10b981", duration: 0.2 }, 5.45);
+    tl.fromTo("#s05-st4", { color: "#94a3b8" }, { color: "#047857", duration: 0.2 }, 5.65);
+    tl.fromTo("#s05-sd4", { backgroundColor: "#cbd5e1" }, { backgroundColor: "#10b981", duration: 0.2 }, 5.65);
+    tl.fromTo("#s05-etag-pill", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 5.75);
+    tl.fromTo("#s05-cursor", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 6.3);
+
+    // 4. Transition to real Business Activity & Audit Trail screen at 8.2s
+    tl.fromTo("#s05-card", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.92, duration: 0.35, ease: "power3.in", immediateRender: false }, 8.1);
+    tl.fromTo("#s05-audit-window", { opacity: 0, y: 36, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 8.3);
+
+    // Exit
+    tl.fromTo("#s05-stage", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, 10.65);
+
+    window.__timelines["s05-write"] = tl;
+  </script>
+</template>

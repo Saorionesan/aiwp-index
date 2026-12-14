@@ -1,0 +1,198 @@
+---
+import './benchmark.css';
+import { DIFFICULTY_ROWS, DOMAIN_ROWS } from './benchmarkData';
+---
+
+<div class="ia-bm-root ia-bm-section">
+  <!-- Difficulty Breakdown -->
+  <div class="ia-bm-card" style="margin-bottom: 1rem;">
+    <div class="ia-bm-card-header">
+      <div>
+        <div class="ia-bm-card-title">按题目难度分层对比（Relaxed EX 通过率）</div>
+        <div class="ia-bm-card-subtitle">越是需要多表关联与业务口径消歧的中难题，语义层增益越显著，且 Token 同步大幅下降</div>
+      </div>
+      <div class="ia-bm-legend">
+        <span class="ia-bm-legend-item"><span class="ia-bm-swatch" style="background: var(--bm-muted-bar);"></span>Run06 无语义层</span>
+        <span class="ia-bm-legend-item"><span class="ia-bm-swatch" style="background: var(--bm-cyan);"></span>Run09 冷启动 v1</span>
+        <span class="ia-bm-legend-item"><span class="ia-bm-swatch" style="background: var(--bm-violet);"></span>Run10 语义+闭环 v7</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem;" class="ia-bm-diff-grid">
+      {DIFFICULTY_ROWS.map((row) => {
+        const p06 = (row.r06Relaxed / row.total) * 100;
+        const p09 = (row.r09Relaxed / row.total) * 100;
+        const p10 = (row.r10Relaxed / row.total) * 100;
+        const deltaPp = p10 - p06;
+        const isGain = deltaPp > 0;
+        return (
+          <div style="background: var(--bm-chart-bg); border: 1px solid var(--sl-color-hairline-light); border-radius: 12px; padding: 0.9rem 1rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.25rem;">
+              <span style="font-size: 0.9rem; font-weight: 700; color: var(--sl-color-white);">{row.label}</span>
+              <span class={`ia-bm-delta ${isGain ? 'ia-bm-delta--up' : 'ia-bm-delta--violet'}`}>
+                {deltaPp >= 0 ? `+${deltaPp.toFixed(1)} pp` : `${deltaPp.toFixed(1)} pp`}
+              </span>
+            </div>
+            <div style="font-size: 0.74rem; color: var(--sl-color-gray-3); margin-bottom: 0.75rem;">
+              {row.zhLabel} · {row.total} 题
+            </div>
+
+            <div class="ia-bm-bar-list" style="gap: 0.5rem;">
+              <div>
+                <div class="ia-bm-bar-head" style="font-size: 0.73rem;">
+                  <span style="color: var(--sl-color-gray-3); white-space: nowrap;">Run06</span>
+                  <span class="ia-bm-bar-val" style="white-space: nowrap;">{row.r06Relaxed}/{row.total} · {p06.toFixed(0)}%</span>
+                </div>
+                <div class="ia-bm-bar-track">
+                  <div class="ia-bm-bar-fill" style={`width: ${p06}%; background: var(--bm-muted-bar);`} />
+                </div>
+              </div>
+
+              <div>
+                <div class="ia-bm-bar-head" style="font-size: 0.73rem;">
+                  <span style="color: var(--sl-color-gray-2); white-space: nowrap;">Run09</span>
+                  <span class="ia-bm-bar-val" style="white-space: nowrap;">{row.r09Relaxed}/{row.total} · {p09.toFixed(0)}%</span>
+                </div>
+                <div class="ia-bm-bar-track">
+                  <div class="ia-bm-bar-fill" style={`width: ${p09}%; background: var(--bm-cyan);`} />
+                </div>
+              </div>
+
+              <div>
+                <div class="ia-bm-bar-head" style="font-size: 0.73rem;">
+                  <span style="color: var(--sl-color-white); font-weight: 620; white-space: nowrap;">Run10</span>
+                  <span class="ia-bm-bar-val" style="color: var(--bm-emerald-fg); white-space: nowrap;">{row.r10Relaxed}/{row.total} · {p10.toFixed(0)}%</span>
+                </div>
+                <div class="ia-bm-bar-track">
+                  <div class="ia-bm-bar-fill" style={`width: ${p10}%; background: var(--bm-violet);`} />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px solid var(--sl-color-hairline-light); font-size: 0.73rem; color: var(--sl-color-gray-3); display: flex; justify-content: space-between;">
+              <span>Strict: {row.r06Strict}→{row.r09Strict}→<strong style="color: var(--sl-color-white);">{row.r10Strict}</strong></span>
+              <span>Token (vs R09): <strong style={row.tokenDeltaVsR09.startsWith('-') ? 'color: var(--bm-emerald-fg);' : 'color: var(--sl-color-gray-2);'}>{row.tokenDeltaVsR09}</strong></span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- 11-Domain Breakdown -->
+  <div class="ia-bm-card">
+    <div class="ia-bm-card-header">
+      <div>
+        <div class="ia-bm-card-title">11 大跨行业业务域逐域拆解（Run06 → Run09 → Run10）</div>
+        <div class="ia-bm-card-subtitle">覆盖金融信贷、临床检验、能源交易、学区考试、赛事统计、超宽表与多对多桥表等复杂业务场景</div>
+      </div>
+    </div>
+
+    <div class="ia-bm-domain-list">
+      {DOMAIN_ROWS.map((d) => {
+        const p06 = (d.r06Relaxed / d.total) * 100;
+        const p09 = (d.r09Relaxed / d.total) * 100;
+        const p10 = (d.r10Relaxed / d.total) * 100;
+        const tokGood = d.tokenDeltaVsR09.startsWith('-');
+        return (
+          <div class="ia-bm-domain-row">
+            <div class="ia-bm-domain-meta">
+              <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <span class="ia-bm-domain-name">{d.zhName}</span>
+                <code style="font-size: 0.7rem; padding: 0.04rem 0.35rem;">{d.id}</code>
+                {d.highlight && <span class="ia-bm-delta ia-bm-delta--up">{d.highlight}</span>}
+              </div>
+              <div class="ia-bm-domain-nums">
+                <span>Relaxed: {d.r06Relaxed} → {d.r09Relaxed} → <strong style="color: var(--sl-color-white);">{d.r10Relaxed}/{d.total}</strong> ({p10.toFixed(0)}%)</span>
+                <span class="ia-bm-domain-tok" style={tokGood ? 'color: var(--bm-emerald-fg);' : 'color: var(--sl-color-gray-3);'}>
+                  Token {d.tokenDeltaVsR09}
+                </span>
+              </div>
+            </div>
+            <div class="ia-bm-domain-bars" aria-label={`${d.zhName} 三轮通过率对比`}>
+              <div class="ia-bm-mini-track" title={`Run06 无语义: ${d.r06Relaxed}/${d.total}`}>
+                <div class="ia-bm-mini-fill" style={`width: ${p06}%; background: var(--bm-muted-bar);`} />
+              </div>
+              <div class="ia-bm-mini-track" title={`Run09 冷启动: ${d.r09Relaxed}/${d.total}`}>
+                <div class="ia-bm-mini-fill" style={`width: ${p09}%; background: var(--bm-cyan);`} />
+              </div>
+              <div class="ia-bm-mini-track" title={`Run10 v7闭环: ${d.r10Relaxed}/${d.total}`}>
+                <div class="ia-bm-mini-fill" style={`width: ${p10}%; background: var(--bm-violet);`} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 720px) {
+    .ia-bm-diff-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .ia-bm-domain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .ia-bm-domain-row {
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    background: var(--bm-chart-bg);
+    border: 1px solid var(--sl-color-hairline-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .ia-bm-domain-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .ia-bm-domain-name {
+    font-size: 0.84rem;
+    font-weight: 630;
+    color: var(--sl-color-white);
+  }
+
+  .ia-bm-domain-nums {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.76rem;
+    color: var(--sl-color-gray-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ia-bm-domain-tok {
+    font-family: var(--sl-font-mono);
+    font-weight: 620;
+  }
+
+  .ia-bm-domain-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .ia-bm-mini-track {
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--ia-pill-track);
+    overflow: hidden;
+  }
+
+  .ia-bm-mini-fill {
+    height: 100%;
+    border-radius: 9999px;
+  }
+</style>

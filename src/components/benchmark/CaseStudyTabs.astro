@@ -1,0 +1,203 @@
+---
+import './benchmark.css';
+
+interface CaseStudy {
+  id: string;
+  tabLabel: string;
+  badge: string;
+  qid: string;
+  domain: string;
+  difficulty: string;
+  question: string;
+  beforeTitle: string;
+  beforeMeta: string;
+  beforeSql: string;
+  beforeReason: string;
+  afterTitle: string;
+  afterMeta: string;
+  afterSql: string;
+  afterReason: string;
+}
+
+const CASES: CaseStudy[] = [
+  {
+    id: 'q39',
+    tabLabel: 'Q39 · 开箱消歧',
+    badge: '冷启动开箱即用',
+    qid: 'Q39',
+    domain: 'california_schools',
+    difficulty: 'simple',
+    question: 'Fresno 地区在 1980 年 1 月 1 日至 1980 年 12 月 31 日期间开办的学校，平均每所学校有多少人参加考试？',
+    beforeTitle: 'Run06 · 无语义层',
+    beforeMeta: '4 条 SQL · 27.5s · 242k Token',
+    beforeSql: `SELECT AVG(t.NumTstTakr) AS avg_takers
+FROM schools s
+JOIN satscores t ON s.CDSCode = t.cds
+WHERE s.City = 'Fresno'
+  AND s.OpenDate >= '1980-01-01'
+  AND s.OpenDate < '1981-01-01';`,
+    beforeReason: '仅凭物理列名猜测，误将中文“Fresno 地区”映射为 City 城市列（实际应为 County 县区列），导致统计样本缺失、结果错误。',
+    afterTitle: 'Run09 · 语义层冷启动 v1',
+    afterMeta: '1 条 SQL · 17.3s · 141k Token（-41.5%）',
+    afterSql: `SELECT AVG(s.NumTstTakr) AS avg_takers
+FROM schools sch
+JOIN satscores s ON sch.CDSCode = s.cds
+WHERE sch.County = 'Fresno'
+  AND sch.OpenDate
+      BETWEEN '1980-01-01' AND '1980-12-31';`,
+    afterReason: '一键编译自动生成的字段语义与枚举画像区分了 County（所属地区/县）与 City，同时准确标注 OpenDate 为生命周期时间列，1 条 SQL 一次严格命中。',
+  },
+  {
+    id: 'q213',
+    tabLabel: 'Q213 · 桥表寻路',
+    badge: '冷启动开箱即用',
+    qid: 'Q213',
+    domain: 'toxicology',
+    difficulty: 'moderate',
+    question: '原子 TR004_8 和 TR004_20 之间形成的是哪种化学键？',
+    beforeTitle: 'Run06 · 无语义层',
+    beforeMeta: '4 条 SQL · 21.2s',
+    beforeSql: `SELECT DISTINCT bond_type, COUNT(*) AS cnt
+FROM bond
+GROUP BY bond_type;`,
+    beforeReason: '无物理关系指引时，模型未能发现多对多桥表 connected（atom_id / atom_id2 ↔ bond_id），探索陷入死循环，最终仅输出全库键类型分布。',
+    afterTitle: 'Run10 · 语义层寻路',
+    afterMeta: '1 条 SQL · 11.1s · 严格命中',
+    afterSql: `SELECT b.bond_type
+FROM connected c
+JOIN bond b ON c.bond_id = b.bond_id
+WHERE (c.atom_id = 'TR004_8'
+   AND c.atom_id2 = 'TR004_20')
+   OR (c.atom_id = 'TR004_20'
+   AND c.atom_id2 = 'TR004_8');`,
+    afterReason: '语义层编译自动识别桥表 connected 与关联键，首屏检索直接返回推荐 JOIN 路径，Agent 仅发 1 条 SQL、11.1 秒精准命中目标化学键。',
+  },
+  {
+    id: 'q1209',
+    tabLabel: 'Q1209 · DBC 阈值',
+    badge: 'DBC 增量闭环',
+    qid: 'Q1209',
+    domain: 'thrombosis_prediction',
+    difficulty: 'moderate',
+    question: '请按出生日期从早到晚的顺序，列出谷丙转氨酶（ALT）水平高于正常范围的患者的诊断结果。',
+    beforeTitle: 'Run09 · 仅冷启动（无本院规则）',
+    beforeMeta: '3 条 SQL · 37.9s · 229k Token',
+    beforeSql: `SELECT p.Diagnosis
+FROM Patient AS p
+WHERE EXISTS (
+  SELECT 1 FROM Laboratory AS l
+  WHERE l.ID = p.ID AND l.GPT > 40
+)
+ORDER BY p.Birthday ASC, p.ID ASC;`,
+    beforeReason: '表结构中不包含医院内部检验参考阈值；大模型按通用医学常识采用 GPT > 40，与本院数据集定义的异常线（GPT >= 60）不符。',
+    afterTitle: 'Run10 · DBC 增量编译后',
+    afterMeta: '1 条 SQL · 21.2s · 121.5k Token（Token -46.9%）',
+    afterSql: `SELECT p.Diagnosis
+FROM Patient AS p
+WHERE EXISTS (
+  SELECT 1 FROM Laboratory AS l
+  WHERE l.ID = p.ID AND l.GPT >= 60
+)
+ORDER BY p.Birthday ASC;`,
+    afterReason: '管理员在 DBC 录入“本院 GPT 异常阈值为 ≥ 60”，17.6 秒增量编译自动产出术语+指标+样例；对话中 Top 1 召回，1 条 SQL 一次通过。',
+  },
+  {
+    id: 'q137',
+    tabLabel: 'Q137 · 反馈盲码',
+    badge: '在线反馈自进化',
+    qid: 'Q137',
+    domain: 'financial',
+    difficulty: 'moderate',
+    question: '在分行所在地编号为 1 的地区，有多少个账户的合同仍在履行中？',
+    beforeTitle: 'Run09 · 冷启动防幻觉保留原码',
+    beforeMeta: '2 条 SQL · 24.1s · 209k Token',
+    beforeSql: `SELECT COUNT(DISTINCT l.account_id) AS cnt
+FROM loan l
+JOIN account a ON a.account_id = l.account_id
+WHERE a.district_id = 1
+  AND l.status = 'A';`,
+    beforeReason: 'loan.status 仅有单字母盲码 A/B/C/D 且无注释。语义层遵循防幻觉原则不臆造枚举含义，模型在无提示下按习惯猜测了 status = "A"。',
+    afterTitle: 'Run10 · 查询卡一句话纠偏后',
+    afterMeta: '1 条 SQL · 11.2s · 88.5k Token（-57.6%）',
+    afterSql: `SELECT COUNT(DISTINCT l.account_id) AS cnt
+FROM loan l
+JOIN account a ON a.account_id = l.account_id
+WHERE a.district_id = 1
+  AND l.status IN ('C', 'D');`,
+    afterReason: '业务人员在查询卡点击“纠偏”并输入自然语言“履行中合同为 C/D”，系统自动脱敏、AI 提炼草案并实库试跑通过；发布后 1 条 SQL、11.2s 命中。',
+  },
+];
+---
+
+<div class="ia-bm-root ia-bm-section" data-bm-tabs-root="cases">
+  <div class="ia-bm-card">
+    <div class="ia-bm-card-header">
+      <div>
+        <div class="ia-bm-card-title">真实 SQL 前后对比剖析（4 类典型场景）</div>
+        <div class="ia-bm-card-subtitle">均摘自线上真实运行轨迹，完整展示语义层如何在“冷启动”与“业务闭环”两个阶段修正 SQL 逻辑</div>
+      </div>
+    </div>
+
+    <div class="ia-bm-tablist" role="tablist" aria-label="典型 SQL 案例切换">
+      {CASES.map((c, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`case-tab-${c.id}`}
+          class="ia-bm-tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? 0 : -1}
+        >
+          {c.tabLabel}
+        </button>
+      ))}
+    </div>
+
+    {CASES.map((c, idx) => (
+      <div
+        role="tabpanel"
+        aria-labelledby={`case-tab-${c.id}`}
+        class="ia-bm-tabpanel"
+        hidden={idx === 0 ? undefined : 'until-found'}
+        tabindex={idx === 0 ? 0 : undefined}
+      >
+        <div class="ia-bm-tabpanel-inner">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.55rem;">
+            <span class="ia-bm-delta ia-bm-delta--violet">{c.badge}</span>
+            <span class="ia-bm-chip" style="padding: 0.16rem 0.55rem; font-size: 0.72rem;">{c.qid} · {c.domain} · {c.difficulty}</span>
+          </div>
+
+          <div style="padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--bm-chart-bg); border: 1px solid var(--sl-color-hairline-shade); font-size: 0.86rem; color: var(--sl-color-white); font-weight: 560;">
+            用户提问：“{c.question}”
+          </div>
+
+          <div class="ia-bm-case-grid">
+            <div class="ia-bm-sql-box">
+              <div class="ia-bm-sql-head">
+                <span style="color: var(--sl-color-gray-1);">{c.beforeTitle}</span>
+                <span class="ia-bm-badge-fail">未通过</span>
+              </div>
+              <pre class="ia-bm-sql-code">{c.beforeSql}</pre>
+              <div class="ia-bm-sql-foot">
+                <div style="font-family: var(--sl-font-mono); font-size: 0.71rem; color: var(--sl-color-gray-2); margin-bottom: 0.25rem;">{c.beforeMeta}</div>
+                {c.beforeReason}
+              </div>
+            </div>
+
+            <div class="ia-bm-sql-box ia-bm-sql-box--after">
+              <div class="ia-bm-sql-head">
+                <span style="color: var(--sl-color-white);">{c.afterTitle}</span>
+                <span class="ia-bm-badge-pass">Strict 严格命中</span>
+              </div>
+              <pre class="ia-bm-sql-code">{c.afterSql}</pre>
+              <div class="ia-bm-sql-foot">
+                <div style="font-family: var(--sl-font-mono); font-size: 0.71rem; color: var(--bm-emerald-fg); margin-bottom: 0.25rem;">{c.afterMeta}</div>
+                {c.afterReason}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

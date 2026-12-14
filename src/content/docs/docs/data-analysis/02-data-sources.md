@@ -1,8 +1,8 @@
 ---
-title: 受控数据源分析
-description: 了解如何在 /workspace/data-sources 中接入只读关系型数据库与 SQLite 快照，配置可见表、隐藏列、业务上下文，并在对话中通过 Data Agent V2 与语义层完成受控分析。
+title: 数据源接入与对话分析
+description: 了解如何在 /workspace/data-sources 中接入只读关系型数据库与 SQLite 快照，配置可见表、隐藏列、业务上下文，并在对话中通过 Data Agent V2 与语义层完成数据分析。
 sidebar:
-  order: 3
+  order: 2
 ---
 
 数据源（`/workspace/data-sources`）面向运营、财务、销售等结构化数据分析场景，支持接入 PostgreSQL、MySQL、Oracle 以及本地上传的 SQLite 快照文件，并在服务端强制执行只读限制、敏感字段隔离与 V2 执行护栏。
@@ -15,7 +15,7 @@ sidebar:
 - **共享**：管理员或团队共享给当前账号使用的受控企业只读库。
 - **全部**：管理员全局视图，可按连接类型（PG / MySQL / Oracle / SQLite）、状态和所有者筛选连接。
 
-![受控数据源列表视图](../images/workspace/data-sources-list.png)
+![数据源列表视图](../images/workspace/data-sources-list.png)
 
 ## 2. 连接详情与安全护栏
 
@@ -41,7 +41,7 @@ sidebar:
 - **准备元数据**：扫描整个上下文或选定表、视图的表结构，并同步从系统目录采集物理外键与常规索引。状态变为“Agent 元数据 · 就绪”后，Data Agent 即可在对话中读取表结构。
 - **数据库说明（DBC）**：维护版本化 Markdown / TXT 业务口径文档（如净销售额扣除规则、折扣底线公式、财政季度起止日期），既可在对话中直接约束取数口径，也可作为语义层 AI 编译时的指标抽取语料。
 - **字段与关联**：配置可见表范围、隐藏敏感列、基础表列备注与列级关联，后续初始化语义模型时会自动作为种子导入。
-- **进入语义治理**：完成元数据准备后，点击「进入语义治理」可打开独立全屏工作台（`/workspace/data-sources/{data_source_id}/semantic`），维护实体、术语、认证指标、逻辑关联、混合检索与反馈闭环。完整操作见 [Data Agent 语义层治理](/docs/workspace/semantic-layer/)。
+- **进入语义治理**：完成元数据准备后，点击「进入语义治理」可打开独立全屏工作台（`/workspace/data-sources/{data_source_id}/semantic`），维护实体、术语、认证指标、逻辑关联、混合检索与反馈闭环。完整操作见 [Data Agent 语义层治理](/docs/data-analysis/03-semantic-layer/)。
 
 ## 4. 在对话中使用 Data Agent V2 分析
 
@@ -60,6 +60,8 @@ sidebar:
 
 ## 延伸阅读
 
-- [Data Agent 语义层治理：AI 编译、认证指标、混合检索与反馈闭环](/docs/workspace/semantic-layer/)
+- [数据分析快速开始（5 分钟上手全流程）](/docs/data-analysis/01-quickstart/)
+- [Data Agent 语义层治理：AI 编译、认证指标、混合检索与反馈闭环](/docs/data-analysis/03-semantic-layer/)
+- [Data Agent 语义层 SQL 评测报告（开箱即用增益与闭环实测）](/docs/data-analysis/04-sql-benchmark/)
 - [企业私有化部署：pgvector 与语义层配置](/docs/admin-and-deploy/03-private-deployment-and-ops/)
 - [安全护栏与高频故障排查 FAQ](/docs/playbooks/03-troubleshooting-and-faq/)

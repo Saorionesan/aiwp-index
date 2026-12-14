@@ -1,0 +1,281 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans SC", "Inter", sans-serif;
+    }
+    .s07-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0) 44%),
+        radial-gradient(circle at 78% 76%, rgba(109, 40, 217, 0.09) 0%, rgba(109, 40, 217, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8ff 100%);
+    }
+    .s07-title-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 0 180px;
+    }
+    .s07-h2 {
+      font-size: 84px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .s07-accent {
+      background: linear-gradient(95deg, #2563eb 0%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .s07-sub {
+      font-size: 32px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .s07-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .s07-window {
+      position: absolute;
+      left: 140px;
+      top: 52px;
+      width: 1640px;
+      height: 896px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 30px 76px rgba(15, 23, 42, 0.11);
+    }
+    .s07-screen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Spotlight Agent Strip over Agents Center */
+    .s07-agents-dock {
+      position: absolute;
+      left: 240px;
+      bottom: 138px;
+      width: 1440px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      z-index: 20;
+    }
+    .s07-agent-pill {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid rgba(37, 99, 235, 0.28);
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: 0 22px 52px rgba(37, 99, 235, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s07-agent-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .s07-agent-role {
+      font-size: 28px;
+      font-weight: 600;
+      color: #2563eb;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+    }
+
+    /* Org Collaboration Pipeline Bar */
+    .s07-org-overlay {
+      position: absolute;
+      left: 180px;
+      bottom: 132px;
+      width: 1560px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid rgba(37, 99, 235, 0.30);
+      box-shadow: 0 26px 64px rgba(37, 99, 235, 0.16);
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 25;
+    }
+    .s07-org-steps {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .s07-org-chip {
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .s07-org-arrow {
+      font-size: 28px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .s07-org-deliver {
+      padding: 10px 22px;
+      border-radius: 14px;
+      background: linear-gradient(95deg, #2563eb 0%, #6d28d9 100%);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .s07-bottom-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      margin-left: -460px;
+      width: 920px;
+      height: 64px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+      z-index: 30;
+    }
+    .s07-bottom-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6d28d9;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s07-org" data-width="1920" data-height="1080">
+    <div class="s07-bg" data-layout-ignore></div>
+
+    <div id="s07-title-card" class="s07-title-card" data-beat="org-title">
+      <div id="s07-h2" class="s07-h2">从个人助手，到<span class="s07-accent">智能组织</span></div>
+      <div id="s07-sub" class="s07-sub">专属智能体 · 9 大数字岗位 · 多岗协同</div>
+    </div>
+
+    <div id="s07-stage" class="s07-stage" data-beat="org-collaboration">
+      <!-- Beat A: Agents Center -->
+      <div id="s07-win-agents" class="s07-window">
+        <img class="s07-screen" src="assets/screens/agents-center.png" alt="智能体中心" />
+      </div>
+
+      <div id="s07-agents-dock" class="s07-agents-dock">
+        <div id="s07-a1" class="s07-agent-pill">
+          <div class="s07-agent-name">星禾经营分析师</div>
+          <div class="s07-agent-role">经营与毛利分析</div>
+        </div>
+        <div id="s07-a2" class="s07-agent-pill">
+          <div class="s07-agent-name">供应链补货官</div>
+          <div class="s07-agent-role">安全库存与补货</div>
+        </div>
+        <div id="s07-a3" class="s07-agent-pill">
+          <div class="s07-agent-name">VIP售后合规专员</div>
+          <div class="s07-agent-role">SLA 与赔付合规</div>
+        </div>
+      </div>
+
+      <!-- Beat B: Intelligent Org Space /org -->
+      <div id="s07-win-org" class="s07-window">
+        <img class="s07-screen" src="assets/screens/org-tasks.png" alt="智能组织任务工作台" />
+      </div>
+
+      <div id="s07-org-overlay" class="s07-org-overlay">
+        <div class="s07-org-steps">
+          <span class="s07-org-chip">✓ 数据诊断</span>
+          <span class="s07-org-arrow">→</span>
+          <span class="s07-org-chip">✓ 制度复核</span>
+          <span class="s07-org-arrow">→</span>
+          <span class="s07-org-chip">✓ OMS 处置</span>
+        </div>
+        <div class="s07-org-deliver">管理层方案 v2.0 · 67 条审计链</div>
+      </div>
+
+      <div id="s07-bottom-pill" class="s07-bottom-pill">
+        <span class="s07-bottom-dot"></span>
+        <span id="s07-bottom-text">专属业务智能体 · 一键按业务角色开工</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const bottomTextEl = document.getElementById("s07-bottom-text");
+    const captionState = { mode: 0 };
+
+    // 1. Title card
+    tl.fromTo("#s07-h2", { opacity: 0, filter: "blur(8px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s07-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.24);
+    tl.fromTo("#s07-title-card", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.26, ease: "power3.in", immediateRender: false }, 2.15);
+
+    // 2. Beat A: Agents Center
+    tl.fromTo("#s07-stage", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.38);
+    tl.fromTo("#s07-win-agents", { opacity: 0, scale: 0.96, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.42);
+    tl.fromTo("#s07-a1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.2)" }, 2.75);
+    tl.fromTo("#s07-a2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.2)" }, 2.9);
+    tl.fromTo("#s07-a3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.2)" }, 3.05);
+    tl.fromTo("#s07-bottom-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.1);
+
+    // 3. Beat B: Crisp horizontal whip into /org Tasks at 4.75s
+    tl.fromTo("#s07-agents-dock", { opacity: 1, x: 0 }, { opacity: 0, x: -160, duration: 0.32, ease: "power3.in", immediateRender: false }, 4.65);
+    tl.fromTo("#s07-win-agents", { x: 0, opacity: 1 }, { x: -420, opacity: 0, duration: 0.42, ease: "power3.in", immediateRender: false }, 4.7);
+    tl.fromTo("#s07-win-org", { x: 420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "expo.out" }, 4.78);
+    tl.fromTo("#s07-org-overlay", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 5.25);
+    tl.fromTo(
+      captionState,
+      { mode: 0 },
+      {
+        mode: 1,
+        duration: 0.05,
+        onUpdate: () => {
+          bottomTextEl.textContent = captionState.mode >= 0.5
+            ? "3 角色线程并行 · 成果归档并沉淀组织经验"
+            : "专属业务智能体 · 一键按业务角色开工";
+        }
+      },
+      4.78
+    );
+
+    // Exit
+    tl.fromTo("#s07-stage", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.98, duration: 0.28, ease: "power3.in", immediateRender: false }, 7.65);
+
+    window.__timelines["s07-org"] = tl;
+  </script>
+</template>

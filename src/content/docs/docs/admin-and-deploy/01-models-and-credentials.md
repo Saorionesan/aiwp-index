@@ -51,7 +51,7 @@ sidebar:
 
 ### 向量模型（Embedding）与语义混合检索
 
-除对话模型外，标准“按量 API”连接支持纳管**向量模型（Embedding）**，供 [Data Agent 语义层治理](/docs/workspace/semantic-layer/) 构建 `pgvector` 混合检索索引：
+除对话模型外，标准“按量 API”连接支持纳管**向量模型（Embedding）**，供 [Data Agent 语义层治理](/docs/data-analysis/03-semantic-layer/) 构建 `pgvector` 混合检索索引：
 
 - **连接类型限制**：仅标准按量 API 或 OpenAI 兼容网关连接支持向量模型；“个人套餐 / Plan 订阅”连接仅支持对话模型，不可添加向量模型。
 - **实测维度后方可绑定**：可通过自动发现识别向量型号，或手工录入向量模型 ID 并按需指定输出维度。保存后需先执行一次能力验证以记录实测维度，语义层抽屉才会将其列为可绑定模型。若后续调整了服务地址、模型 ID 或输出维度，需重新验证能力并在语义治理页重建向量索引。

@@ -1,0 +1,387 @@
+---
+import './benchmark.css';
+import { RUN_METRICS } from './benchmarkData';
+
+// Chart 1: Accuracy (bars, 0-80%) + Avg Tokens (line, 140k-280k)
+const W = 720;
+const H = 316;
+const padL = 52;
+const padR = 56;
+const padT = 32;
+const padB = 54;
+const plotW = W - padL - padR;
+const plotH = H - padT - padB;
+
+const xCenter = (idx: number) => padL + ((idx + 0.5) * plotW) / RUN_METRICS.length;
+const yAcc = (pct: number) => padT + plotH - (pct / 80) * plotH;
+const yTok = (k: number) => padT + plotH - ((k - 140) / (280 - 140)) * plotH;
+
+const tokPoints = RUN_METRICS.map((r, i) => `${xCenter(i).toFixed(1)},${yTok(r.avgTokensK).toFixed(1)}`).join(' ');
+
+// Chart 2: Latency percentiles (0-260s)
+const yLat = (s: number) => padT + plotH - (s / 260) * plotH;
+const p50Points = RUN_METRICS.map((r, i) => `${xCenter(i).toFixed(1)},${yLat(r.p50Latency).toFixed(1)}`).join(' ');
+const p95Points = RUN_METRICS.map((r, i) => `${xCenter(i).toFixed(1)},${yLat(r.p95Latency).toFixed(1)}`).join(' ');
+const maxPoints = RUN_METRICS.map((r, i) => `${xCenter(i).toFixed(1)},${yLat(r.maxLatency).toFixed(1)}`).join(' ');
+
+// Chart 3: Latency bucket stacked bars (50 questions = 100%)
+const bucketColors = ['#34d399', '#38bdf8', '#7b72ff', '#fbbf24', '#fb7185'];
+const bucketLabels = ['< 20s（极速）', '20–40s（常规）', '40–60s（中等）', '60–100s（较慢）', '≥ 100s（超长尾）'];
+
+// Chart 4: Efficiency metrics (Run07 -> Run10)
+const effRuns = RUN_METRICS.slice(1); // Run07..Run10
+---
+
+<div class="ia-bm-root ia-bm-section" data-bm-tabs-root="evolution">
+  <div class="ia-bm-card">
+    <div class="ia-bm-card-header">
+      <div>
+        <div class="ia-bm-card-title">五轮迭代核心参数演进（Run06 → Run10）</div>
+        <div class="ia-bm-card-subtitle">同一 50 题中文无 Evidence 盲测集、同一 DeepSeek Flash 模型逐轮配对实测</div>
+      </div>
+    </div>
+
+    <div class="ia-bm-tablist" role="tablist" aria-label="核心参数图表切换">
+      <button type="button" role="tab" id="evo-tab-acc" class="ia-bm-tab" aria-selected="true" tabindex="0">准确率 × Token</button>
+      <button type="button" role="tab" id="evo-tab-lat" class="ia-bm-tab" aria-selected="false" tabindex="-1">耗时收敛 (P50/95/Max)</button>
+      <button type="button" role="tab" id="evo-tab-dist" class="ia-bm-tab" aria-selected="false" tabindex="-1">50 题耗时分布</button>
+      <button type="button" role="tab" id="evo-tab-eff" class="ia-bm-tab" aria-selected="false" tabindex="-1">缓存与 SQL 效率</button>
+    </div>
+
+    <!-- Panel 1: Accuracy vs Token Cost -->
+    <div role="tabpanel" aria-labelledby="evo-tab-acc" class="ia-bm-tabpanel" tabindex="0">
+      <div class="ia-bm-tabpanel-inner">
+        <div class="ia-bm-legend" style="margin-bottom: 0.65rem;">
+          <span class="ia-bm-legend-item"><span class="ia-bm-swatch" style="background: var(--bm-cyan);"></span>Strict EX 严格准确率（左轴 %）</span>
+          <span class="ia-bm-legend-item"><span class="ia-bm-swatch" style="background: var(--bm-violet);"></span>Relaxed EX 宽松准确率（左轴 %）</span>
+          <span class="ia-bm-legend-item"><span class="ia-bm-swatch ia-bm-swatch--line" style="background: var(--bm-amber);"></span>题均总 Token（右轴 k）</span>
+        </div>
+
+        <div class="ia-bm-chart-frame">
+          <svg class="ia-bm-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Run06到Run10准确率与题均Token双轴趋势图">
+            {/* Horizontal gridlines */}
+            {[0, 20, 40, 60, 80].map((tick) => {
+              const y = yAcc(tick);
+              const tokTick = 140 + (tick / 80) * 140;
+              return (
+                <g>
+                  <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--bm-grid-line)" stroke-dasharray={tick === 0 ? undefined : '3 3'} />
+                  <text x={padL - 8} y={y + 4} text-anchor="end" fill="var(--sl-color-gray-3)" font-size="11">{tick}%</text>
+                  <text x={W - padR + 8} y={y + 4} text-anchor="start" fill="var(--bm-amber-fg)" font-size="11">{tokTick}k</text>
+                </g>
+              );
+            })}
+
+            {/* Axis titles */}
+            <text x={padL} y={14} fill="var(--sl-color-gray-3)" font-size="10.5">执行准确率 (%)</text>
+            <text x={W - padR} y={14} text-anchor="end" fill="var(--bm-amber-fg)" font-size="10.5">题均 Token (k)</text>
+
+            {/* Grouped Bars */}
+            {RUN_METRICS.map((r, i) => {
+              const cx = xCenter(i);
+              const bw = 26;
+              const gap = 5;
+              const sH = (r.strictPct / 80) * plotH;
+              const rH = (r.relaxedPct / 80) * plotH;
+              const isFinal = i === RUN_METRICS.length - 1;
+              return (
+                <g>
+                  {isFinal && (
+                    <rect
+                      x={cx - bw - gap - 8}
+                      y={padT - 4}
+                      width={(bw + gap) * 2 + 12}
+                      height={plotH + 8}
+                      rx="8"
+                      fill="var(--bm-violet-soft)"
+                      opacity="0.65"
+                    />
+                  )}
+                  <rect
+                    x={cx - bw - gap / 2}
+                    y={yAcc(r.strictPct)}
+                    width={bw}
+                    height={sH}
+                    rx="4"
+                    fill="var(--bm-cyan)"
+                    opacity={isFinal ? '1' : '0.82'}
+                  />
+                  <text x={cx - bw / 2 - gap / 2} y={yAcc(r.strictPct) - 6} text-anchor="middle" fill="var(--sl-color-gray-1)" font-size="10.5" font-weight="600">
+                    {r.strictPct.toFixed(0)}%
+                  </text>
+
+                  <rect
+                    x={cx + gap / 2}
+                    y={yAcc(r.relaxedPct)}
+                    width={bw}
+                    height={rH}
+                    rx="4"
+                    fill="var(--bm-violet)"
+                    opacity={isFinal ? '1' : '0.86'}
+                  />
+                  <text x={cx + bw / 2 + gap / 2} y={yAcc(r.relaxedPct) - 6} text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700">
+                    {r.relaxedPct.toFixed(0)}%
+                  </text>
+
+                  {/* X labels */}
+                  <text x={cx} y={H - 28} text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight={isFinal ? '700' : '600'}>
+                    {r.shortLabel}
+                  </text>
+                  <text x={cx} y={H - 12} text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="10">
+                    {r.stage}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Avg Token Polyline */}
+            <polyline fill="none" stroke="var(--bm-amber)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points={tokPoints} />
+            {RUN_METRICS.map((r, i) => {
+              const cx = xCenter(i);
+              const cy = yTok(r.avgTokensK);
+              // Place Run09 & Run10 token badges cleanly below the dot so they never overlap top-of-bar % labels
+              const placeBelow = i >= 3;
+              const rectY = placeBelow ? cy + 9 : cy - 25;
+              const textY = rectY + 11.5;
+              return (
+                <g>
+                  <circle cx={cx} cy={cy} r="5" fill="var(--bm-chart-bg)" stroke="var(--bm-amber)" stroke-width="2.5" />
+                  <rect x={cx - 24} y={rectY} width="48" height="16" rx="4" fill="var(--ia-surface-card)" stroke="var(--bm-amber)" stroke-width="0.9" opacity="0.98" />
+                  <text x={cx} y={textY} text-anchor="middle" fill="var(--bm-amber-fg)" font-size="10" font-weight="700">
+                    {r.avgTokensK.toFixed(1)}k
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="ia-bm-callout-note">
+          <strong>性价比拐点解读：</strong>Run07 初代语义层虽然提升了准确率，但曾让题均 Token 膨胀至 <strong>259.4k（+40.7%）</strong>。经过紧凑视图、宽表按需补列（<code>describe_auto</code>）与 Batch 2 业务口径沉淀后，Run10 将题均 Token 压回 <strong>188.2k</strong>（与无语义层 Run06 的 184.3k 仅差 +2.1%），在几乎同等推理成本下换回 <strong>Relaxed +12.0pp、Strict +10.0pp</strong> 的净收益。
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Latency Convergence -->
+    <div role="tabpanel" aria-labelledby="evo-tab-lat" class="ia-bm-tabpanel" hidden="until-found">
+      <div class="ia-bm-tabpanel-inner">
+        <div class="ia-bm-legend" style="margin-bottom: 0.65rem;">
+          <span class="ia-bm-legend-item"><span class="ia-bm-swatch ia-bm-swatch--line" style="background: var(--bm-rose);"></span>Max 最大单题耗时（秒）</span>
+          <span class="ia-bm-legend-item"><span class="ia-bm-swatch ia-bm-swatch--line" style="background: var(--bm-violet);"></span>P95 长尾耗时（秒）</span>
+          <span class="ia-bm-legend-item"><span class="ia-bm-swatch ia-bm-swatch--line" style="background: var(--bm-emerald);"></span>P50 中位耗时（秒）</span>
+        </div>
+
+        <div class="ia-bm-chart-frame">
+          <svg class="ia-bm-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Run06到Run10 P50 P95 Max耗时收敛曲线图">
+            {[0, 50, 100, 150, 200, 250].map((tick) => {
+              const y = yLat(tick);
+              return (
+                <g>
+                  <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--bm-grid-line)" stroke-dasharray={tick === 0 ? undefined : '3 3'} />
+                  <text x={padL - 8} y={y + 4} text-anchor="end" fill="var(--sl-color-gray-3)" font-size="11">{tick}s</text>
+                </g>
+              );
+            })}
+
+            {/* Shaded P50-Max band */}
+            <polygon
+              fill="var(--bm-violet-soft)"
+              opacity="0.55"
+              points={`${RUN_METRICS.map((r, i) => `${xCenter(i).toFixed(1)},${yLat(r.maxLatency).toFixed(1)}`).join(' ')} ${[...RUN_METRICS].reverse().map((r, idx) => `${xCenter(RUN_METRICS.length - 1 - idx).toFixed(1)},${yLat(r.p50Latency).toFixed(1)}`).join(' ')}`}
+            />
+
+            <polyline fill="none" stroke="var(--bm-rose)" stroke-width="2.5" stroke-dasharray="5 3" points={maxPoints} />
+            <polyline fill="none" stroke="var(--bm-violet)" stroke-width="2.8" points={p95Points} />
+            <polyline fill="none" stroke="var(--bm-emerald)" stroke-width="2.5" points={p50Points} />
+
+            {RUN_METRICS.map((r, i) => {
+              const cx = xCenter(i);
+              const closeToMax = r.maxLatency - r.p95Latency < 25;
+              const p95LabelY = closeToMax ? yLat(r.p95Latency) + 16 : yLat(r.p95Latency) - 9;
+              return (
+                <g>
+                  <circle cx={cx} cy={yLat(r.maxLatency)} r="4.5" fill="var(--bm-rose)" />
+                  <text x={cx} y={yLat(r.maxLatency) - 9} text-anchor="middle" fill="var(--bm-rose)" font-size="10.5" font-weight="650">{r.maxLatency.toFixed(1)}s</text>
+
+                  <circle cx={cx} cy={yLat(r.p95Latency)} r="4.5" fill="var(--bm-violet)" />
+                  <text x={cx} y={p95LabelY} text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="650">{r.p95Latency.toFixed(1)}s</text>
+
+                  <circle cx={cx} cy={yLat(r.p50Latency)} r="4.5" fill="var(--bm-emerald)" />
+                  <text x={cx} y={yLat(r.p50Latency) + 16} text-anchor="middle" fill="var(--bm-emerald-fg)" font-size="10.5" font-weight="650">{r.p50Latency.toFixed(1)}s</text>
+
+                  <text x={cx} y={H - 28} text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="600">{r.shortLabel}</text>
+                  <text x={cx} y={H - 12} text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="10">{r.stage}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="ia-bm-callout-note">
+          <strong>长尾大幅收束：</strong>无语义层 Run06 与初代语义层 Run07 的最大单题耗时均触及 <strong>240 秒</strong>超时边沿；Run09/Run10 通过多表首屏全可见与按需补列，将最大单题耗时压降至 <strong>79.1 秒（-67.3%）</strong>，P95 压至 <strong>59.9s–68.1s</strong>，业务对话等待体验显著更可控。
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Latency Buckets Distribution -->
+    <div role="tabpanel" aria-labelledby="evo-tab-dist" class="ia-bm-tabpanel" hidden="until-found">
+      <div class="ia-bm-tabpanel-inner">
+        <div class="ia-bm-legend" style="margin-bottom: 0.75rem;">
+          {bucketLabels.map((lbl, idx) => (
+            <span class="ia-bm-legend-item">
+              <span class="ia-bm-swatch" style={`background: ${bucketColors[idx]};`}></span>
+              {lbl}
+            </span>
+          ))}
+        </div>
+
+        <div class="ia-bm-chart-frame" style="padding: 1rem 1.1rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            {RUN_METRICS.map((r) => (
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem; font-size: 0.8rem;">
+                  <span style="font-weight: 620; color: var(--sl-color-white);">
+                    {r.shortLabel} <span style="font-weight: 450; color: var(--sl-color-gray-3);">· {r.stage}</span>
+                  </span>
+                  <span style="font-family: var(--sl-font-mono); font-size: 0.75rem; color: var(--sl-color-gray-2);">
+                    &lt;20s: <strong>{r.latencyBuckets[0]}</strong> 题 · ≥100s: <strong style={r.latencyBuckets[4] === 0 ? 'color: var(--bm-emerald-fg);' : 'color: var(--bm-rose);'}>{r.latencyBuckets[4]}</strong> 题
+                  </span>
+                </div>
+                <div style="display: flex; height: 24px; border-radius: 7px; overflow: hidden; border: 1px solid var(--sl-color-hairline-light);">
+                  {r.latencyBuckets.map((count, bIdx) => {
+                    if (count === 0) return null;
+                    const pct = (count / 50) * 100;
+                    return (
+                      <div
+                        style={`width: ${pct}%; background: ${bucketColors[bIdx]}; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: #0b0c10;`}
+                        title={`${bucketLabels[bIdx]}: ${count} 题 (${pct}%)`}
+                      >
+                        {count >= 3 ? count : ''}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="ia-bm-callout-note">
+          <strong>超长尾完全归零：</strong>Run10 中 <strong>21/50 题（42%）在 20 秒内完成</strong>，39/50 题（78%）在 40 秒内完成，≥100 秒的超长尾从 Run07 的 5 题彻底降至 <strong>0 题</strong>。
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Cache Hit & Execution Efficiency -->
+    <div role="tabpanel" aria-labelledby="evo-tab-eff" class="ia-bm-tabpanel" hidden="until-found">
+      <div class="ia-bm-tabpanel-inner">
+        <div class="ia-bm-two-col">
+          <div class="ia-bm-chart-frame" style="padding: 1rem;">
+            <div style="font-size: 0.84rem; font-weight: 650; color: var(--sl-color-white); margin-bottom: 0.75rem;">
+              总 SQL 派发次数（越低越精准）
+            </div>
+            <div class="ia-bm-bar-list">
+              {RUN_METRICS.map((r, i) => (
+                <div>
+                  <div class="ia-bm-bar-head">
+                    <span class="ia-bm-bar-label">{r.shortLabel} · {r.stage}</span>
+                    <span class="ia-bm-bar-val">
+                      {r.sqlDispatches} 条（题均 {(r.sqlDispatches / 50).toFixed(2)}）
+                    </span>
+                  </div>
+                  <div class="ia-bm-bar-track">
+                    <div
+                      class="ia-bm-bar-fill"
+                      style={`width: ${(r.sqlDispatches / 220) * 100}%; background: ${i === RUN_METRICS.length - 1 ? 'var(--bm-emerald)' : 'var(--bm-violet)'};`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="ia-bm-chart-frame" style="padding: 1rem;">
+            <div style="font-size: 0.84rem; font-weight: 650; color: var(--sl-color-white); margin-bottom: 0.75rem;">
+              净非缓存输入 Token（Run07 → Run10 降 69.3%）
+            </div>
+            <div class="ia-bm-bar-list">
+              {effRuns.map((r, i) => {
+                const uncached = r.uncachedInputTokens ?? 0;
+                return (
+                  <div>
+                    <div class="ia-bm-bar-head">
+                      <span class="ia-bm-bar-label">{r.shortLabel}（缓存读 {r.cacheReadPct}%）</span>
+                      <span class="ia-bm-bar-val">{(uncached / 1000).toFixed(0)}k tok</span>
+                    </div>
+                    <div class="ia-bm-bar-track">
+                      <div
+                        class="ia-bm-bar-fill"
+                        style={`width: ${(uncached / 1_900_000) * 100}%; background: ${i === effRuns.length - 1 ? 'var(--bm-emerald)' : 'var(--bm-cyan)'};`}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style="margin-top: 0.8rem; font-size: 0.76rem; color: var(--sl-color-gray-3); line-height: 1.5;">
+              模型总调用次数同步从 Run08 的 <strong>496 次</strong>降至 Run10 的 <strong>395 次（-20.4%）</strong>，有效避免无效试错循环。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initBenchmarkTabs(root: Element) {
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    const activate = (targetTab: HTMLButtonElement, moveFocus = false) => {
+      tabs.forEach((tab, idx) => {
+        const selected = tab === targetTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = panels[idx];
+        if (panel) {
+          if (selected) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        }
+      });
+      targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (moveFocus) targetTab.focus();
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next !== -1) {
+          e.preventDefault();
+          activate(tabs[next], true);
+        }
+      });
+    });
+
+    // Sync selection when browser Find-in-Page matches inside hidden="until-found" panel
+    panels.forEach((panel, idx) => {
+      panel.addEventListener('beforematch', () => {
+        if (tabs[idx]) activate(tabs[idx], false);
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-bm-tabs-root]').forEach(initBenchmarkTabs);
+</script>

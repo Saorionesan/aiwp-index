@@ -1,0 +1,432 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans SC", "Inter", sans-serif;
+    }
+    .s03-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 45%),
+        radial-gradient(circle at 82% 68%, rgba(109, 40, 217, 0.10) 0%, rgba(109, 40, 217, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8ff 100%);
+    }
+    .s03-title-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 0 180px;
+    }
+    .s03-h2 {
+      font-size: 84px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .s03-accent {
+      background: linear-gradient(95deg, #2563eb 0%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .s03-sub {
+      font-size: 32px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    /* Fusion Pipeline Stage */
+    .s03-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .s03-svg-wires {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .s03-source-card {
+      position: absolute;
+      left: 112px;
+      width: 790px;
+      height: 244px;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 24px;
+    }
+    #s03-src-oms { top: 106px; border-color: rgba(37, 99, 235, 0.32); }
+    #s03-src-db  { top: 382px; border-color: rgba(79, 70, 229, 0.32); }
+    #s03-src-kb  { top: 658px; border-color: rgba(124, 58, 237, 0.32); }
+
+    .s03-thumb-wrap {
+      width: 312px;
+      height: 198px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+      background: #f8fafc;
+    }
+    .s03-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      display: block;
+    }
+    .s03-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .s03-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .s03-kicker-oms { color: #2563eb; }
+    .s03-kicker-db  { color: #4f46e5; }
+    .s03-kicker-kb  { color: #7c3aed; }
+    .s03-card-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.18;
+    }
+    .s03-card-desc {
+      font-size: 28px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.32;
+    }
+    .s03-tags {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .s03-tag {
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .s03-tag-green { background: #ecfdf5; color: #047857; }
+    .s03-tag-blue  { background: #eff6ff; color: #1d4ed8; }
+    .s03-tag-amber { background: #fffbeb; color: #b45309; }
+
+    /* Central IntegerAI Orchestration Hub */
+    .s03-hub {
+      position: absolute;
+      left: 1126px;
+      top: 196px;
+      width: 682px;
+      height: 616px;
+      border-radius: 28px;
+      background: #ffffff;
+      border: 2px solid rgba(37, 99, 235, 0.28);
+      box-shadow: 0 32px 84px rgba(37, 99, 235, 0.14), 0 10px 28px rgba(15, 23, 42, 0.06);
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s03-hub-top {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .s03-hub-logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s03-hub-logo img {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+    .s03-hub-title {
+      font-size: 40px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .s03-hub-sub {
+      font-size: 28px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 6px;
+    }
+    .s03-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .s03-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .s03-check-label {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .s03-check-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .s03-hub-footer {
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    .s03-bottom-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      margin-left: -460px;
+      width: 920px;
+      height: 68px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .s03-bottom-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03-fusion" data-width="1920" data-height="1080">
+    <div class="s03-bg" data-layout-ignore></div>
+
+    <!-- Chapter Title -->
+    <div id="s03-title-card" class="s03-title-card" data-beat="fusion-title">
+      <div id="s03-h2" class="s03-h2">系统 · 数据 · 知识，<span class="s03-accent">三源融合</span></div>
+      <div id="s03-sub" class="s03-sub">接口 · 语义 · 制度，统一授权编排</div>
+    </div>
+
+    <!-- Animated Fusion Architecture Stage -->
+    <div id="s03-stage" class="s03-stage" data-beat="fusion-architecture">
+      <svg class="s03-svg-wires" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+        <defs>
+          <linearGradient id="s03-grad-1" x1="902" y1="228" x2="1126" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2563EB" />
+            <stop offset="100%" stop-color="#6D28D9" />
+          </linearGradient>
+          <linearGradient id="s03-grad-2" x1="902" y1="504" x2="1126" y2="504" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4F46E5" />
+            <stop offset="100%" stop-color="#2563EB" />
+          </linearGradient>
+          <linearGradient id="s03-grad-3" x1="902" y1="780" x2="1126" y2="590" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7C3AED" />
+            <stop offset="100%" stop-color="#2563EB" />
+          </linearGradient>
+        </defs>
+        <!-- Track base lines -->
+        <path d="M902 228 C1014 228, 1014 420, 1126 420" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8" />
+        <path d="M902 504 C1014 504, 1014 504, 1126 504" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8" />
+        <path d="M902 780 C1014 780, 1014 590, 1126 590" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8" />
+        <!-- Animated energy paths -->
+        <path id="s03-wire-1" d="M902 228 C1014 228, 1014 420, 1126 420" stroke="url(#s03-grad-1)" stroke-width="6" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360" />
+        <path id="s03-wire-2" d="M902 504 C1014 504, 1014 504, 1126 504" stroke="url(#s03-grad-2)" stroke-width="6" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" />
+        <path id="s03-wire-3" d="M902 780 C1014 780, 1014 590, 1126 590" stroke="url(#s03-grad-3)" stroke-width="6" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360" />
+      </svg>
+
+      <!-- Source 1: Real Business Systems -->
+      <div id="s03-src-oms" class="s03-source-card">
+        <div class="s03-thumb-wrap">
+          <img class="s03-thumb" src="assets/screens/business-systems-oms.png" alt="RetailFlow OMS" />
+        </div>
+        <div class="s03-meta">
+          <div class="s03-kicker s03-kicker-oms">业务系统中心</div>
+          <div class="s03-card-title">RetailFlow OMS</div>
+          <div class="s03-card-desc">REST · MCP · 11 个 Tool</div>
+        </div>
+      </div>
+
+      <!-- Source 2: Real Data Sources + Semantic Governance -->
+      <div id="s03-src-db" class="s03-source-card">
+        <div class="s03-thumb-wrap">
+          <img class="s03-thumb" src="assets/screens/data-sources-semantic.png" alt="语义治理数据源" />
+        </div>
+        <div class="s03-meta">
+          <div class="s03-kicker s03-kicker-db">多源数据与语义治理</div>
+          <div class="s03-card-title">PostgreSQL · MySQL</div>
+          <div class="s03-card-desc">语义模型 v1 · 列级脱敏</div>
+        </div>
+      </div>
+
+      <!-- Source 3: Real Knowledge Base -->
+      <div id="s03-src-kb" class="s03-source-card">
+        <div class="s03-thumb-wrap">
+          <img class="s03-thumb" src="assets/screens/knowledge-detail.png" alt="企业知识库" />
+        </div>
+        <div class="s03-meta">
+          <div class="s03-kicker s03-kicker-kb">企业知识中心</div>
+          <div class="s03-card-title">星禾智选业务制度库</div>
+          <div class="s03-card-desc">4 份可检索 SOP 与口径</div>
+        </div>
+      </div>
+
+      <!-- Right Hub: IntegerAI Unified Engine -->
+      <div id="s03-hub" class="s03-hub">
+        <div class="s03-hub-top">
+          <div class="s03-hub-logo">
+            <img id="s03-hub-svg" src="assets/brand/integerai.svg" alt="IntegerAI" />
+          </div>
+          <div>
+            <div class="s03-hub-title">IntegerAI 融合引擎</div>
+            <div class="s03-hub-sub">统一身份授权 · 跨源上下文编排</div>
+          </div>
+        </div>
+
+        <div class="s03-checks">
+          <div id="s03-chk-1" class="s03-check-row">
+            <span class="s03-check-label">按人权限与凭据校验</span>
+            <span class="s03-check-badge">✓ 已通过</span>
+          </div>
+          <div id="s03-chk-2" class="s03-check-row">
+            <span class="s03-check-label">数据口径与 SOP 制度对齐</span>
+            <span class="s03-check-badge">✓ 已绑定</span>
+          </div>
+          <div id="s03-chk-3" class="s03-check-row">
+            <span class="s03-check-label">只读查询 / 受控写入分流</span>
+            <span class="s03-check-badge">✓ 策略生效</span>
+          </div>
+        </div>
+
+        <div id="s03-hub-footer" class="s03-hub-footer">
+          <span>3 类源端同步就绪</span>
+          <span>进入全链路分析 →</span>
+        </div>
+      </div>
+
+      <div id="s03-bottom-pill" class="s03-bottom-pill">
+        <span class="s03-bottom-dot"></span>
+        <span>打破系统孤岛 · 一次接入，全工作区按权复用</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // 1. Chapter title enters & holds cleanly (0.0s -> 2.4s)
+    tl.fromTo(
+      "#s03-h2",
+      { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power4.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#s03-sub",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" },
+      0.24
+    );
+    tl.fromTo(
+      "#s03-title-card",
+      { opacity: 1, scale: 1, filter: "blur(0px)" },
+      { opacity: 0, scale: 0.96, filter: "blur(8px)", duration: 0.28, ease: "power3.in", immediateRender: false },
+      2.22
+    );
+
+    // 2. Fusion stage reveals sequentially
+    tl.fromTo("#s03-stage", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.45);
+    tl.fromTo("#s03-hub", { opacity: 0, x: 40, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 2.55);
+
+    // Source 1 + wire 1
+    tl.fromTo("#s03-src-oms", { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: 0.48, ease: "expo.out" }, 2.95);
+    tl.fromTo("#s03-wire-1", { strokeDashoffset: 360 }, { strokeDashoffset: 0, duration: 0.72, ease: "power2.inOut" }, 3.45);
+
+    // Source 2 + wire 2
+    tl.fromTo("#s03-src-db", { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: 0.48, ease: "expo.out" }, 3.95);
+    tl.fromTo("#s03-wire-2", { strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 4.45);
+
+    // Source 3 + wire 3
+    tl.fromTo("#s03-src-kb", { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: 0.48, ease: "expo.out" }, 4.95);
+    tl.fromTo("#s03-wire-3", { strokeDashoffset: 360 }, { strokeDashoffset: 0, duration: 0.72, ease: "power2.inOut" }, 5.45);
+
+    // Hub stepper turns & governance checks light up sequentially
+    tl.fromTo("#s03-hub-svg", { rotation: 0 }, { rotation: 180, duration: 1.5, ease: "power2.inOut" }, 5.9);
+    tl.fromTo("#s03-chk-1", { opacity: 0.25, x: 16, borderColor: "#e2e8f0" }, { opacity: 1, x: 0, borderColor: "#bbf7d0", duration: 0.36, ease: "back.out(1.2)" }, 6.6);
+    tl.fromTo("#s03-chk-2", { opacity: 0.25, x: 16, borderColor: "#e2e8f0" }, { opacity: 1, x: 0, borderColor: "#bbf7d0", duration: 0.36, ease: "back.out(1.2)" }, 7.35);
+    tl.fromTo("#s03-chk-3", { opacity: 0.25, x: 16, borderColor: "#e2e8f0" }, { opacity: 1, x: 0, borderColor: "#bbf7d0", duration: 0.36, ease: "back.out(1.2)" }, 8.1);
+
+    // Bottom anchor pill + active CTA step (no dead stretch)
+    tl.fromTo("#s03-bottom-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 8.6);
+    tl.fromTo("#s03-hub-svg", { rotation: 180 }, { rotation: 360, duration: 1.2, ease: "power2.inOut", immediateRender: false }, 9.8);
+    tl.fromTo("#s03-hub-footer", { opacity: 0.6, x: -8 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 10.1);
+
+    // Clean exit
+    tl.fromTo(
+      "#s03-stage",
+      { opacity: 1, scale: 1 },
+      { opacity: 0, scale: 1.03, duration: 0.32, ease: "power3.in", immediateRender: false },
+      12.1
+    );
+
+    window.__timelines["s03-fusion"] = tl;
+  </script>
+</template>

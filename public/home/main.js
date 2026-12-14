@@ -17,6 +17,9 @@
     'aria.closeDocs': 'Close documentation guide',
     'aria.docsTracks': 'Documentation tracks',
     'aria.heroApp': 'IntegerAI Middle-Platform Panorama UI preview',
+    'aria.promoVideo': 'IntegerAI Enterprise AI Business Platform promotional video',
+    'aria.promoPlay': 'Play IntegerAI promotional film',
+    'aria.promoChapters': 'Promotional film chapter navigation',
 
     'brand.sub': 'Intelligent Work Platform',
     'demo.tag': 'UI Preview · Demo Data',
@@ -89,7 +92,20 @@
     'hero.title': 'Connect Enterprise Systems, Knowledge &amp; Data into a Governed AI Business Platform.',
     'hero.lead': 'IntegerAI (AIWP) unifies business system connections, Enterprise Knowledge Center, controlled data analytics, hard-gate execution governance, and intelligent organization orchestration—empowering teams and digital roles to query, analyze, collaborate, and execute confirmed changes within strict permission boundaries.',
     'hero.cta1': 'Explore Live Demos',
+    'hero.ctaFilm': 'Watch Film · 01:14',
     'hero.cta2': 'View Architecture',
+    'film.title': 'Watch the 74s Film: Systems, Data & Knowledge Fused in One Workbench.',
+    'film.lead': 'Captured from our live deployed workspace: mount business systems, databases, and policy KBs in one prompt, deliver interactive war-room dashboards, enforce human-approved writes, and orchestrate /org teams.',
+    'film.badge': 'IntegerAI · Official Film',
+    'film.meta': '01:14 · 1080P · Live Workspace Capture',
+    'film.soundNote': 'Includes calm BGM & subtle UI audio',
+    'film.playTitle': 'Play Product Film',
+    'film.playSub': '01:14 · 3-Source Fusion End-to-End Walkthrough',
+    'film.ch0': 'One-Line Launch',
+    'film.ch1': '3-Source Fusion',
+    'film.ch2': 'War-Room Delivery',
+    'film.ch3': 'Approved Writes',
+    'film.ch4': 'Schedules & /org',
     'hero.console': 'Platform Panorama Console',
     'hero.pillar.0': 'Systems · 4 Published',
     'hero.pillar.1': 'Knowledge · Citations',
@@ -2676,6 +2692,119 @@
     );
 
     $$('[data-autoplay-section]').forEach((el) => observer.observe(el));
+  }
+
+  /* ========================================================================
+     10.5. Promo Film Theater Controller (Lazy-Load Fallback + Chapter Sync)
+     ======================================================================== */
+  const promoStage = $('#promo-video-stage');
+  const promoVideo = $('#promo-video-player');
+  const promoCover = $('#promo-video-cover');
+  const heroWatchFilmBtn = $('#hero-watch-film-btn');
+  const promoChapterBtns = $$('[data-video-seek]');
+
+  if (promoVideo && promoStage) {
+    // Progressive lazy-load fallback for browsers without native HTMLMediaElement.prototype.loading
+    const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+    let mediaHydrated = supportsLazyMedia;
+
+    const hydratePromoVideo = () => {
+      if (mediaHydrated) return;
+      mediaHydrated = true;
+      if (promoVideo.dataset.poster) {
+        promoVideo.poster = promoVideo.dataset.poster;
+        delete promoVideo.dataset.poster;
+      }
+      promoVideo.preload = 'metadata';
+      promoVideo.load();
+    };
+
+    if (!supportsLazyMedia && 'IntersectionObserver' in window) {
+      if (promoVideo.hasAttribute('poster')) {
+        promoVideo.dataset.poster = promoVideo.getAttribute('poster');
+        promoVideo.removeAttribute('poster');
+      }
+      const mediaObserver = new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            hydratePromoVideo();
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: '240px 0px' }
+      );
+      mediaObserver.observe(promoVideo);
+    }
+
+    const startPromoPlayback = (seekToSeconds = null) => {
+      hydratePromoVideo();
+      const applySeekAndPlay = () => {
+        if (typeof seekToSeconds === 'number') {
+          try {
+            promoVideo.currentTime = seekToSeconds;
+          } catch {
+            /* Seek will retry once metadata loads */
+          }
+        }
+        const playPromise = promoVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      };
+
+      if (typeof seekToSeconds === 'number' && promoVideo.readyState < 1) {
+        promoVideo.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+        promoVideo.preload = 'auto';
+        promoVideo.load();
+      } else {
+        applySeekAndPlay();
+      }
+    };
+
+    promoCover?.addEventListener('click', () => startPromoPlayback());
+
+    heroWatchFilmBtn?.addEventListener('click', (event) => {
+      const target = $('#promo-film');
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      startPromoPlayback();
+    });
+
+    const chapterMarks = promoChapterBtns.map((btn) => ({
+      btn,
+      time: Number(btn.getAttribute('data-video-seek')) || 0
+    }));
+
+    const syncActiveChapter = (currentTime) => {
+      let activeIdx = 0;
+      for (let i = 0; i < chapterMarks.length; i += 1) {
+        if (currentTime >= chapterMarks[i].time - 0.25) activeIdx = i;
+      }
+      chapterMarks.forEach((item, idx) => {
+        item.btn.classList.toggle('is-active', idx === activeIdx);
+      });
+    };
+
+    promoChapterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = Number(btn.getAttribute('data-video-seek')) || 0;
+        syncActiveChapter(sec);
+        startPromoPlayback(sec);
+      });
+    });
+
+    promoVideo.addEventListener('play', () => {
+      promoStage.classList.add('is-playing');
+    });
+    promoVideo.addEventListener('ended', () => {
+      promoStage.classList.remove('is-playing');
+      syncActiveChapter(0);
+    });
+    promoVideo.addEventListener('timeupdate', () => {
+      syncActiveChapter(promoVideo.currentTime);
+    });
   }
 
   /* Apply initial persisted language (zh or en) cleanly after all modules register */

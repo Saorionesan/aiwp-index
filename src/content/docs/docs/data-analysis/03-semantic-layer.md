@@ -2,10 +2,12 @@
 title: Data Agent 语义层治理
 description: 在 /workspace/data-sources/{data_source_id}/semantic 维护版本化业务语义模型，完成 AI 编译与智能画像、认证指标校验、pgvector 混合检索及在线反馈自进化闭环。
 sidebar:
-  order: 4
+  order: 3
 ---
 
 业务库往往存在缩写字段、隐含口径、缺少物理外键或一表多角色关联等问题。只靠物理表结构写 SQL，模型很容易猜错过滤条件或触发跨表扇出。Data Agent 语义层（`/workspace/data-sources/{data_source_id}/semantic`）为 PostgreSQL、MySQL、SQLite 和 Oracle 数据源提供一套版本化的业务语义模型，让 Agent 在对话中按授权范围精准检索业务实体、指标口径、推荐 JOIN 路径和标准 SQL 样例。
+
+> **实测效果数据**：在 BIRD 50 题中文无提示（No-Evidence）盲测中，一键冷启动编译即可将严格 SQL 准确率提升 **+10.0 个百分点**（42% → 52%）、P95 耗时降低 **36.1%**；叠加 DBC 增量编译与在线反馈闭环后，宽松准确率进一步升至 **66.0%（+12.0 pp）**，且题均 Token 回到与无语义层同等水平、实现四项零故障。查看完整多维图表与真实 SQL 对比 → **[Data Agent 语义层 SQL 评测报告](/docs/data-analysis/04-sql-benchmark/)**。
 
 ## 1. 权限分工与初始化
 
@@ -19,7 +21,7 @@ sidebar:
 
 ### 初始化步骤
 
-1. 先在 [受控数据源分析](/docs/workspace/03-data-sources/) 中打开目标连接的「Data Agent 上下文设置」，完成表结构元数据扫描并确认可见表与隐藏列策略。
+1. 先在 [数据源接入与对话分析](/docs/data-analysis/02-data-sources/) 中打开目标连接的「Data Agent 上下文设置」，完成表结构元数据扫描并确认可见表与隐藏列策略。
 2. 点击抽屉中的「进入语义治理」进入全屏工作台，首次使用点击「初始化语义模型」。
 3. 初始化会自动导入该上下文已有的表列备注以及带完整列绑定的逻辑关联作为种子，不会丢弃前期标注（缺少列绑定的历史表级关系会跳过并给出提示，可在「逻辑关联」页签补充关联列）。
 
@@ -125,7 +127,7 @@ sidebar:
 当数据源已初始化语义模型且反馈功能开启时，用户在对话的查询结果卡片上可直接提交反馈：
 
 - **成功查询卡**：点击「沉淀到语义层」，可选择「推荐为优质样例或指标」或切换为「提交纠偏 SQL」修改原语句。
-- **失败 / 被拒 / 超时查询卡**：点击「提交 SQL 纠偏」，基于原语句提交只读修正 SQL。
+- **失败 / 被拒 / 超时查询卡**：点击「提交 SQL 纠偏」，基于原语句提交只读修正 SQL，或直接提交自然语言口径纠偏。
 - **隐私自动脱敏与可见性隔离**：填写业务问题摘要（1–500 字）和建议目标类型（SQL 样例 / 业务指标 / 派生属性）后提交。服务端先经 AST 脱敏，自动剥离注释并屏蔽疑似隐私列与隐私值（手机号、邮箱、身份证、银行卡、UUID）、超长文本、10 位以上长数字 ID、超长 `IN` 列表及具体日期时间戳，同时保留常规业务口径常量（如 `'cancelled'`、`channel = 'B2B'`、`amount > 100`）。普通员工可在「我的提交记录」追踪本人投稿进度，且不同员工之间的投稿文本完全隔离。
 
 ### 6.2 路径 B：历史 SQL 聚类挖掘
@@ -145,7 +147,9 @@ sidebar:
 
 ## 延伸阅读
 
-- [受控数据源分析：接入、V2 对话与安全护栏](/docs/workspace/03-data-sources/)
+- [数据分析快速开始（5 分钟上手全流程）](/docs/data-analysis/01-quickstart/)
+- [Data Agent 语义层 SQL 评测报告（50 题中文盲测与多维图表）](/docs/data-analysis/04-sql-benchmark/)
+- [数据源接入与对话分析：接入、V2 对话与安全护栏](/docs/data-analysis/02-data-sources/)
 - [模型供应商接入与向量模型验证](/docs/admin-and-deploy/01-models-and-credentials/)
 - [企业私有化部署：pgvector 与语义层配置](/docs/admin-and-deploy/03-private-deployment-and-ops/)
 - [安全护栏与高频故障排查 FAQ](/docs/playbooks/03-troubleshooting-and-faq/)

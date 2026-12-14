@@ -1,0 +1,3078 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 27,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s01-thesis\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s01-thesis",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s01-intro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.52s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s02-window-wrap\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-window-wrap",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s02-dim\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-dim",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s02-composer\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-composer",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s02-bottom-pill\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-bottom-pill",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "5 tl.fromTo() calls target \"#s02-cursor\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-cursor",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s02-pulse\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-pulse",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s02-send-btn\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-send-btn",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s02-prompt.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 7.65s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s03-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s03-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s03-fusion.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.08s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s04-warroom.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.02s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-shot-brief\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-shot-brief",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s04-warroom.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-panel-2\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-panel-2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s04-warroom.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-panel-1\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-panel-1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s04-warroom.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.25s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s05-write.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.02s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-audit-window\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-audit-window",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s05-write.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-etag-pill\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-etag-pill",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s05-write.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s05-cursor\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-cursor",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s05-write.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s05-card\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s05-write.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.55s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-confirm-btn\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-confirm-btn",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s05-write.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 5.08s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s06-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s06-schedule.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.82s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s06-toast\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-toast",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s06-schedule.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-stage\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s07-org.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.78s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-win-org\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-win-org",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s07-org.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-org-overlay\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-org-overlay",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s07-org.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-win-agents\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-win-agents",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s07-org.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.84s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s08-endcard\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s08-endcard",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s08-finale.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s08-wall-wrap\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s08-wall-wrap",
+        "dataAttributes": {},
+        "sourceFile": "/Users/integer/PythonProjects/autonomous-ai-work-platform/promo-video/integerai-promo/compositions/s08-finale.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 37,
+        "selector": "#s04-shot-warroom",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 30.37,
+          "top": 31.67,
+          "right": 1333.63,
+          "bottom": 928.33,
+          "width": 1303.26,
+          "height": 896.66
+        },
+        "containerSelector": "#s04-window",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 72,
+          "right": 1316,
+          "bottom": 912,
+          "width": 1220,
+          "height": 840
+        },
+        "overflow": {
+          "left": 65.63,
+          "right": 17.63,
+          "top": 40.33,
+          "bottom": 16.33
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 30.37,
+          "y": 31.67,
+          "width": 1303.26,
+          "height": 896.66
+        },
+        "firstSeen": 37,
+        "lastSeen": 37,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37
+        ]
+      }
+    ],
+    "duration": 74,
+    "samples": [
+      4.111,
+      12.333,
+      20.556,
+      28.778,
+      37,
+      45.222,
+      53.444,
+      61.667,
+      69.889,
+      73.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.58:1; WCAG AA requires 4.5:1.",
+        "text": "¥118,800",
+        "fg": "rgb(5,150,105)",
+        "bg": "rgb(236,253,245)",
+        "ratio": 3.58,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(4,131,92)",
+        "large": false,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 1697.5625,
+          "y": 556,
+          "width": 87.4375,
+          "height": 29
+        },
+        "time": 37,
+        "times": [
+          37
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.58:1; WCAG AA requires 4.5:1.",
+        "text": "ETag v2 核验",
+        "fg": "rgb(5,150,105)",
+        "bg": "rgb(236,253,245)",
+        "ratio": 3.58,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(4,131,92)",
+        "large": false,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 1666.84375,
+          "y": 856,
+          "width": 118.15625,
+          "height": 29
+        },
+        "time": 37,
+        "times": [
+          37
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      4.111,
+      20.556,
+      37,
+      53.444,
+      69.889
+    ],
+    "checked": 57,
+    "passed": 55
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 21,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"跨源查数 · 制度对齐 · 受控写入 · 智能组织协同\" (14 words) is on screen 2.40 s (±0.01 s), under its 3.53 s floor: hold it about 0.5 s + 0.3 s a word (4.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "跨源查数 · 制度对齐 · 受控写入 · 智能组织协同",
+        "selector": "#s01-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-intro.html",
+        "bbox": {
+          "x": 608.53,
+          "y": 644.69,
+          "width": 702.9199999999998,
+          "height": 44
+        },
+        "time": 3.039,
+        "words": 14,
+        "seconds": 2.398,
+        "floorSeconds": 3.525,
+        "measured": [
+          {
+            "time": 2.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3,
+            "opacity": 0.23,
+            "heightPx": 44
+          },
+          {
+            "time": 3.125,
+            "opacity": 0.85,
+            "heightPx": 44
+          },
+          {
+            "time": 3.25,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 3.375,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 3.5,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 5.375,
+            "opacity": 0.8,
+            "heightPx": 44
+          },
+          {
+            "time": 5.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"系统待命 · 三源已就绪\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "系统待命 · 三源已就绪",
+        "selector": "div.s02-status-pill > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-prompt.html",
+        "bbox": {
+          "x": 1359.57,
+          "y": 309.85,
+          "width": 245.59,
+          "height": 34.26
+        },
+        "time": 7,
+        "times": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "fontPx": 23.5,
+        "floorPx": 28,
+        "seconds": 7.375,
+        "elements": [
+          {
+            "selector": "div.s02-status-pill > span:nth-of-type(2)",
+            "text": "系统待命 · 三源已就绪",
+            "fontPx": 23.5,
+            "time": 7,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#s02-chip-oms > span:nth-of-type(2)",
+            "text": "RetailFlow OMS",
+            "fontPx": 24.48,
+            "time": 7,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#s02-chip-db > span:nth-of-type(2)",
+            "text": "PostgreSQL · MySQL",
+            "fontPx": 24.48,
+            "time": 7,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#s02-chip-kb > span:nth-of-type(2)",
+            "text": "星禾智选制度库",
+            "fontPx": 24.48,
+            "time": 7,
+            "seconds": 7.375
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"系统 · 数据 · 知识，三源实时融合\" (8 words) is on screen 1.96 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "系统 · 数据 · 知识，三源实时融合",
+        "selector": "#s03-h2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-fusion.html",
+        "bbox": {
+          "x": 311.64,
+          "y": 447.3,
+          "width": 1296.7200000000003,
+          "height": 120.99999999999994
+        },
+        "time": 14.641,
+        "words": 8,
+        "seconds": 1.961,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 14.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.625,
+            "opacity": 0.26,
+            "heightPx": 121
+          },
+          {
+            "time": 14.75,
+            "opacity": 0.95,
+            "heightPx": 121
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 15,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 15.125,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 16.125,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 16.25,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 16.375,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 16.5,
+            "opacity": 0.92,
+            "heightPx": 121
+          },
+          {
+            "time": 16.625,
+            "opacity": 0.36,
+            "heightPx": 118
+          },
+          {
+            "time": 16.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"业务接口 · 语义数据 · 制度规范，统一授权编排\" (10 words) is on screen 1.77 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "业务接口 · 语义数据 · 制度规范，统一授权编排",
+        "selector": "#s03-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-fusion.html",
+        "bbox": {
+          "x": 609.59,
+          "y": 576.02,
+          "width": 700.82,
+          "height": 46
+        },
+        "time": 14.836,
+        "words": 10,
+        "seconds": 1.766,
+        "floorSeconds": 2.625,
+        "measured": [
+          {
+            "time": 14.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.875,
+            "opacity": 0.83,
+            "heightPx": 46
+          },
+          {
+            "time": 15,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 15.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 15.25,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 16.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 16.25,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 16.375,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 16.5,
+            "opacity": 0.92,
+            "heightPx": 46
+          },
+          {
+            "time": 16.625,
+            "opacity": 0.36,
+            "heightPx": 45
+          },
+          {
+            "time": 16.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 19 text elements stay under it for 0.5 s or more, the smallest \"READ 直连\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "READ 直连",
+        "selector": "span.s03-tag.s03-tag-blue",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-fusion.html",
+        "bbox": {
+          "x": 462.51,
+          "y": 298.3,
+          "width": 97.59,
+          "height": 29
+        },
+        "time": 17.125,
+        "times": [
+          16.875,
+          16.875,
+          16.875,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          18.125,
+          18.125,
+          18.125,
+          18.125,
+          19.125,
+          19.125,
+          19.125,
+          19.125,
+          20.875,
+          21.625,
+          22.25,
+          22.875
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 9.875,
+        "elements": [
+          {
+            "selector": "span.s03-tag.s03-tag-blue",
+            "text": "READ 直连",
+            "fontPx": 20,
+            "time": 17.125,
+            "seconds": 9.875
+          },
+          {
+            "selector": "span.s03-tag.s03-tag-amber",
+            "text": "WRITE 需确认",
+            "fontPx": 20,
+            "time": 17.125,
+            "seconds": 9.875
+          },
+          {
+            "selector": "#s03-src-db > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "已发布 v1",
+            "fontPx": 20,
+            "time": 18.125,
+            "seconds": 8.875
+          },
+          {
+            "selector": "#s03-src-db > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "字段脱敏",
+            "fontPx": 20,
+            "time": 18.125,
+            "seconds": 8.875
+          },
+          {
+            "selector": "#s03-src-kb > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "4 份可检索",
+            "fontPx": 20,
+            "time": 19.125,
+            "seconds": 7.875
+          },
+          {
+            "selector": "#s03-src-kb > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "条款溯源",
+            "fontPx": 20,
+            "time": 19.125,
+            "seconds": 7.875
+          },
+          {
+            "selector": "div.s03-kicker.s03-kicker-oms",
+            "text": "业务系统中心",
+            "fontPx": 22,
+            "time": 17.125,
+            "seconds": 9.875
+          },
+          {
+            "selector": "div.s03-kicker.s03-kicker-db",
+            "text": "多源数据与语义治理",
+            "fontPx": 22,
+            "time": 18.125,
+            "seconds": 8.875
+          },
+          {
+            "selector": "div.s03-kicker.s03-kicker-kb",
+            "text": "企业知识中心",
+            "fontPx": 22,
+            "time": 19.125,
+            "seconds": 7.875
+          },
+          {
+            "selector": "#s03-chk-1 > span:nth-of-type(2)",
+            "text": "✓ 已通过",
+            "fontPx": 22,
+            "time": 20.875,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#s03-chk-2 > span:nth-of-type(2)",
+            "text": "✓ 已绑定",
+            "fontPx": 22,
+            "time": 21.625,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#s03-chk-3 > span:nth-of-type(2)",
+            "text": "✓ 策略生效",
+            "fontPx": 22,
+            "time": 22.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#s03-src-oms > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "REST · OpenAPI · 远程 MCP 11 个已发布业务 Tool",
+            "fontPx": 24,
+            "time": 17.125,
+            "seconds": 9.875
+          },
+          {
+            "selector": "#s03-src-db > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "语义模型 v1 · 业务术语对齐 敏感列级对 Agent 隐藏",
+            "fontPx": 24,
+            "time": 18.125,
+            "seconds": 8.875
+          },
+          {
+            "selector": "#s03-src-kb > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "补货熔断 SOP · VIP 赔付规范 KPI 净毛利口径手册",
+            "fontPx": 24,
+            "time": 19.125,
+            "seconds": 7.875
+          },
+          {
+            "selector": "div.s03-hub-sub",
+            "text": "统一身份授权 · 跨源上下文编排",
+            "fontPx": 24.88,
+            "time": 16.875,
+            "seconds": 10.125
+          },
+          {
+            "selector": "div.s03-hub-footer > span:nth-of-type(1)",
+            "text": "3 类源端同步就绪",
+            "fontPx": 24.88,
+            "time": 16.875,
+            "seconds": 10.125
+          },
+          {
+            "selector": "div.s03-hub-footer > span:nth-of-type(2)",
+            "text": "进入全链路分析 →",
+            "fontPx": 24.88,
+            "time": 16.875,
+            "seconds": 10.125
+          },
+          {
+            "selector": "#s03-bottom-pill > span:nth-of-type(2)",
+            "text": "打破系统孤岛 · 业务接口、数据库与制度知识库一次接入，全工作区复用",
+            "fontPx": 27,
+            "time": 22.875,
+            "seconds": 4.125
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"打破系统孤岛 · 业务接口、数据库与制度知识库一次接入，全工作区复用\" (19 words) is on screen 4.13 s (±0.01 s), under its 4.65 s floor: hold it about 0.5 s + 0.3 s a word (6.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "打破系统孤岛 · 业务接口、数据库与制度知识库一次接入，全工作区复用",
+        "selector": "#s03-bottom-pill > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-fusion.html",
+        "bbox": {
+          "x": 533.89,
+          "y": 985.88,
+          "width": 876.2200000000001,
+          "height": 39.000000000000114
+        },
+        "time": 22.773,
+        "words": 19,
+        "seconds": 4.133,
+        "floorSeconds": 4.65,
+        "measured": [
+          {
+            "time": 22.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.75,
+            "opacity": 0.28,
+            "heightPx": 39
+          },
+          {
+            "time": 22.875,
+            "opacity": 0.87,
+            "heightPx": 39
+          },
+          {
+            "time": 23,
+            "opacity": 0.99,
+            "heightPx": 39
+          },
+          {
+            "time": 23.125,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 23.25,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 26.5,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 26.625,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 26.75,
+            "opacity": 0.97,
+            "heightPx": 39
+          },
+          {
+            "time": 26.875,
+            "opacity": 0.52,
+            "heightPx": 40
+          },
+          {
+            "time": 27,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.50 s (23.13–26.63 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 23.125,
+        "seconds": 3.5,
+        "floorSeconds": 3,
+        "until": 26.625
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"跨源取数分析，决策大屏一键交付\" (11 words) is on screen 1.90 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "跨源取数分析，决策大屏一键交付",
+        "selector": "#s04-h2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 345.73,
+          "y": 447.3,
+          "width": 1228.52,
+          "height": 120.99999999999994
+        },
+        "time": 27.141,
+        "words": 11,
+        "seconds": 1.898,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 26.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.125,
+            "opacity": 0.26,
+            "heightPx": 121
+          },
+          {
+            "time": 27.25,
+            "opacity": 0.95,
+            "heightPx": 121
+          },
+          {
+            "time": 27.375,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 27.5,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 27.625,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 28.625,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 28.75,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 28.875,
+            "opacity": 0.99,
+            "heightPx": 121
+          },
+          {
+            "time": 29,
+            "opacity": 0.62,
+            "heightPx": 121
+          },
+          {
+            "time": 29.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"交互式 HTML 作战室 · CSV 明细导出 · 数据口径与来源全程可追溯\" (15 words) is on screen 1.73 s (±0.01 s), under its 3.75 s floor: hold it about 0.5 s + 0.3 s a word (5.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "交互式 HTML 作战室 · CSV 明细导出 · 数据口径与来源全程可追溯",
+        "selector": "#s04-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 477.91,
+          "y": 575.69,
+          "width": 964.1799999999998,
+          "height": 46
+        },
+        "time": 27.305,
+        "words": 15,
+        "seconds": 1.734,
+        "floorSeconds": 3.75,
+        "measured": [
+          {
+            "time": 27,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.375,
+            "opacity": 0.86,
+            "heightPx": 46
+          },
+          {
+            "time": 27.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 27.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 27.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 28.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 28.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 28.875,
+            "opacity": 0.99,
+            "heightPx": 46
+          },
+          {
+            "time": 29,
+            "opacity": 0.62,
+            "heightPx": 46
+          },
+          {
+            "time": 29.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 19 text elements stay under it for 0.5 s or more, the smallest \"DOI 1.47 天\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "DOI 1.47 天",
+        "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-warroom.html",
+        "bbox": {
+          "x": 1690.73,
+          "y": 404,
+          "width": 105.84,
+          "height": 29
+        },
+        "time": 34.375,
+        "times": [
+          29.375,
+          29.75,
+          29.75,
+          29.875,
+          29.875,
+          30.125,
+          30.125,
+          30.25,
+          30.25,
+          30.375,
+          34.375,
+          34.375,
+          34.375,
+          34.375,
+          34.375,
+          34.375,
+          34.375,
+          34.375,
+          34.375
+        ],
+        "fontPx": 19.82,
+        "floorPx": 28,
+        "seconds": 3.625,
+        "elements": [
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "DOI 1.47 天",
+            "fontPx": 19.82,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "¥118,800",
+            "fontPx": 19.82,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "触发限流熔断",
+            "fontPx": 19.82,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "ETag v2 核验",
+            "fontPx": 19.82,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-k1 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "净额率 88.8%",
+            "fontPx": 20,
+            "time": 29.75,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#s04-k2 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "口径已对齐",
+            "fontPx": 20,
+            "time": 29.875,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s04-k3 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "低于红线 3.8pp",
+            "fontPx": 20,
+            "time": 30.125,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#s04-k4 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "LTV ¥12,931",
+            "fontPx": 20,
+            "time": 30.25,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "全链路闭环简报",
+            "fontPx": 20.81,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-1 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "交互式 HTML 成果",
+            "fontPx": 21,
+            "time": 29.375,
+            "seconds": 5
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "P0 断货红线 SKU",
+            "fontPx": 21.8,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "已落库紧急补货单",
+            "fontPx": 21.8,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1)",
+            "text": "抖音渠道异常退货率",
+            "fontPx": 21.8,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-panel-2 > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "OMS 风控限流落库",
+            "fontPx": 21.8,
+            "time": 34.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s04-k1 > div:nth-of-type(1)",
+            "text": "Q4 净成交额（全渠道）",
+            "fontPx": 22,
+            "time": 29.75,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#s04-k2 > div:nth-of-type(1)",
+            "text": "综合经营净毛利率",
+            "fontPx": 22,
+            "time": 29.875,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s04-k3 > div:nth-of-type(1)",
+            "text": "综合退款率",
+            "fontPx": 22,
+            "time": 30.125,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#s04-k4 > div:nth-of-type(1)",
+            "text": "黑金 VIP 90 天复购",
+            "fontPx": 22,
+            "time": 30.25,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#s04-bottom-pill > span:nth-of-type(2)",
+            "text": "每个数字均附数据来源、查询窗口与制度依据 · 工作区实时预览与下载",
+            "fontPx": 26.75,
+            "time": 30.375,
+            "seconds": 7.625
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"不仅能查，更能安全地办\" (7 words) is on screen 1.90 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "不仅能查，更能安全地办",
+        "selector": "#s05-h2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-write.html",
+        "bbox": {
+          "x": 509.53,
+          "y": 447.3,
+          "width": 900.9199999999998,
+          "height": 120.99999999999994
+        },
+        "time": 38.141,
+        "words": 7,
+        "seconds": 1.898,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 37.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.125,
+            "opacity": 0.26,
+            "heightPx": 121
+          },
+          {
+            "time": 38.25,
+            "opacity": 0.95,
+            "heightPx": 121
+          },
+          {
+            "time": 38.375,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 39.875,
+            "opacity": 0.99,
+            "heightPx": 121
+          },
+          {
+            "time": 40,
+            "opacity": 0.62,
+            "heightPx": 121
+          },
+          {
+            "time": 40.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"受控业务写入 · 人工拍板确认 · 乐观锁核验 · 全链路审计留痕\" (17 words) is on screen 1.70 s (±0.01 s), under its 4.20 s floor: hold it about 0.5 s + 0.3 s a word (5.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "受控业务写入 · 人工拍板确认 · 乐观锁核验 · 全链路审计留痕",
+        "selector": "#s05-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-write.html",
+        "bbox": {
+          "x": 506.39,
+          "y": 576.02,
+          "width": 907.2200000000001,
+          "height": 46
+        },
+        "time": 38.336,
+        "words": 17,
+        "seconds": 1.703,
+        "floorSeconds": 4.2,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 0.83,
+            "heightPx": 46
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 39.875,
+            "opacity": 0.99,
+            "heightPx": 46
+          },
+          {
+            "time": 40,
+            "opacity": 0.62,
+            "heightPx": 46
+          },
+          {
+            "time": 40.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 16 text elements stay under it for 0.5 s or more, the smallest \"● 待确认提案\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "● 待确认提案",
+        "selector": "#s05-status-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-write.html",
+        "bbox": {
+          "x": 1448.66,
+          "y": 197.72,
+          "width": 147.97,
+          "height": 34.65
+        },
+        "time": 40.75,
+        "times": [
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          40.75,
+          41.125,
+          44
+        ],
+        "fontPx": 23.76,
+        "floorPx": 28,
+        "seconds": 5.5,
+        "elements": [
+          {
+            "selector": "#s05-status-badge",
+            "text": "● 待确认提案",
+            "fontPx": 23.76,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s05-st1 > span:nth-of-type(2)",
+            "text": "1. 生成提案",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s05-st2 > span:nth-of-type(2)",
+            "text": "2. 人工确认",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s05-st3 > span:nth-of-type(2)",
+            "text": "3. 策略审批",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s05-st4 > span:nth-of-type(2)",
+            "text": "4. 执行核验",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "售后工单号",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "AS-20261206-001",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "会员等级",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "BLACK_GOLD (黑金VIP)",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "赔付金额",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "¥100 · APPROVED",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-grid > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "并发乐观锁",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s05-etag-val",
+            "text": "ETag \"v1\"",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s05-policy",
+            "text": "制度依据：POL-CS-2026-02 第 2.1 节 · 黑金 VIP 超 24h SLA 红线赔付规范（已自动校验）",
+            "fontPx": 24.75,
+            "time": 40.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s05-etag-pill",
+            "text": "✓ HTTP 200 · ETag \"v1\" → \"v2\" 读回核验通过",
+            "fontPx": 24.79,
+            "time": 44,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#s05-bottom-text",
+            "text": "关键节点人来拍板 · 提案、确认、回执与 25 条执行记录全链路可审计",
+            "fontPx": 27,
+            "time": 41.125,
+            "seconds": 7.875
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✓ HTTP 200 · ETag \"v1\" → \"v2\" 读回核验通过\" (9 words) is on screen 2.30 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "✓ HTTP 200 · ETag \"v1\" → \"v2\" 读回核验通过",
+        "selector": "#s05-etag-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-write.html",
+        "bbox": {
+          "x": 315.9,
+          "y": 672,
+          "width": 607.06,
+          "height": 34
+        },
+        "time": 43.906,
+        "words": 9,
+        "seconds": 2.297,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 43.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.875,
+            "opacity": 0.25,
+            "heightPx": 34
+          },
+          {
+            "time": 44,
+            "opacity": 0.93,
+            "heightPx": 34
+          },
+          {
+            "time": 44.125,
+            "opacity": 0.99,
+            "heightPx": 34
+          },
+          {
+            "time": 44.25,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 44.375,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 45.75,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 45.875,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 46,
+            "opacity": 0.99,
+            "heightPx": 34
+          },
+          {
+            "time": 46.125,
+            "opacity": 0.89,
+            "heightPx": 34
+          },
+          {
+            "time": 46.25,
+            "opacity": 0.18,
+            "heightPx": 32
+          },
+          {
+            "time": 46.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"定时巡检，每日晨报自动送达\" (9 words) is on screen 1.70 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "定时巡检，每日晨报自动送达",
+        "selector": "#s06-h2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-schedule.html",
+        "bbox": {
+          "x": 427.64,
+          "y": 447.3,
+          "width": 1064.7200000000003,
+          "height": 120.99999999999994
+        },
+        "time": 49.141,
+        "words": 9,
+        "seconds": 1.695,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 48.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.125,
+            "opacity": 0.26,
+            "heightPx": 121
+          },
+          {
+            "time": 49.25,
+            "opacity": 0.95,
+            "heightPx": 121
+          },
+          {
+            "time": 49.375,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 49.5,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 49.625,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 50.375,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 50.5,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 50.625,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 50.75,
+            "opacity": 0.93,
+            "heightPx": 121
+          },
+          {
+            "time": 50.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51.125,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"固定报告模板 · 按个人授权只读取数 · 7×24 稳定交付\" (13 words) is on screen 1.53 s (±0.01 s), under its 3.30 s floor: hold it about 0.5 s + 0.3 s a word (4.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "固定报告模板 · 按个人授权只读取数 · 7×24 稳定交付",
+        "selector": "#s06-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-schedule.html",
+        "bbox": {
+          "x": 562.61,
+          "y": 575.41,
+          "width": 794.7700000000001,
+          "height": 46
+        },
+        "time": 49.305,
+        "words": 13,
+        "seconds": 1.531,
+        "floorSeconds": 3.3,
+        "measured": [
+          {
+            "time": 49,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 49.375,
+            "opacity": 0.89,
+            "heightPx": 46
+          },
+          {
+            "time": 49.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 49.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 49.75,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 50.375,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 50.5,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 50.625,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 50.75,
+            "opacity": 0.93,
+            "heightPx": 46
+          },
+          {
+            "time": 50.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51.125,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"09:00:02 · 已按本人权限取数并生成 HTML 报告\" (13 words) is on screen 3.27 s (±0.01 s), under its 3.30 s floor: hold it about 0.5 s + 0.3 s a word (4.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "09:00:02 · 已按本人权限取数并生成 HTML 报告",
+        "selector": "div.s06-toast-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-schedule.html",
+        "bbox": {
+          "x": 1190.68,
+          "y": 252.98,
+          "width": 496.54999999999995,
+          "height": 33.890000000000015
+        },
+        "time": 54.141,
+        "words": 13,
+        "seconds": 3.266,
+        "floorSeconds": 3.3,
+        "measured": [
+          {
+            "time": 53.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 54,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 54.125,
+            "opacity": 0.39,
+            "heightPx": 33
+          },
+          {
+            "time": 54.25,
+            "opacity": 0.95,
+            "heightPx": 34
+          },
+          {
+            "time": 54.375,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 54.5,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 54.625,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 57,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 57.125,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 57.25,
+            "opacity": 0.99,
+            "heightPx": 34
+          },
+          {
+            "time": 57.375,
+            "opacity": 0.64,
+            "heightPx": 34
+          },
+          {
+            "time": 57.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"09:00:02 · 已按本人权限取数并生成 HTML 报告\" at 23 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "09:00:02 · 已按本人权限取数并生成 HTML 报告",
+        "selector": "div.s06-toast-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-schedule.html",
+        "bbox": {
+          "x": 1190.68,
+          "y": 252.98,
+          "width": 496.55,
+          "height": 33.89
+        },
+        "time": 54.25,
+        "times": [
+          51,
+          51.5,
+          54.25
+        ],
+        "fontPx": 22.93,
+        "floorPx": 28,
+        "seconds": 3.25,
+        "elements": [
+          {
+            "selector": "div.s06-toast-sub",
+            "text": "09:00:02 · 已按本人权限取数并生成 HTML 报告",
+            "fontPx": 22.93,
+            "time": 54.25,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#s06-run-status",
+            "text": "09:00 巡检待命",
+            "fontPx": 24,
+            "time": 51,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#s06-bottom-pill > span:nth-of-type(2)",
+            "text": "固定模板每日自动巡检 · 权限实时复核 · 异常预警与历史报告随时回看",
+            "fontPx": 27,
+            "time": 51.5,
+            "seconds": 6
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"从个人助手，到智能组织协同\" (7 words) is on screen 1.66 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "从个人助手，到智能组织协同",
+        "selector": "#s07-h2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-org.html",
+        "bbox": {
+          "x": 427.64,
+          "y": 447.3,
+          "width": 1064.7200000000003,
+          "height": 120.99999999999994
+        },
+        "time": 57.641,
+        "words": 7,
+        "seconds": 1.664,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 57.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.625,
+            "opacity": 0.26,
+            "heightPx": 121
+          },
+          {
+            "time": 57.75,
+            "opacity": 0.95,
+            "heightPx": 121
+          },
+          {
+            "time": 57.875,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 58,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 58.125,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 58.875,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 59,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 59.125,
+            "opacity": 1,
+            "heightPx": 121
+          },
+          {
+            "time": 59.25,
+            "opacity": 0.75,
+            "heightPx": 121
+          },
+          {
+            "time": 59.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 59.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 59.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"专属业务智能体 · 9 个已发布数字岗位 · 多角色并行交付\" (14 words) is on screen 1.50 s (±0.01 s), under its 3.53 s floor: hold it about 0.5 s + 0.3 s a word (4.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "专属业务智能体 · 9 个已发布数字岗位 · 多角色并行交付",
+        "selector": "#s07-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-org.html",
+        "bbox": {
+          "x": 548.86,
+          "y": 575.41,
+          "width": 822.2700000000001,
+          "height": 46
+        },
+        "time": 57.805,
+        "words": 14,
+        "seconds": 1.5,
+        "floorSeconds": 3.525,
+        "measured": [
+          {
+            "time": 57.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.875,
+            "opacity": 0.89,
+            "heightPx": 46
+          },
+          {
+            "time": 58,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 58.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 58.25,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 58.875,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 59,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 59.125,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 59.25,
+            "opacity": 0.75,
+            "heightPx": 46
+          },
+          {
+            "time": 59.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 59.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 59.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 8 text elements stay under it for 0.5 s or more, the smallest \"@retail-analyst\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "@retail-analyst",
+        "selector": "#s07-a1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-org.html",
+        "bbox": {
+          "x": 267,
+          "y": 892.84,
+          "width": 198,
+          "height": 29
+        },
+        "time": 59.875,
+        "times": [
+          59.875,
+          60,
+          60.25,
+          60.25,
+          62.75,
+          62.75,
+          62.75,
+          62.75
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.5,
+        "elements": [
+          {
+            "selector": "#s07-a1 > div:nth-of-type(2)",
+            "text": "@retail-analyst",
+            "fontPx": 22,
+            "time": 59.875,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#s07-a2 > div:nth-of-type(2)",
+            "text": "@supply-chain-planner",
+            "fontPx": 22,
+            "time": 60,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#s07-a3 > div:nth-of-type(2)",
+            "text": "@vip-after-sales-specialist",
+            "fontPx": 22,
+            "time": 60.25,
+            "seconds": 2.125
+          },
+          {
+            "selector": "div.s07-org-steps > span:nth-of-type(1)",
+            "text": "✓ 数据诊断分级",
+            "fontPx": 24.82,
+            "time": 62.75,
+            "seconds": 2.75
+          },
+          {
+            "selector": "div.s07-org-steps > span:nth-of-type(3)",
+            "text": "✓ 制度审批复核",
+            "fontPx": 24.82,
+            "time": 62.75,
+            "seconds": 2.75
+          },
+          {
+            "selector": "div.s07-org-steps > span:nth-of-type(5)",
+            "text": "✓ OMS 处置回执",
+            "fontPx": 24.82,
+            "time": 62.75,
+            "seconds": 2.75
+          },
+          {
+            "selector": "div.s07-org-deliver",
+            "text": "管理层评审版 v2.0 · 67 条审计链",
+            "fontPx": 24.82,
+            "time": 62.75,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#s07-bottom-pill > span:nth-of-type(2)",
+            "text": "3 独立角色线程并行推进 · 成果归档留痕并可一键提炼为组织经验",
+            "fontPx": 26.81,
+            "time": 60.25,
+            "seconds": 5.25
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 592
+  },
+  "audio": {
+    "ok": false,
+    "errorCount": 23,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-01-logo",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.35,
+        "timeRange": [
+          0.35,
+          1
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-02-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 2.5,
+        "timeRange": [
+          2.5,
+          3.1
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-03-workspace",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 5.55,
+        "timeRange": [
+          5.55,
+          6.1499999999999995
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/click.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-04-pill",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 8.15,
+        "timeRange": [
+          8.15,
+          8.55
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/typing.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-05-type",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 9.2,
+        "timeRange": [
+          9.2,
+          10.7
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/click.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-06-send",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 13.2,
+        "timeRange": [
+          13.2,
+          13.6
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-07-fusion-in",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 14.55,
+        "timeRange": [
+          14.55,
+          15.15
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-08-src1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 17.1,
+        "timeRange": [
+          17.1,
+          17.75
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-09-src2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 18.1,
+        "timeRange": [
+          18.1,
+          18.75
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-10-src3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 19.1,
+        "timeRange": [
+          19.1,
+          19.75
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/chime.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-11-engine",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 22.8,
+        "timeRange": [
+          22.8,
+          25
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-12-warroom",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 27.05,
+        "timeRange": [
+          27.05,
+          27.650000000000002
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-13-kpi",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 30.6,
+        "timeRange": [
+          30.6,
+          31.25
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-14-brief",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 34.5,
+        "timeRange": [
+          34.5,
+          35.1
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-15-write-in",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 38.05,
+        "timeRange": [
+          38.05,
+          38.65
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/click.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-16-approve",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 43.1,
+        "timeRange": [
+          43.1,
+          43.5
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/chime.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-17-verified",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 43.75,
+        "timeRange": [
+          43.75,
+          45.95
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-18-sched-in",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 49.05,
+        "timeRange": [
+          49.05,
+          49.65
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/chime.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-19-toast",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 54.1,
+        "timeRange": [
+          54.1,
+          56.1
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-20-org-in",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 57.55,
+        "timeRange": [
+          57.55,
+          58.15
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-21-org-whip",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 62.2,
+        "timeRange": [
+          62.2,
+          62.800000000000004
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-22-finale-rise",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 65.6,
+        "timeRange": [
+          65.6,
+          66.25
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/chime.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-23-end-chime",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 70.1,
+        "timeRange": [
+          70.1,
+          72.6
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

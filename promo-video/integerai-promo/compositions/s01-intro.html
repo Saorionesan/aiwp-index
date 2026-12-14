@@ -1,0 +1,179 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans SC", "Inter", sans-serif;
+    }
+    .s01-stage {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(37, 99, 235, 0.11) 0%, rgba(37, 99, 235, 0) 44%),
+        radial-gradient(circle at 78% 72%, rgba(109, 40, 217, 0.11) 0%, rgba(109, 40, 217, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+    }
+    .s01-lockup {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+    }
+    .s01-mark-box {
+      width: 128px;
+      height: 128px;
+      border-radius: 34px;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 56px rgba(37, 99, 235, 0.18), 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+    .s01-mark-svg {
+      width: 88px;
+      height: 88px;
+      display: block;
+    }
+    .s01-word-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s01-brand {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #0f172a;
+    }
+    .s01-sub {
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #475569;
+    }
+    .s01-thesis {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 180px;
+      text-align: center;
+    }
+    .s01-h1-line {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+    }
+    .s01-accent {
+      background: linear-gradient(95deg, var(--accentStart, #2563eb) 0%, var(--accentEnd, #6d28d9) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .s01-thesis-kicker {
+      font-size: 30px;
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      margin-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01-intro" data-width="1920" data-height="1080">
+    <div class="s01-stage" data-layout-ignore></div>
+
+    <div id="s01-lockup" class="s01-lockup" data-beat="brand-lockup">
+      <div id="s01-mark-box" class="s01-mark-box">
+        <img class="s01-mark-svg" src="assets/brand/integerai.svg" alt="IntegerAI" />
+      </div>
+      <div id="s01-word-group" class="s01-word-group">
+        <div class="s01-brand" data-var-text="brandName">IntegerAI</div>
+        <div class="s01-sub" data-var-text="brandSubtitle">企业级 AI 业务中台</div>
+      </div>
+    </div>
+
+    <div id="s01-thesis" class="s01-thesis" data-beat="opening-thesis">
+      <div id="s01-line1" class="s01-h1-line" data-var-text="heroLine1">把业务系统、数据与知识</div>
+      <div id="s01-line2" class="s01-h1-line s01-accent" data-var-text="heroLine2">融合成一个 AI 工作台</div>
+      <div id="s01-kicker" class="s01-thesis-kicker">跨源查数 · 制度对齐 · 受控写入</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 is immediately populated and crisp (never empty thumbnail)
+    tl.fromTo(
+      "#s01-mark-box",
+      { scale: 0.88, opacity: 0.92, rotation: -18 },
+      { scale: 1, opacity: 1, rotation: 0, duration: 0.65, ease: "expo.out" },
+      0
+    );
+    tl.fromTo(
+      "#s01-word-group",
+      { opacity: 0.25, x: 24, filter: "blur(6px)" },
+      { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" },
+      0.12
+    );
+
+    // Hold brand cleanly until 2.25s, then blur-swap out
+    tl.fromTo(
+      "#s01-lockup",
+      { opacity: 1, scale: 1, filter: "blur(0px)" },
+      { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.32, ease: "power3.in" },
+      2.25
+    );
+
+    // Opening thesis lands cleanly and holds dead still
+    tl.fromTo(
+      "#s01-thesis",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.05 },
+      2.52
+    );
+    tl.fromTo(
+      "#s01-line1",
+      { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, ease: "power4.out" },
+      2.55
+    );
+    tl.fromTo(
+      "#s01-line2",
+      { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.38, ease: "power4.out" },
+      2.72
+    );
+    tl.fromTo(
+      "#s01-kicker",
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
+      2.98
+    );
+
+    // Clean exit into workspace scene
+    tl.fromTo(
+      "#s01-thesis",
+      { opacity: 1, scale: 1, filter: "blur(0px)" },
+      { opacity: 0, scale: 1.04, filter: "blur(8px)", duration: 0.28, ease: "power3.in", immediateRender: false },
+      5.18
+    );
+
+    window.__timelines["s01-intro"] = tl;
+  </script>
+</template>
