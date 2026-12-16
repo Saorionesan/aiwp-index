@@ -1,0 +1,128 @@
+---
+import type { StudyBookTree } from '../../lib/study';
+
+interface Props {
+  books: StudyBookTree[];
+  activeBookId?: string;
+  currentPath: string;
+}
+
+const { books, activeBookId, currentPath } = Astro.props;
+const currentBook = activeBookId ? books.find((b) => b.meta.id === activeBookId) : undefined;
+const isHub = !activeBookId;
+const currentSections = currentBook
+  ? currentBook.sections.map((section) => ({
+      ...section,
+      defaultOpen:
+        section.items.some((item) => item.href === currentPath) ||
+        section.key === '_root' ||
+        currentBook.sections.length <= 2,
+    }))
+  : [];
+---
+
+<nav aria-label="学习文档导航">
+  <a
+    href="/study/"
+    class="study-sb-home-link"
+    aria-current={isHub ? 'page' : undefined}
+  >
+    <span>学习中心总览</span>
+    <span class="study-sb-count">{books.reduce((acc, b) => acc + b.docCount, 0)}</span>
+  </a>
+
+  <div class="study-sb-book-switch" aria-label="切换学习分册">
+    {books.map((book) => (
+      <a
+        href={book.entryHref}
+        class:list={['study-sb-book-pill', { 'is-active': book.meta.id === activeBookId }]}
+        title={book.meta.title}
+      >
+        <span class="study-sb-book-pill-name">{book.meta.shortTitle}</span>
+        <span class="study-sb-book-pill-meta">{book.docCount} 篇</span>
+      </a>
+    ))}
+  </div>
+
+  {currentBook ? (
+    <div>
+      {currentSections.map((section) => (
+        <details class="study-sb-group" open={section.defaultOpen}>
+          <summary>
+            <svg
+              class="study-sb-caret"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+            <span>{section.label}</span>
+            <span class="study-sb-count">{section.items.length}</span>
+          </summary>
+          <ul class="study-sb-list">
+            {section.items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="study-sb-link"
+                  aria-current={item.href === currentPath ? 'page' : undefined}
+                  title={item.title}
+                >
+                  {item.shortTitle}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  ) : (
+    <div>
+      {books.map((book) => (
+        <details class="study-sb-group" open={book.meta.id === 'aiwp-interview'}>
+          <summary>
+            <svg
+              class="study-sb-caret"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+            <span>{book.meta.shortTitle}</span>
+            <span class="study-sb-count">{book.docCount}</span>
+          </summary>
+          <ul class="study-sb-list">
+            {book.flatDocs.slice(0, 10).map((item) => (
+              <li>
+                <a href={item.href} class="study-sb-link" title={item.title}>
+                  {item.shortTitle}
+                </a>
+              </li>
+            ))}
+            {book.flatDocs.length > 10 && (
+              <li>
+                <a href={book.entryHref} class="study-sb-link">
+                  查看本册全部 {book.flatDocs.length} 篇 →
+                </a>
+              </li>
+            )}
+          </ul>
+        </details>
+      ))}
+    </div>
+  )}
+</nav>

@@ -1,14 +1,23 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
+import { remarkStudyTransform, rehypeStudyEnhance } from './src/lib/remark-study-transform.mjs';
 
 export default defineConfig({
   site: 'https://integer-ai.top',
   base: '/',
   trailingSlash: 'ignore',
+  markdown: {
+    remarkPlugins: [remarkStudyTransform],
+    rehypePlugins: [rehypeStudyEnhance],
+  },
   integrations: [
+    sitemap({
+      filter: (page) => !new URL(page).pathname.startsWith('/study'),
+    }),
     starlight({
       title: 'IntegerAI 文档中心',
-      description: 'IntegerAI（AIWP）企业级 AI 业务中台使用文档、管理员手册与私有化部署指南',
+      description: 'IntegerAI（AIWP）企业级 AI 业务平台使用文档、管理员手册与私有化部署指南',
       defaultLocale: 'root',
       locales: {
         root: {

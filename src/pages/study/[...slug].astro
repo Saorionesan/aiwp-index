@@ -1,0 +1,153 @@
+---
+import { render } from 'astro:content';
+import StudyLayout from '../../layouts/StudyLayout.astro';
+import {
+  getBookNeighbors,
+  getStudyIndex,
+  type StudyBookTree,
+  type StudyDocItem,
+} from '../../lib/study';
+import { getSectionMeta } from '../../lib/study-config';
+
+type RouteProps =
+  | { kind: 'book'; book: StudyBookTree }
+  | { kind: 'doc'; book: StudyBookTree; doc: StudyDocItem };
+
+export async function getStaticPaths() {
+  const index = await getStudyIndex();
+  const paths: Array<{ params: { slug: string }; props: RouteProps }> = [];
+
+  for (const book of index.books) {
+    paths.push({
+      params: { slug: book.meta.id },
+      props: { kind: 'book', book },
+    });
+
+    for (const doc of book.flatDocs) {
+      paths.push({
+        params: { slug: doc.id },
+        props: { kind: 'doc', book, doc },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const index = await getStudyIndex();
+const routeProps = Astro.props as RouteProps;
+
+if (routeProps.kind === 'book') {
+  // Handled cleanly below in template
+}
+
+const isDoc = routeProps.kind === 'doc';
+const book = routeProps.book;
+const doc = isDoc ? routeProps.doc : null;
+const rendered = doc ? await render(doc.entry) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? [];
+const neighbors = doc ? getBookNeighbors(book, doc.id) : { prev: null, next: null };
+const sectionLabel = doc ? getSectionMeta(doc.sectionKey).label : '';
+const currentPath = doc ? doc.href : `/study/${encodeURIComponent(book.meta.id)}/`;
+---
+
+<StudyLayout
+  title={doc ? `${doc.title} · ${book.meta.shortTitle}` : book.meta.title}
+  description={doc ? doc.summary : book.meta.description}
+  books={index.books}
+  activeBookId={book.meta.id}
+  currentPath={currentPath}
+  headings={headings}
+  isHub={!isDoc}
+>
+  {isDoc && doc && Content ? (
+    <>
+      <nav class="study-breadcrumbs" aria-label="面包屑导航">
+        <a href="/study/">学习中心</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/study/${encodeURIComponent(book.meta.id)}/`}>{book.meta.shortTitle}</a>
+        {doc.sectionKey !== '_root' && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span>{sectionLabel}</span>
+          </>
+        )}
+      </nav>
+
+      <header class="study-article-header">
+        <h1>{doc.title}</h1>
+        <div class="study-article-meta">
+          <span class="study-meta-chip is-accent">{book.meta.shortTitle}</span>
+          <span class="study-meta-chip">约 {doc.readingMinutes} 分钟阅读</span>
+          <span class="study-meta-chip">{doc.wordCount.toLocaleString('zh-CN')} 字/词</span>
+          {doc.mermaidCount > 0 && (
+            <span class="study-meta-chip">{doc.mermaidCount} 张架构图</span>
+          )}
+        </div>
+      </header>
+
+      <article class="study-prose">
+        <Content />
+      </article>
+
+      {(neighbors.prev || neighbors.next) && (
+        <nav class="study-pager" aria-label="上下篇导航">
+          {neighbors.prev && (
+            <a class="study-pager-link" href={neighbors.prev.href}>
+              <span class="study-pager-dir">← 上一篇</span>
+              <span class="study-pager-title">{neighbors.prev.title}</span>
+            </a>
+          )}
+          {neighbors.next && (
+            <a class="study-pager-link is-next" href={neighbors.next.href}>
+              <span class="study-pager-dir">下一篇 →</span>
+              <span class="study-pager-title">{neighbors.next.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </>
+  ) : (
+    <>
+      <nav class="study-breadcrumbs" aria-label="面包屑导航">
+        <a href="/study/">学习中心</a>
+        <span aria-hidden="true">/</span>
+        <span>{book.meta.shortTitle}</span>
+      </nav>
+
+      <section class="study-hub-hero">
+        <span class="study-hub-kicker">{book.meta.badge}</span>
+        <h1>{book.meta.title}</h1>
+        <p>{book.meta.description}</p>
+        <div class="study-hub-stats">
+          <span class="study-meta-chip is-accent">{book.docCount} 篇文档</span>
+          <span class="study-meta-chip">预计总阅读 {book.totalMinutes} 分钟</span>
+          <a class="study-meta-chip" href={book.entryHref} style="text-decoration:none;">
+            从主文档开始阅读 →
+          </a>
+        </div>
+      </section>
+
+      <div class="study-hub-sections" style="padding: 0;">
+        {book.sections.map((section) => (
+          <div class="study-hub-book-block" style="padding: 1rem 1.2rem;">
+            <div class="study-hub-section">
+              <h3>{section.label}（{section.items.length}）</h3>
+              <ul>
+                {section.items.map((item) => (
+                  <li>
+                    <a href={item.href} title={item.title}>
+                      <span>{item.shortTitle}</span>
+                      <span class="study-sb-count">{item.readingMinutes}m</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+</StudyLayout>

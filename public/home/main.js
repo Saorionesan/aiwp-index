@@ -16,7 +16,7 @@
     'aria.mobileNav': 'Mobile navigation',
     'aria.closeDocs': 'Close documentation guide',
     'aria.docsTracks': 'Documentation tracks',
-    'aria.heroApp': 'IntegerAI Middle-Platform Panorama UI preview',
+    'aria.heroApp': 'IntegerAI Platform Panorama UI preview',
     'aria.promoVideo': 'IntegerAI Enterprise AI Business Platform promotional video',
     'aria.promoPlay': 'Play IntegerAI promotional film',
     'aria.promoChapters': 'Promotional film chapter navigation',
@@ -556,7 +556,7 @@
     'arch.l6.d': 'Guards every business entry point with account/department isolation, frozen proposal snapshots, confirmation/approval policies, idempotency, and audit logging.',
 
     'scen.title': 'One governed AI business platform, powering every enterprise business line.',
-    'scen.lead': 'Stop building isolated single-purpose bots. Compose the same core middle-platform modules to deploy query, analytics, multi-role collaboration, and confirmed single-record writes across departments.',
+    'scen.lead': 'Stop building isolated single-purpose bots. Compose the same core business-platform modules to deploy query, analytics, multi-role collaboration, and confirmed single-record writes across departments.',
     'scen.m.sys': 'System Hub',
     'scen.m.kb': 'Knowledge Center',
     'scen.m.gov': 'Controlled Exec',
@@ -650,7 +650,7 @@
     document.body.dataset.lang = currentLang;
     document.title = isEn
       ? 'IntegerAI (AIWP) · Enterprise AI Business Platform'
-      : 'IntegerAI（AIWP）· 企业级 AI 业务中台';
+      : 'IntegerAI（AIWP）· 企业级 AI 业务平台';
 
     zhSnapshots.text.forEach((zhVal, el) => {
       const key = el.getAttribute('data-i18n');
@@ -1253,7 +1253,7 @@
   }
 
   /* ========================================================================
-     2. Hero Middle-Platform Panorama Controller
+     2. Hero Platform Panorama Controller
      ======================================================================== */
   const HERO_DATA = {
     zh: [

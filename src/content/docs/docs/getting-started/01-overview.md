@@ -1,11 +1,11 @@
 ---
 title: 平台总览
-description: 了解 IntegerAI（AIWP）企业级 AI 业务中台的定位、核心模块架构与服务端强约束治理原则。
+description: 了解 IntegerAI（AIWP）企业级 AI 业务平台的定位、核心模块架构与服务端强约束治理原则。
 sidebar:
   order: 1
 ---
 
-IntegerAI（Autonomous AI Work Platform，简称 AIWP）是面向企业私有化部署的 AI 业务中台。它将企业既有的业务系统 API、企业知识库、关系型只读数据库、多供应商模型和跨岗位协作流统一纳入 `aiwp-harness`，让员工和数字岗位在明确的权限边界内完成查询、分析、协作以及经确认的业务执行。
+IntegerAI（Autonomous AI Work Platform，简称 AIWP）是面向企业私有化部署的 AI 业务平台。它将企业既有的业务系统 API、企业知识库、关系型只读数据库、多供应商模型和跨岗位协作流统一纳入 `aiwp-harness`，让员工和数字岗位在明确的权限边界内完成查询、分析、协作以及经确认的业务执行。
 
 ![IntegerAI 员工工作台首页](../images/getting-started/workspace-home.png)
 

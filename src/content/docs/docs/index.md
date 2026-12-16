@@ -1,9 +1,9 @@
 ---
 title: IntegerAI（AIWP）使用文档
-description: AI 业务中台全模块操作手册、数据分析与语义层指南、私有化部署规范与实测实战案例。
+description: AI 业务平台全模块操作手册、数据分析与语义层指南、私有化部署规范与实测实战案例。
 ---
 
-IntegerAI（AIWP）AI 业务中台使用文档基于真实业务系统多轮评测与平台源码编写，涵盖日常工作台使用、数据分析与语义层治理、业务系统集成、多岗位智能组织编排和企业私有化部署。
+IntegerAI（AIWP）AI 业务平台使用文档基于真实业务系统多轮评测与平台源码编写，涵盖日常工作台使用、数据分析与语义层治理、业务系统集成、多岗位智能组织编排和企业私有化部署。
 
 <div class="ia-hub-grid">
   <a class="ia-hub-card" href="/docs/getting-started/01-overview/">

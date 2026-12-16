@@ -1,0 +1,53 @@
+# 源码覆盖清单
+
+[返回主文档](../FRONTEND_ARCHITECTURE.md) · [路由](../appendices/routes.md) · [请求](../appendices/requests.md) · [覆盖清单](../appendices/coverage.md)
+
+按用户动作与基础职责归为 39 项，合并同一场景下的不同实现。核对阶段为 **39 项源码职责、23 篇业务分册和 8 个跟读案例已完成，测试与审阅范围见核对记录**。每项均有源码入口和相关测试线索。存在文件、被页面引用、在当前用户环境中可用应分开判断。各行的实际部署开关、可用账户、外部连接和浏览器交互均需另行验证。
+
+|职责|第一处源码|入口或条件|主要状态|测试线索|分册|
+|---|---|---|---|---|---|
+|运行和构建|[`next.config.js`](../../../../frontend/next.config.js)|dev.mjs、重写与 standalone|构建环境与进程|[`dev-origins.test.ts`](../../../../frontend/tests/unit/dev-origins.test.ts)|[runtime](../core/runtime.md)|
+|路由和启动|[`workspace/layout.tsx`](../../../../frontend/src/app/workspace/layout.tsx)|SSR 壳、启动遮罩和导航|路由段和首次挂载|[`workspace-entry.dom.test.tsx`](../../../../frontend/tests/unit/components/workspace-startup/workspace-entry.dom.test.tsx)|[shell](../core/shell.md)|
+|认证和权限|[`server.ts`](../../../../frontend/src/core/auth/server.ts)|getServerSideUser 与 AuthProvider|服务端会话、浏览器身份|[`server.test.ts`](../../../../frontend/tests/unit/core/auth/server.test.ts)|[identity](../modules/identity.md)|
+|员工管理|[`users/page.tsx`](../../../../frontend/src/app/workspace/admin/users/page.tsx)|管理权限、账户变更与失效|登录主体、受控表单|[`hooks.test.ts`](../../../../frontend/tests/unit/core/admin/users/hooks.test.ts)|[identity](../modules/identity.md)|
+|请求与代理|[`fetcher.ts`](../../../../frontend/src/core/api/fetcher.ts)|REST、SDK 与错误响应|Cookie、信号、同源路径|[`fetcher.test.ts`](../../../../frontend/tests/unit/core/api/fetcher.test.ts)|[network](../core/network.md)|
+|流与重连|[`api-client.ts`](../../../../frontend/src/core/api/api-client.ts)|stream、joinStream、gap|活动 Run、标签页指针|[`api-client.test.ts`](../../../../frontend/tests/unit/core/api/api-client.test.ts)|[stream](../core/stream.md)|
+|输入与附件|[`input-box.tsx`](../../../../frontend/src/components/workspace/input-box.tsx)|输入法、引用、语音、润色、上传|草稿和待上传文件|[`optimistic-upload.dom.test.tsx`](../../../../frontend/tests/unit/core/threads/optimistic-upload.dom.test.tsx)|[composer](../modules/composer.md)|
+|新建与发送|[`chat-page.tsx`](../../../../frontend/src/components/workspace/chats/chat-page.tsx)|聊天页协调模型、知识和分析|临时 ID、发送进度|[`send-message.test.ts`](../../../../frontend/tests/unit/core/threads/send-message.test.ts)|[stream](../core/stream.md)|
+|消息和历史|[`message-list.tsx`](../../../../frontend/src/components/workspace/messages/message-list.tsx)|历史页、推理、工具、澄清|消息 ID、分组与本地顺序|[`message-merge.test.ts`](../../../../frontend/tests/unit/core/threads/message-merge.test.ts)|[messages](../core/messages.md)|
+|富文本与出处|[`markdown-content.tsx`](../../../../frontend/src/components/workspace/messages/markdown-content.tsx)|Markdown、公式、代码、引用|渲染节点与授权来源|[`plugins.test.ts`](../../../../frontend/tests/unit/core/streamdown/plugins.test.ts)|[messages](../core/messages.md)|
+|会话列表与分支|[`list-hooks.ts`](../../../../frontend/src/core/threads/list-hooks.ts)|分页、置顶、归档、删除和分支|搜索缓存和线程元数据|[`infinite.test.ts`](../../../../frontend/tests/unit/core/threads/infinite.test.ts)|[threads](../modules/threads.md)|
+|首页和项目|[`workspace-home.tsx`](../../../../frontend/src/components/workspace/workspace-home.tsx)|首页草稿交接、资料和项目会话|用户项目、当前项目范围|[`home-handoff.test.ts`](../../../../frontend/tests/unit/core/threads/home-handoff.test.ts)|[projects](../modules/projects.md)|
+|回收站|[`trash/page.tsx`](../../../../frontend/src/app/workspace/trash/page.tsx)|查看和恢复可恢复资源|清单与变更失效|[`hooks.dom.test.tsx`](../../../../frontend/tests/unit/core/trash/hooks.dom.test.tsx)|[projects](../modules/projects.md)|
+|助手和子助手定义|[`agents/page.tsx`](../../../../frontend/src/app/workspace/agents/page.tsx)|助手画廊、新建与独立聊天|名称、定义和功能开关|[`api.test.ts`](../../../../frontend/tests/unit/core/agents/api.test.ts)|[agents](../modules/agents.md)|
+|模型连接与选择|[`connections-page.tsx`](../../../../frontend/src/components/workspace/model-connections/connections-page.tsx)|供应商、模型目录与会话参数|连接所有者、线程修订|[`conversation-settings.dom.test.tsx`](../../../../frontend/tests/unit/core/model-connections/conversation-settings.dom.test.tsx)|[models](../modules/models.md)|
+|设置与记忆|[`settings-dialog-host.tsx`](../../../../frontend/src/components/workspace/settings/settings-dialog-host.tsx)|偏好同步、记忆与通知|用户偏好和浏览器持久化|[`preferences-sync.test.ts`](../../../../frontend/tests/unit/core/settings/preferences-sync.test.ts)|[settings](../modules/settings.md)|
+|主题和多语言|[`workspace-provider.tsx`](../../../../frontend/src/core/i18n/workspace-provider.tsx)|皮肤、语言、视觉组件层次|首屏语言和客户端词典|[`translations.test.ts`](../../../../frontend/tests/unit/core/i18n/translations.test.ts)|[presentation](../core/presentation.md)|
+|插件扩展|[`extensions/hooks.ts`](../../../../frontend/src/core/extensions/hooks.ts)|页面、动作、服务和提及|注册快照和模块资源|[`registry.test.ts`](../../../../frontend/tests/unit/core/extensions/registry.test.ts)|[extensions](../modules/extensions.md)|
+|能力中心|[`capability-center.tsx`](../../../../frontend/src/components/workspace/capabilities/capability-center.tsx)|技能、个人或共享 MCP、Lark|安装来源和授权状态|[`ownership.dom.test.tsx`](../../../../frontend/tests/unit/core/mcp/ownership.dom.test.tsx)|[capabilities](../modules/capabilities.md)|
+|业务系统管理|[`business-systems-layout.tsx`](../../../../frontend/src/components/workspace/business-center/business-systems-layout.tsx)|HTTP、连接器、授权与发布|版本和登录身份|[`response-contract.test.ts`](../../../../frontend/tests/unit/core/business-center/response-contract.test.ts)|[business](../modules/business.md)|
+|业务活动与确认|[`business-cards.tsx`](../../../../frontend/src/components/workspace/messages/business-cards.tsx)|员工读写卡、审批、核验和报表|execution_id 与 operation_id|[`approval-api.test.ts`](../../../../frontend/tests/unit/core/business-center/approval-api.test.ts)|[business](../modules/business.md)|
+|知识库与权限|[`center-hooks.ts`](../../../../frontend/src/core/knowledge/center-hooks.ts)|上传、任务和成员|本地库、文档、授权|[`center.test.ts`](../../../../frontend/tests/unit/core/knowledge/center.test.ts)|[knowledge](../modules/knowledge.md)|
+|知识选择与引用|[`use-chat-knowledge.tsx`](../../../../frontend/src/components/workspace/knowledge/use-chat-knowledge.tsx)|聊天范围、来源和重试|当前用户和本次输入|[`scope.test.ts`](../../../../frontend/tests/unit/core/knowledge/scope.test.ts)|[knowledge](../modules/knowledge.md)|
+|数据源工作台|[`layout-shell.tsx`](../../../../frontend/src/app/workspace/data-sources/layout-shell.tsx)|连接、对象树、SQL、预览|本人连接、查询标签与分页|[`query-run.dom.test.tsx`](../../../../frontend/tests/unit/core/data-sources/query-run.dom.test.tsx)|[sources](../modules/sources.md)|
+|分析绑定和证据|[`prepare-run.ts`](../../../../frontend/src/core/data-agent/prepare-run.ts)|提交前校验、查询观察和报告|线程修订和查询证据|[`prepare-run.test.ts`](../../../../frontend/tests/unit/core/data-agent/prepare-run.test.ts)|[data-agent](../modules/data-agent.md)|
+|数据库业务资料|[`business-context.ts`](../../../../frontend/src/core/data-agent/business-context.ts)|上下文、上传和本次使用记录|context_id 和实际 Run|[`business-context.test.ts`](../../../../frontend/tests/unit/core/data-agent/business-context.test.ts)|[data-agent](../modules/data-agent.md)|
+|语义治理|[`semantic/hooks.ts`](../../../../frontend/src/core/semantic/hooks.ts)|编译、审核、索引与反馈|scope、草稿修订与发布版本|[`conflict-merge.test.ts`](../../../../frontend/tests/unit/core/semantic/conflict-merge.test.ts)|[semantic](../modules/semantic.md)|
+|成果和独立预览|[`artifacts/context.tsx`](../../../../frontend/src/components/workspace/artifacts/context.tsx)|右栏、预览、编辑、下载|成果路径与会话面板|[`loader.test.ts`](../../../../frontend/tests/unit/core/artifacts/loader.test.ts)|[files](../modules/files.md)|
+|工作区文件和变化|[`workspace-files/hooks.ts`](../../../../frontend/src/core/workspace-files/hooks.ts)|目录、刷新、变化行|线程和目录查询|[`fence.test.ts`](../../../../frontend/tests/unit/core/workspace-files/fence.test.ts)|[files](../modules/files.md)|
+|旁聊|[`sidecar-panel.tsx`](../../../../frontend/src/components/workspace/sidecar/sidecar-panel.tsx)|单独对话、所选文本与返回|主线程与旁聊映射|[`thread.test.ts`](../../../../frontend/tests/unit/core/sidecar/thread.test.ts)|[sidecar](../modules/sidecar.md)|
+|浏览器控制和治理|[`use-browser-stream.ts`](../../../../frontend/src/components/workspace/browser-view/use-browser-stream.ts)|Live、人工交接、策略和撤权|WebSocket、控制会话|[`contract-and-types.test.ts`](../../../../frontend/tests/unit/core/browser-governance/contract-and-types.test.ts)|[browser](../modules/browser.md)|
+|子任务与 MCP 长任务|[`tasks/context.tsx`](../../../../frontend/src/core/tasks/context.tsx)|步骤事件、历史与任务状态|调用 ID、远端任务|[`subtask-render.test.ts`](../../../../frontend/tests/unit/core/tasks/subtask-render.test.ts)|[tasks](../modules/tasks.md)|
+|批量子任务|[`thread-subagent-batches.tsx`](../../../../frontend/src/components/workspace/thread-subagent-batches.tsx)|条目、重试和结果下载|batch_id 与线程|[`api.test.ts`](../../../../frontend/tests/unit/core/subagent-batches/api.test.ts)|[tasks](../modules/tasks.md)|
+|计划任务|[`scheduled-tasks/page.tsx`](../../../../frontend/src/app/workspace/scheduled-tasks/page.tsx)|创建、预览、运行记录和会话卡|任务与发生记录|[`run-history.dom.test.tsx`](../../../../frontend/tests/unit/core/scheduled-tasks/run-history.dom.test.tsx)|[schedules](../modules/schedules.md)|
+|渠道连接|[`channels-settings-page.tsx`](../../../../frontend/src/components/workspace/settings/channels-settings-page.tsx)|连接、轮询、断开和消息来源|连接归属、渠道状态|[`connect-poll.test.ts`](../../../../frontend/tests/unit/core/channels/connect-poll.test.ts)|[channels](../modules/channels.md)|
+|组织与团队|[`org-shell.tsx`](../../../../frontend/src/components/org/org-shell.tsx)|单元、角色、团队与权限|主体、版本和可见范围|[`contract.test.ts`](../../../../frontend/tests/unit/core/org/contract.test.ts)|[org](../modules/org.md)|
+|组织任务与学习|[`tasks-workspace.tsx`](../../../../frontend/src/components/org/tasks-workspace.tsx)|进度、人工决定、工件、学习和洞察|任务详情、事件游标|[`polling-fence.dom.test.tsx`](../../../../frontend/tests/unit/core/org/polling-fence.dom.test.tsx)|[org](../modules/org.md)|
+|用量与反馈|[`conversation-metrics/hooks.ts`](../../../../frontend/src/core/conversation-metrics/hooks.ts)|会话指标、轮次、尝试、反馈|线程和 turn_id|[`selectors.test.ts`](../../../../frontend/tests/unit/core/conversation-metrics/selectors.test.ts)|[metrics](../modules/metrics.md)|
+|公共内容与演示|[`proxy.ts`](../../../../frontend/src/proxy.ts)|站点、文档、博客、Mock 和静态模式|编译常量和夹具开关|[`proxy.test.ts`](../../../../frontend/tests/unit/proxy.test.ts)|[public](../modules/public.md)|
+
+## 如何反查
+
+- 从 [`App Router`](../../../../frontend/src/app) 的页面、布局、Route Handler 及 [`proxy.ts`](../../../../frontend/src/proxy.ts) 回查挂载入口。反方向从 [`core`](../../../../frontend/src/core) 的领域包、请求封装、缓存、事件和测试回查页面。参照 [路由表](routes.md)、[请求表](requests.md) 和 [状态索引](state.md)。
+- [`UI 基础组件`](../../../../frontend/src/components/ui)、[`聊天基础组件`](../../../../frontend/src/components/ai-elements)、[`通用 Hooks`](../../../../frontend/src/hooks)、[`小型工具`](../../../../frontend/src/lib) 与 [`样式`](../../../../frontend/src/styles) 在核心章节说明。MDX 只看路由处理，未取内容文稿为资料。public、测试夹具、生成目录、构建缓存、node_modules 和已有测试产物不作为应用功能计数。锁文件和已安装包只用于核对该仓库的版本与调用。
+- 逐项联调和未确认范围见 [核对记录](verification.md)。

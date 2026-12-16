@@ -1,0 +1,74 @@
+---
+import StudyLayout from '../../layouts/StudyLayout.astro';
+import { getStudyIndex } from '../../lib/study';
+
+const index = await getStudyIndex();
+---
+
+<StudyLayout
+  title="AIWP 学习文档中心"
+  description="AIWP / IntegerAI 内部架构学习与面试备战文档总览。"
+  books={index.books}
+  currentPath="/study/"
+  isHub={true}
+>
+  <section class="study-hub-hero">
+    <span class="study-hub-kicker">STUDY WORKSPACE · UNLISTED</span>
+    <h1>AIWP 架构与源码学习中心</h1>
+    <p>
+      收录面试实战总纲、后端架构指南（Gemini / GPT 双视角）与前端源码指南共 {index.totalDocs} 篇文档，支持全量 Mermaid 架构图交互缩放、跨册链接直达与可复制源码路径定位。
+    </p>
+    <div class="study-hub-stats">
+      <span class="study-meta-chip is-accent">{index.books.length} 套专题手册</span>
+      <span class="study-meta-chip">{index.totalDocs} 篇技术文档</span>
+      <span class="study-meta-chip">{index.totalMermaid} 张 Mermaid 架构图</span>
+      <span class="study-meta-chip">快捷键 ⌘K / / 站内检索</span>
+    </div>
+  </section>
+
+  <section class="study-hub-grid" aria-label="专题手册入口">
+    {index.books.map((book) => (
+      <a class="study-book-card" href={book.entryHref}>
+        <div class="study-book-card-top">
+          <span class="study-book-badge">{book.meta.badge}</span>
+          <span class="study-book-arrow" aria-hidden="true">→</span>
+        </div>
+        <h2 class="study-book-card-title">{book.meta.title}</h2>
+        <p class="study-book-card-desc">{book.meta.description}</p>
+        <div class="study-book-card-foot">
+          <span>{book.meta.audience}</span>
+          <span>{book.docCount} 篇 · 约 {book.totalMinutes} 分钟</span>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <section class="study-hub-directory" aria-label="全量目录索引">
+    <h2 class="study-hub-dir-title">全量目录快速直达</h2>
+    {index.books.map((book, idx) => (
+      <details class="study-hub-book-block" open={idx === 0 || idx === 1}>
+        <summary>
+          <span>{book.meta.title}</span>
+          <span class="study-meta-chip">{book.docCount} 篇</span>
+        </summary>
+        <div class="study-hub-sections">
+          {book.sections.map((section) => (
+            <div class="study-hub-section">
+              <h3>{section.label}（{section.items.length}）</h3>
+              <ul>
+                {section.items.map((item) => (
+                  <li>
+                    <a href={item.href} title={item.title}>
+                      <span>{item.shortTitle}</span>
+                      <span class="study-sb-count">{item.readingMinutes}m</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    ))}
+  </section>
+</StudyLayout>

@@ -1,12 +1,12 @@
-# IntegerAI（AIWP）官网原型 V2 · Relevance AI 风格（AI 业务中台版）
+# IntegerAI（AIWP）官网原型 V2 · Relevance AI 风格（AI 业务平台版）
 
-本目录为 **IntegerAI（AIWP）企业级 AI 业务中台** 官网首页 **V2 原型 D（Relevance AI 视觉语言版）**，纯静态 HTML5 + CSS3 + 原生 ES6 JavaScript + 本地/内联 SVG 实现，**零外部 CDN 依赖**，可直接双击 `index.html` 通过 `file://` 打开体验。
+本目录为 **IntegerAI（AIWP）企业级 AI 业务平台** 官网首页 **V2 原型 D（Relevance AI 视觉语言版）**，纯静态 HTML5 + CSS3 + 原生 ES6 JavaScript + 本地/内联 SVG 实现，**零外部 CDN 依赖**，可直接双击 `index.html` 通过 `file://` 打开体验。
 
 ## 文件清单
 
-- `index.html` — 完整首页结构、精简交互顶栏（含「产品 ⌄」下拉面板与「使用文档导览弹窗」）与六大中台模块 1:1 交互产品窗口（含语义化地标、Skip Link、内联图标、步进环徽标与全页 `data-i18n` 双语标注）。
+- `index.html` — 完整首页结构、精简交互顶栏（含「产品 ⌄」下拉面板与「使用文档导览弹窗」）与六大平台模块 1:1 交互产品窗口（含语义化地标、Skip Link、内联图标、步进环徽标与全页 `data-i18n` 双语标注）。
 - `styles.css` — 严格遵循 `design/relevanceai/`（`DESIGN.md`、`token.css`、`COMPONENTS.md`、`MOTION.md`）的视觉体系、圆角阶梯、单一节点紫光聚焦、自适应顶栏、弹窗样式、`/workspace/models` 交互样式与中英文全视口响应式排版规则。
-- `main.js` — 零依赖交互控制器：全页无损中英文切换（`ZH ↔ EN` + `localStorage` 持久化）、自适应精简顶栏与 Scroll-Spy、`产品 ⌄` 悬停/点击/键盘无障碍下拉、20px 圆角「使用文档导览弹窗」、移动端无障碍抽屉、Hero 中台全景播放、六大中台窗口步骤联动与重播（含 `/workspace/models` 范围筛选/连接探测/模型发现与能力来源/凭据治理交互）、第 04 章受控执行硬门禁状态机（永不自动执行）、智能组织 `/org` 门禁/返工/插话/Skill 发布交互、6 层技术架构明细切换及视口单次触发播放。
+- `main.js` — 零依赖交互控制器：全页无损中英文切换（`ZH ↔ EN` + `localStorage` 持久化）、自适应精简顶栏与 Scroll-Spy、`产品 ⌄` 悬停/点击/键盘无障碍下拉、20px 圆角「使用文档导览弹窗」、移动端无障碍抽屉、Hero 平台全景播放、六大平台窗口步骤联动与重播（含 `/workspace/models` 范围筛选/连接探测/模型发现与能力来源/凭据治理交互）、第 04 章受控执行硬门禁状态机（永不自动执行）、智能组织 `/org` 门禁/返工/插话/Skill 发布交互、6 层技术架构明细切换及视口单次触发播放。
 - `assets/integerai.svg` — 官方 IntegerAI 步进环品牌矢量资产副本。
 
 ## V2 升级要点
