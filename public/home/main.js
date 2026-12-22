@@ -20,6 +20,7 @@
     'aria.promoVideo': 'IntegerAI Enterprise AI Business Platform promotional video',
     'aria.promoPlay': 'Play IntegerAI promotional film',
     'aria.promoChapters': 'Promotional film chapter navigation',
+    'aria.rmTabs': 'Platform roadmap evolution tracks',
 
     'brand.sub': 'Intelligent Work Platform',
     'demo.tag': 'UI Preview · Demo Data',
@@ -51,6 +52,7 @@
 
     'hdr.home': 'Home',
     'hdr.products': 'Product',
+    'hdr.roadmap': 'Roadmap',
     'hdr.docs': 'Docs',
     'hdr.cta': 'Watch Demo',
     'hdr.dd.eyebrow': 'IntegerAI Business Platform Modules',
@@ -586,17 +588,108 @@
     'scen.s5.del': '<strong>Deliverables:</strong> Root-cause evidence trail, cited SLA runbook, and an on-call confirmed ticket escalation.',
     'scen.s5.chain': '1. Read ticket context and linked change records → 2. Knowledge Center retrieves runbook &amp; SLA credit policy → 3. Freeze single escalation proposal → 4. On-call confirms idempotent write-back &amp; receipt check.',
 
-    'cta.title': 'Start by launching your first governed business capability.',
-    'cta.lead': 'Connect 1 core read-only API, 1 department knowledge base, and 1 controlled single-record write tool—and validate the full query-to-verified-receipt loop in your private environment.',
-    'cta.btn1': 'Try the Execution Gate',
-    'cta.btn2': 'View Private Architecture',
-    'cta.r.tag': 'Verified',
-    'cta.r.k1': 'Business Tool',
-    'cta.r.k2': 'Source Record',
-    'cta.r.k3': 'Execution Gate',
-    'cta.r.v3': 'Freeze → Confirm → Source Verify',
-    'cta.r.k4': 'Idempotency',
-    'cta.note': 'Deployment: Enterprise private deployment · Multi-user isolation respecting source-system approval boundaries.',
+    'rm.title': 'From Business Platform to an Open Agent Runtime.',
+    'rm.lead': 'Adopt published Agents in existing apps with zero rewrites, add programmable run control on demand, and evolve an autonomous <code class="rm-code">aiwp-harness</code> kernel.',
+    'rm.m1': 'Publish Once, Reuse Everywhere',
+    'rm.m2': 'Config-Only Onboarding',
+    'rm.m3': 'Mergeable or Splittable',
+    'rm.m4': 'Autonomous Kernel, Zero Loss',
+    'rm.t0.k': 'STAGE 01',
+    'rm.t0.t': 'Open Agent Services',
+    'rm.t1.k': 'STAGE 02',
+    'rm.t1.t': 'Managed Agents Runtime',
+    'rm.t2.k': 'PARALLEL',
+    'rm.t2.t': 'aiwp-harness Kernel',
+    'rm.p0.bar': 'ONE PUBLISH · 4 SURFACES',
+    'rm.p0.hint': 'Click a surface to preview',
+    'rm.p0.coreTitle': 'Publish Once · Immutable',
+    'rm.p0.coreDesc': 'Bind models, KBs, data & tools into a versioned service with instant rollback.',
+    'rm.s0.t': 'Action Button · Invoke API',
+    'rm.s0.d': 'Structured JSON & async webhooks',
+    'rm.s1.t': 'In-Page Sidebar · Embed SDK',
+    'rm.s1.d': 'Ticket SSO, backfill & inline gate',
+    'rm.s2.t': 'Multi-Turn · Chat / Web App',
+    'rm.s2.d': 'Scoped links & streaming citations',
+    'rm.s3.t': 'Proactive · Events & Schedules',
+    'rm.s3.d': 'Deduped multi-channel delivery',
+    'rm.p0.k': 'AGENT SERVICEIZATION',
+    'rm.p0.h': 'Publish once. Embed AI across every business app.',
+    'rm.p0.p': 'Agents define capability, versions lock config, and services govern access right inside existing apps.',
+    'rm.p0.f1.t': 'One-Click Publishing',
+    'rm.p0.f1.d': 'Immutable versioned assets publish straight to APIs and embed snippets without org setup.',
+    'rm.p0.f2.t': 'App-Level Rate & Token Caps',
+    'rm.p0.f2.d': 'Enforce per-AppClient concurrency, RPM limits, and daily/monthly token circuit breakers.',
+    'rm.p0.f3.t': 'Shared Control-Plane Atomic APIs',
+    'rm.p0.f3.d': 'Expose knowledge retrieval, semantic BI charts, and governed MCP tools under one auth layer.',
+    'rm.p0.benchLabel': 'REUSABILITY BENCHMARK',
+    'rm.p0.benchText': 'Onboard the second enterprise system purely via config, grants, and standard APIs—zero core edits.',
+    'rm.p1.bar': 'MANAGED RUNTIME · RESUMABLE',
+    'rm.p1.hint': 'Inspect interrupt & resume',
+    'rm.l0.t': 'Start Managed Run',
+    'rm.l1.t': 'Missing Doc Interrupt',
+    'rm.l2.t': 'Upload & Resume Run',
+    'rm.l3.t': 'Reconnect & Deliver',
+    'rm.p1.sdkLabel': 'DEVELOPER INTERFACES',
+    'rm.p1.k': 'MANAGED AGENTS',
+    'rm.p1.h': 'Hosted runtime with on-demand developer control.',
+    'rm.p1.p': 'Unlock four managed objects whenever apps need long-running tracking, human pauses, or recovery.',
+    'rm.o1.t': 'Agent · Version & Service',
+    'rm.o1.d': 'Manage versions via API within approved schema and resource bounds.',
+    'rm.o2.t': 'Session',
+    'rm.o2.d': 'Isolate app and actor contexts with full lifecycle visibility.',
+    'rm.o3.t': 'Run & Event Stream',
+    'rm.o3.d': 'Reconnect streams, cancel runs, handle human input, and resume.',
+    'rm.o4.t': 'Artifact & Sandbox',
+    'rm.o4.d': 'Deliver scoped reports and pick approved isolated sandboxes.',
+    'rm.p1.pledgeLabel': 'LONG-TERM COMPATIBILITY',
+    'rm.p1.pledgeText': 'Invoke, Chat, and Embed APIs stay permanently supported—simple apps never need forced upgrades.',
+    'rm.p2.bar': 'SPLITTABLE TOPOLOGY',
+    'rm.topo.merged': 'Single-Node Merged',
+    'rm.topo.split': 'Split Horizontal Scale',
+    'rm.topo.l1': 'L1 · DUAL ENTRY (MERGEABLE OR SPLITTABLE)',
+    'rm.topo.wb.t': 'Employee Workbench',
+    'rm.topo.wb.d': 'Browser Session · Admin · /org',
+    'rm.topo.og.t': 'Open Gateway',
+    'rm.topo.og.d': 'AppClient · Embed · Invoke / Chat',
+    'rm.topo.l2': 'L2 · SHARED CONTROL PLANE (ZERO FRAGMENTATION)',
+    'rm.topo.core.t': 'Unified Control Plane · Shared PostgreSQL Store',
+    'rm.topo.core.tag': 'Maintain Once · Live Everywhere',
+    'rm.topo.c1': 'Unified AuthZ',
+    'rm.topo.c2': 'Model Hub',
+    'rm.topo.c3': 'Semantic & Data',
+    'rm.topo.c4': 'Native KB',
+    'rm.topo.c5': 'Connectors & Audit',
+    'rm.topo.l3': 'L3 · AUTONOMOUS KERNEL (ZERO COUPLING)',
+    'rm.topo.kern.t': 'aiwp-harness Autonomous Kernel',
+    'rm.topo.kern.tag': 'Decoupled · Seamless Upgrade',
+    'rm.topo.kern.d': 'Drives assembly, execution loops, sandboxes, and resume—upgrading cleanly with zero caller impact.',
+    'rm.p2.k': 'AUTONOMOUS KERNEL',
+    'rm.p2.h': 'Autonomous kernel preserving 5 enterprise contracts.',
+    'rm.p2.p': 'Proven on open_gateway first, then rolled across the platform after full eval regression.',
+    'rm.c1.t': 'Model Factory & 429 Cooling',
+    'rm.c1.d': 'Shared/private credential isolation with runtime rate-limit cooling.',
+    'rm.c2.t': 'Dynamic Tools & Live AuthZ',
+    'rm.c2.d': 'On-demand tool discovery with pre-call permission and quota checks.',
+    'rm.c3.t': 'Transient Evidence Injection',
+    'rm.c3.d': 'Inject knowledge only on model calls and strip on persist.',
+    'rm.c4.t': 'Unified Interrupt & Event Stream',
+    'rm.c4.d': 'One protocol for write gates, sidebar cards, and long-task resume.',
+    'rm.c5.t': 'Pluggable Sandboxes & Storage',
+    'rm.c5.d': 'Layered adapters for sandbox pools and enterprise storage.',
+    'rm.sh.k': 'SHARED ENGINES',
+    'rm.sh.t': 'Four Shared Foundations, Continuously Evolving',
+    'rm.sh1.t': 'Native Knowledge Core',
+    'rm.sh1.d': 'Native parsing, hybrid search, rerank & citations with standalone API.',
+    'rm.sh2.t': 'Semantic BI Analytics',
+    'rm.sh2.d': 'Deliver renderable metrics, chart data, and definitions to cockpits.',
+    'rm.sh3.t': 'Dual-Mode Intersection AuthZ',
+    'rm.sh3.d': 'Live app × actor permission intersection, backfill first, write gate enforced.',
+    'rm.sh4.t': 'Automation & Eval Flywheel',
+    'rm.sh4.d': 'Threshold alerts across IM/Webhook plus versioned accuracy & cost evals.',
+    'rm.foot.t': 'Clear boundaries. Compounding private-cloud value.',
+    'rm.foot.d': 'Delivered progressively with real pilots—zero rework for existing integrations.',
+    'rm.foot.btn1': 'Launch Demo',
+    'rm.foot.btn2': 'Read Docs',
 
     'ftr.desc': 'Autonomous AI Work Platform (AIWP) — Enterprise AI Business Platform unifying system connections, Knowledge Center, controlled read-only data, execution governance, model connections, and /org orchestration.',
     'ftr.l1': 'System Connection Hub',
@@ -607,6 +700,7 @@
     'ftr.l6': 'Model Connections & Ecosystem',
     'ftr.l7': 'Technical Architecture',
     'ftr.l8': 'Business Scenarios',
+    'ftr.roadmap': 'Platform Roadmap',
     'ftr.l9': 'Back to Top ↑',
     'ftr.copy1': '© 2026 IntegerAI (AIWP) · Enterprise AI Business Platform',
     'ftr.copy2': 'Interactive UI previews use sanitized demo data; see Documentation for full user and deployment guides.'
@@ -700,6 +794,7 @@
   const mobileDrawer = $('#mobile-drawer');
   const mobileBackdrop = $('#mobile-drawer-backdrop');
   const navHomeLink = $('#nav-home-link');
+  const navRoadmapLink = $('#nav-roadmap-link');
   const productsDropdown = $('#nav-products-dropdown');
   const productsBtn = $('#nav-products-btn');
   const productsMenu = $('#nav-products-menu');
@@ -716,7 +811,8 @@
     { id: 'hub-org', target: '#hub-org' },
     { id: 'ecosystem', target: '#ecosystem' },
     { id: 'architecture', target: '#architecture' },
-    { id: 'scenarios', target: '#scenarios' }
+    { id: 'scenarios', target: '#scenarios' },
+    { id: 'roadmap', target: '#roadmap' }
   ]
     .map((item) => ({ ...item, el: document.getElementById(item.id) }))
     .filter((item) => item.el);
@@ -876,15 +972,20 @@
       }
     }
     if (document.documentElement.scrollHeight - window.innerHeight - window.scrollY < 16) {
-      currentTarget = '#scenarios';
+      currentTarget = '#roadmap';
     }
 
     const onHome = currentTarget === '#home';
+    const onRoadmap = currentTarget === '#roadmap';
     if (navHomeLink) {
       if (onHome) navHomeLink.setAttribute('aria-current', 'location');
       else navHomeLink.removeAttribute('aria-current');
     }
-    productsBtn?.classList.toggle('is-section-active', !onHome);
+    if (navRoadmapLink) {
+      if (onRoadmap) navRoadmapLink.setAttribute('aria-current', 'location');
+      else navRoadmapLink.removeAttribute('aria-current');
+    }
+    productsBtn?.classList.toggle('is-section-active', !onHome && !onRoadmap);
 
     productsMenuItems.forEach((item) => {
       item.classList.toggle('is-current', item.getAttribute('data-dd-target') === currentTarget);
@@ -2804,6 +2905,345 @@
     });
     promoVideo.addEventListener('timeupdate', () => {
       syncActiveChapter(promoVideo.currentTime);
+    });
+  }
+
+  /* ========================================================================
+     11. Chapter 09: Future Roadmap Interactive Blueprint Controller
+         Accessible Tabs (hidden="until-found" + beforematch) + Fan-Out +
+         Managed Lifecycle + Splittable Topology
+     ======================================================================== */
+  const rmTabs = $$('[data-rm-tab]');
+  const rmPanels = $$('[data-rm-panel]');
+  const rmSurfaceBtns = $$('[data-rm-surface]');
+  const rmConduits = $$('[data-rm-conduit]');
+  const rmLifeBtns = $$('[data-rm-life]');
+  const rmTopoBtns = $$('[data-rm-topo]');
+  const rmTopoCanvas = $('#rm-topo-canvas');
+
+  const RM_SURFACES = {
+    zh: [
+      {
+        title: 'Invoke API · 结构化交付',
+        badge: 'READ-ONLY DEFAULT',
+        desc: '支持 sync / async、Schema 自动纠错与 HMAC 签名回调，默认只读。',
+        code:
+          'POST /open/v1/services/ticket-triage/invoke\n' +
+          '{ "mode": "sync", "timeout_ms": 8000, "ticket_id": "INC-2048" }\n' +
+          '→ { "risk": "SLA_BREACH_2H", "draft_reply": "...", "webhook_hmac": "sha256=..." }'
+      },
+      {
+        title: 'Embed SDK · 免登与草稿回填',
+        badge: 'EMBED TICKET SSO',
+        desc: '短期 Embed Ticket 免登，支持上下文同步、表单草稿回填与内联写确认。',
+        code:
+          'IntegerEmbed.mount("#ai-sidebar", { ticket: "etk_live_9f3c", ticketId: "INC-2048" });\n' +
+          'on("client.action.fill_form", (draft) => form.patch(draft));\n' +
+          'on("business.write.confirm_card", (p) => renderInlineGate(p));'
+      },
+      {
+        title: 'Chat API / 独立页 · 流式溯源',
+        badge: 'SESSION ISOLATED',
+        desc: '授权链接直达或流式对接，切换工单与账号自动隔离上下文。',
+        code:
+          'POST /open/v1/services/ticket-triage/chat/stream\n' +
+          '{ "actor": "alice@corp.io", "context_key": "INC-2048", "query": "为何有超时风险？" }\n' +
+          '→ SSE citations: [《SLA 规范 §3.2》, 变更记录 #8841]'
+      },
+      {
+        title: '事件与定时 · 主动去重触达',
+        badge: 'DEDUPED DELIVERY',
+        desc: '复用同一版本按阈值或定时触发，经飞书/钉钉/邮件/Webhook 去重投递。',
+        code:
+          'trigger: { rule: "sla_remaining < 2h", dedupe_key: "INC-2048:2h" }\n' +
+          'service: "ticket-triage@v1.4"\n' +
+          'deliver: ["feishu://oncall-group", "webhook://ops-audit"]'
+      }
+    ],
+    en: [
+      {
+        title: 'Invoke API · Structured Delivery',
+        badge: 'READ-ONLY DEFAULT',
+        desc: 'Sync/async modes, JSON Schema auto-repair, and HMAC-signed webhooks—read-only by default.',
+        code:
+          'POST /open/v1/services/ticket-triage/invoke\n' +
+          '{ "mode": "sync", "timeout_ms": 8000, "ticket_id": "INC-2048" }\n' +
+          '→ { "risk": "SLA_BREACH_2H", "draft_reply": "...", "webhook_hmac": "sha256=..." }'
+      },
+      {
+        title: 'Embed SDK · Ticket SSO & Backfill',
+        badge: 'EMBED TICKET SSO',
+        desc: 'Short-lived Embed Ticket SSO with page context sync, draft backfill, and inline write gates.',
+        code:
+          'IntegerEmbed.mount("#ai-sidebar", { ticket: "etk_live_9f3c", ticketId: "INC-2048" });\n' +
+          'on("client.action.fill_form", (draft) => form.patch(draft));\n' +
+          'on("business.write.confirm_card", (p) => renderInlineGate(p));'
+      },
+      {
+        title: 'Chat API / Web App · Streaming',
+        badge: 'SESSION ISOLATED',
+        desc: 'Authorized standalone assistant or SSE API; switching records or actors isolates context.',
+        code:
+          'POST /open/v1/services/ticket-triage/chat/stream\n' +
+          '{ "actor": "alice@corp.io", "context_key": "INC-2048", "query": "Why SLA risk?" }\n' +
+          '→ SSE citations: [SLA Runbook §3.2, Change Log #8841]'
+      },
+      {
+        title: 'Events & Schedules · Proactive',
+        badge: 'DEDUPED DELIVERY',
+        desc: 'Reuse the same release for threshold or cron alerts via Feishu, DingTalk, Email, or Webhook.',
+        code:
+          'trigger: { rule: "sla_remaining < 2h", dedupe_key: "INC-2048:2h" }\n' +
+          'service: "ticket-triage@v1.4"\n' +
+          'deliver: ["feishu://oncall-group", "webhook://ops-audit"]'
+      }
+    ]
+  };
+
+  const RM_LIFECYCLE = {
+    zh: [
+      {
+        title: '跨页合同审查 · 创建托管会话',
+        badge: 'POST /open/v1/sessions',
+        desc: '平台托管沙箱与检查点，隔离应用与员工上下文，返回稳定 session_id / run_id。',
+        code:
+          'event: run.started\n' +
+          'data: { "session_id": "ses_94a1", "run_id": "run_81f0", "env": "sandbox.isolated" }\n' +
+          'event: progress\n' +
+          'data: { "step": "clause_scan", "risks": 4, "missing": ["annex_b.pdf"] }'
+      },
+      {
+        title: '保护性中断 · 挂起并落盘检查点',
+        badge: 'STATUS: INTERRUPTED',
+        desc: '识别缺件或人工节点时安全挂起落盘，不占算力，随时等待响应。',
+        code:
+          'event: run.interrupted\n' +
+          'data: { "run_id": "run_81f0", "reason": "awaiting_attachment",\n' +
+          '        "checkpoint_id": "chk_0042", "required": ["annex_b.pdf"] }'
+      },
+      {
+        title: '补件恢复 · 原地接续同次运行',
+        badge: 'POST /runs/{id}/resume',
+        desc: '上传附件后从 chk_0042 接续执行，已完成条款零重跑。',
+        code:
+          'POST /open/v1/runs/run_81f0/resume\n' +
+          '{ "checkpoint_id": "chk_0042", "attachments": ["art_annex_b.pdf"] }\n' +
+          '→ event: run.resumed { "status": "running", "reused_steps": 6 }'
+      },
+      {
+        title: '断线续接 · 按权限交付成果',
+        badge: 'ARTIFACT VERIFIED',
+        desc: '按事件序号无损续接流，按权限交集领取最终报告与审计记录。',
+        code:
+          'GET /open/v1/runs/run_81f0/events?after_seq=18\n' +
+          '→ event: artifact.ready { "id": "art_risk_report.xlsx", "scope": "verified" }\n' +
+          '→ event: run.completed  { "status": "succeeded", "duration_ms": 14820 }'
+      }
+    ],
+    en: [
+      {
+        title: 'Contract Review · Managed Session',
+        badge: 'POST /open/v1/sessions',
+        desc: 'Hosted sandbox & checkpoints with app/actor isolation and stable session_id / run_id.',
+        code:
+          'event: run.started\n' +
+          'data: { "session_id": "ses_94a1", "run_id": "run_81f0", "env": "sandbox.isolated" }\n' +
+          'event: progress\n' +
+          'data: { "step": "clause_scan", "risks": 4, "missing": ["annex_b.pdf"] }'
+      },
+      {
+        title: 'Protected Interrupt · Persist Checkpoint',
+        badge: 'STATUS: INTERRUPTED',
+        desc: 'Pause cleanly on missing docs or human gates without idling compute.',
+        code:
+          'event: run.interrupted\n' +
+          'data: { "run_id": "run_81f0", "reason": "awaiting_attachment",\n' +
+          '        "checkpoint_id": "chk_0042", "required": ["annex_b.pdf"] }'
+      },
+      {
+        title: 'Cross-Page Resume · Same Run',
+        badge: 'POST /runs/{id}/resume',
+        desc: 'Continue directly from chk_0042 after upload with zero repeated work.',
+        code:
+          'POST /open/v1/runs/run_81f0/resume\n' +
+          '{ "checkpoint_id": "chk_0042", "attachments": ["art_annex_b.pdf"] }\n' +
+          '→ event: run.resumed { "status": "running", "reused_steps": 6 }'
+      },
+      {
+        title: 'Reconnect & Deliver Artifacts',
+        badge: 'ARTIFACT VERIFIED',
+        desc: 'Resume streams by sequence cursor and deliver reports under verified permissions.',
+        code:
+          'GET /open/v1/runs/run_81f0/events?after_seq=18\n' +
+          '→ event: artifact.ready { "id": "art_risk_report.xlsx", "scope": "verified" }\n' +
+          '→ event: run.completed  { "status": "succeeded", "duration_ms": 14820 }'
+      }
+    ]
+  };
+
+  const RM_TOPO_COPY = {
+    zh: {
+      merged: {
+        bridge: 'Nginx 统一路由',
+        caption:
+          '<strong>单机一体交付：</strong>工作台与 <code class="rm-code">open_gateway</code> 经 Nginx 合并部署，零额外运维门槛。'
+      },
+      split: {
+        bridge: '独立进程 / 容器集群',
+        caption:
+          '<strong>独立弹性拆分：</strong><code class="rm-code">open_gateway</code> 与 <code class="rm-code">aiwp-harness</code> 独立扩缩容，故障域隔离、资产零分裂。'
+      }
+    },
+    en: {
+      merged: {
+        bridge: 'Unified Nginx Route',
+        caption:
+          '<strong>Single-Node Merged:</strong> Workbench and <code class="rm-code">open_gateway</code> ship behind one Nginx—zero extra ops.'
+      },
+      split: {
+        bridge: 'Independent Containers',
+        caption:
+          '<strong>Split Scale:</strong> Scale <code class="rm-code">open_gateway</code> and <code class="rm-code">aiwp-harness</code> independently while sharing one control plane.'
+      }
+    }
+  };
+
+  if (rmTabs.length && rmPanels.length) {
+    let activeRmTab = 0;
+    let activeSurface = 0;
+    let activeLife = 0;
+    let activeTopo = 'merged';
+
+    const selectRmTab = (idx, focusTab = false) => {
+      const next = ((idx % rmTabs.length) + rmTabs.length) % rmTabs.length;
+      activeRmTab = next;
+      rmTabs.forEach((tab, i) => {
+        const isSel = i === next;
+        tab.setAttribute('aria-selected', String(isSel));
+        tab.tabIndex = isSel ? 0 : -1;
+        tab.toggleAttribute('focusgroupstart', isSel);
+      });
+      rmPanels.forEach((panel, i) => {
+        if (i === next) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.hidden = 'until-found';
+        }
+      });
+      if (focusTab) {
+        rmTabs[next].focus();
+      }
+      rmTabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+
+    rmTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectRmTab(i, false));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          selectRmTab(i + 1, true);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          selectRmTab(i - 1, true);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          selectRmTab(0, true);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          selectRmTab(rmTabs.length - 1, true);
+        }
+      });
+    });
+
+    // Keep tabs synced when native browser Find-in-Page reveals a hidden="until-found" panel
+    rmPanels.forEach((panel, i) => {
+      panel.addEventListener('beforematch', () => {
+        selectRmTab(i, false);
+      });
+    });
+
+    const renderRmSurface = () => {
+      const item = RM_SURFACES[currentLang][activeSurface];
+      if (!item) return;
+      rmSurfaceBtns.forEach((btn, i) => {
+        const active = i === activeSurface;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      rmConduits.forEach((path, i) => {
+        path.classList.toggle('is-lit', i === activeSurface);
+      });
+      const titleEl = $('#rm-surf-title');
+      const badgeEl = $('#rm-surf-badge');
+      const descEl = $('#rm-surf-desc');
+      const codeEl = $('#rm-surf-code');
+      if (titleEl) titleEl.textContent = item.title;
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (descEl) descEl.textContent = item.desc;
+      if (codeEl) codeEl.textContent = item.code;
+    };
+
+    rmSurfaceBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        activeSurface = i;
+        renderRmSurface();
+      });
+    });
+
+    const renderRmLife = () => {
+      const item = RM_LIFECYCLE[currentLang][activeLife];
+      if (!item) return;
+      rmLifeBtns.forEach((btn, i) => {
+        const active = i === activeLife;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      const titleEl = $('#rm-life-title');
+      const badgeEl = $('#rm-life-badge');
+      const descEl = $('#rm-life-desc');
+      const codeEl = $('#rm-life-code');
+      if (titleEl) titleEl.textContent = item.title;
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (descEl) descEl.textContent = item.desc;
+      if (codeEl) codeEl.textContent = item.code;
+    };
+
+    rmLifeBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        activeLife = i;
+        renderRmLife();
+      });
+    });
+
+    const renderRmTopo = () => {
+      const info = RM_TOPO_COPY[currentLang][activeTopo];
+      if (!info) return;
+      if (rmTopoCanvas) rmTopoCanvas.setAttribute('data-topo-mode', activeTopo);
+      rmTopoBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-rm-topo') === activeTopo;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      const bridgeEl = $('#rm-topo-bridge-label');
+      const capEl = $('#rm-topo-caption');
+      if (bridgeEl) bridgeEl.textContent = info.bridge;
+      if (capEl) capEl.innerHTML = info.caption;
+    };
+
+    rmTopoBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTopo = btn.getAttribute('data-rm-topo') === 'split' ? 'split' : 'merged';
+        renderRmTopo();
+      });
+    });
+
+    renderRmSurface();
+    renderRmLife();
+    renderRmTopo();
+    langListeners.push(() => {
+      renderRmSurface();
+      renderRmLife();
+      renderRmTopo();
     });
   }
 

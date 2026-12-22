@@ -37,6 +37,10 @@
       <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4.5"/><path d="m12 12 8-8m-3 0h3v3m-4 1 2 2"/></symbol>
       <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 1 1-2.4-9.5"/><circle cx="19" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7.5 10 3 2.5-3 2.5M12.5 15h4"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5h6.5L10 22l9.5-12H13V2Z"/></symbol>
     </defs>
   </svg>
 
@@ -147,6 +151,11 @@
           </div>
         </div>
 
+        <a class="nav-link" id="nav-roadmap-link" href="#roadmap">
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span data-i18n="hdr.roadmap">未来规划</span>
+        </a>
+
         <a class="nav-link" id="nav-docs-link" href="/docs/">
           <span data-i18n="hdr.docs">使用文档</span>
         </a>
@@ -214,6 +223,11 @@
           <a class="mobile-sub-link" href="#scenarios"><strong data-i18n="hdr.dd.8.t">业务落地场景</strong><span data-i18n="hdr.dd.8.d">一套平台支撑多条企业业务线</span></a>
         </div>
       </details>
+
+      <a class="mobile-nav-link" href="#roadmap">
+        <span data-i18n="hdr.roadmap">未来规划</span>
+        <span class="mono">09</span>
+      </a>
 
       <a class="mobile-nav-link" id="mobile-docs-link" href="/docs/">
         <span data-i18n="hdr.docs">使用文档</span>
@@ -2574,51 +2588,572 @@
     </section>
 
     <!-- ====================================================================
-         09. Final CTA · 24px 圆角全渐变卡片
+         09. Future Roadmap · 深空科技感平台未来规划（Agent 开放服务化 · Managed Agents · aiwp-harness）
          ==================================================================== -->
-    <section id="cta" class="cta-section on-dark" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-card">
-          <div class="cta-copy">
-            <div class="eyebrow" style="color:var(--lilac-soft);">
-              <span lang="en">GET STARTED WITH INTEGERAI</span>
+    <section id="roadmap" class="roadmap-section on-dark" aria-labelledby="roadmap-title">
+      <div class="rm-horizon-grid" aria-hidden="true"></div>
+      <div class="rm-horizon-glow" aria-hidden="true"></div>
+
+      <div class="container rm-container">
+        <div class="rm-header">
+          <div class="rm-eyebrow">
+            <span class="rm-pulse-dot" aria-hidden="true"></span>
+            <span class="mono">09</span>
+            <span lang="en">FUTURE ROADMAP</span>
+          </div>
+          <h2 id="roadmap-title" class="rm-title" data-i18n="rm.title">
+            从业务平台，迈向 Agent 开放运行底座。
+          </h2>
+          <p class="rm-lead" data-i18n-html="rm.lead">
+            先让业务系统零改造调用 Agent，再按需开放长任务运行控制，并行演进自主 <code class="rm-code">aiwp-harness</code> 内核与可合可拆网关。
+          </p>
+
+          <div class="rm-metrics-strip" aria-label="未来演进关键能力特征">
+            <div class="rm-metric-pill">
+              <span class="rm-metric-val mono">1 → 4</span>
+              <span class="rm-metric-label" data-i18n="rm.m1">一次发布，多端复用</span>
             </div>
-            <h2 id="cta-title" style="margin-top:12px;" data-i18n="cta.title">从搭建第一条受控业务能力开始。</h2>
-            <p data-i18n="cta.lead">
-              先接入 1 个核心业务系统只读接口、1 组制度知识库与 1 条受控单条写能力，在企业私有化环境中跑通从查询、分析到核验回执的完整闭环。
-            </p>
-            <div class="cta-actions">
-              <a class="btn btn--white" href="#hub-governance" data-i18n="cta.btn1">体验受控执行门禁</a>
-              <a class="btn btn--ghost-dark" href="#architecture" data-i18n="cta.btn2">查看私有化架构</a>
+            <div class="rm-metric-pill">
+              <span class="rm-metric-val mono">0 CORE DIFF</span>
+              <span class="rm-metric-label" data-i18n="rm.m2">配置即接入，零改核心</span>
+            </div>
+            <div class="rm-metric-pill">
+              <span class="rm-metric-val mono">MERGE / SPLIT</span>
+              <span class="rm-metric-label" data-i18n="rm.m3">工作台与网关可合可拆</span>
+            </div>
+            <div class="rm-metric-pill">
+              <span class="rm-metric-val mono">5 CONTRACTS</span>
+              <span class="rm-metric-label" data-i18n="rm.m4">自主内核，治理无损</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3-Track Evolution Blueprint Deck -->
+        <div class="rm-deck" id="roadmap-deck">
+          <div class="rm-tablist-shell">
+            <div
+              class="rm-tablist"
+              role="tablist"
+              focusgroup="tablist nomemory"
+              aria-label="平台未来演进路线方向"
+              data-i18n-aria="aria.rmTabs"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="rm-tab-0"
+                class="rm-tab"
+                aria-selected="true"
+                tabindex="0"
+                focusgroupstart
+                data-rm-tab="0"
+              >
+                <span class="rm-tab-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-orbit"/></svg>
+                </span>
+                <span class="rm-tab-copy">
+                  <span class="rm-tab-kicker mono" data-i18n="rm.t0.k">STAGE 01</span>
+                  <span class="rm-tab-title" data-i18n="rm.t0.t">Agent 开放服务化</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="rm-tab-1"
+                class="rm-tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-rm-tab="1"
+              >
+                <span class="rm-tab-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-terminal"/></svg>
+                </span>
+                <span class="rm-tab-copy">
+                  <span class="rm-tab-kicker mono" data-i18n="rm.t1.k">STAGE 02</span>
+                  <span class="rm-tab-title" data-i18n="rm.t1.t">Managed Agents 托管运行时</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="rm-tab-2"
+                class="rm-tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-rm-tab="2"
+              >
+                <span class="rm-tab-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cpu"/></svg>
+                </span>
+                <span class="rm-tab-copy">
+                  <span class="rm-tab-kicker mono" data-i18n="rm.t2.k">PARALLEL</span>
+                  <span class="rm-tab-title" data-i18n="rm.t2.t">aiwp-harness 自主内核</span>
+                </span>
+              </button>
             </div>
           </div>
 
-          <div class="cta-receipt" aria-label="已核验受控执行回执示例">
-            <div class="cta-receipt-head">
-              <span class="mono">VERIFIED EXECUTION RECEIPT · DEMO</span>
-              <span class="ui-tag ui-tag--success" data-i18n="cta.r.tag">已核验</span>
+          <div class="rm-panels">
+            <!-- ============================================================
+                 TRACK 01: Agent 开放服务化 (One Publish -> 4 Enterprise Surfaces)
+                 ============================================================ -->
+            <div role="tabpanel" id="rm-panel-0" aria-labelledby="rm-tab-0" data-rm-panel="0">
+              <div class="rm-panel-inner">
+                <div class="rm-grid">
+                  <!-- Left: Interactive Multi-Surface Fan-Out Console -->
+                  <div class="rm-blueprint-card">
+                    <div class="rm-card-bar">
+                      <div class="rm-card-bar-left">
+                        <span class="rm-led" aria-hidden="true"></span>
+                        <span class="mono" data-i18n="rm.p0.bar">ONE PUBLISH · 4 SURFACES</span>
+                      </div>
+                      <span class="rm-chip rm-chip--cyan" data-i18n="rm.p0.hint">点击触点预览契约</span>
+                    </div>
+
+                    <div class="rm-fanout">
+                      <!-- Left Source Core Node -->
+                      <div class="rm-core-emitter">
+                        <div class="rm-emitter-ring" aria-hidden="true"></div>
+                        <span class="rm-chip rm-chip--violet mono">IMMUTABLE</span>
+                        <h3 data-i18n="rm.p0.coreTitle">单次发布 · 版本锁定</h3>
+                        <p data-i18n="rm.p0.coreDesc">绑定模型、知识、数据与工具，一键生成服务并支持回滚。</p>
+                        <div class="rm-emitter-tags">
+                          <span class="mono">RoleVersion</span>
+                          <span class="mono">Schema</span>
+                          <span class="mono">AppClient</span>
+                        </div>
+                      </div>
+
+                      <!-- Glowing SVG Conduits -->
+                      <svg class="rm-fanout-svg" viewBox="0 0 88 260" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="rm-conduit is-lit" data-rm-conduit="0" d="M 0 130 C 44 130, 36 32, 88 32" />
+                        <path class="rm-conduit" data-rm-conduit="1" d="M 0 130 C 44 130, 36 97, 88 97" />
+                        <path class="rm-conduit" data-rm-conduit="2" d="M 0 130 C 44 130, 36 163, 88 163" />
+                        <path class="rm-conduit" data-rm-conduit="3" d="M 0 130 C 44 130, 36 228, 88 228" />
+                      </svg>
+
+                      <!-- 4 Interactive Delivery Surfaces -->
+                      <div class="rm-surface-list" role="group" aria-label="多端调用形态切换">
+                        <button type="button" class="rm-surface-node is-active" data-rm-surface="0" aria-pressed="true">
+                          <div class="rm-surface-top">
+                            <strong data-i18n="rm.s0.t">业务按钮 · Invoke API</strong>
+                            <span class="mono">SYNC / ASYNC</span>
+                          </div>
+                          <span class="rm-surface-sub" data-i18n="rm.s0.d">结构化输出与异步回调</span>
+                        </button>
+
+                        <button type="button" class="rm-surface-node" data-rm-surface="1" aria-pressed="false">
+                          <div class="rm-surface-top">
+                            <strong data-i18n="rm.s1.t">页内侧边栏 · Embed SDK</strong>
+                            <span class="mono">EMBED TICKET</span>
+                          </div>
+                          <span class="rm-surface-sub" data-i18n="rm.s1.d">免登嵌入、草稿回填与写确认</span>
+                        </button>
+
+                        <button type="button" class="rm-surface-node" data-rm-surface="2" aria-pressed="false">
+                          <div class="rm-surface-top">
+                            <strong data-i18n="rm.s2.t">多轮会话 · Chat / 独立页</strong>
+                            <span class="mono">SSE STREAM</span>
+                          </div>
+                          <span class="rm-surface-sub" data-i18n="rm.s2.d">授权直达与流式溯源</span>
+                        </button>
+
+                        <button type="button" class="rm-surface-node" data-rm-surface="3" aria-pressed="false">
+                          <div class="rm-surface-top">
+                            <strong data-i18n="rm.s3.t">主动巡检 · 事件与定时</strong>
+                            <span class="mono">PROACTIVE</span>
+                          </div>
+                          <span class="rm-surface-sub" data-i18n="rm.s3.d">规则去重与多渠道触达</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Live Contract Telemetry Inspector -->
+                    <div class="rm-inspector" aria-live="polite">
+                      <div class="rm-inspector-head">
+                        <strong id="rm-surf-title">Invoke API · 结构化交付</strong>
+                        <span class="rm-chip rm-chip--emerald mono" id="rm-surf-badge">READ-ONLY DEFAULT</span>
+                      </div>
+                      <p class="rm-inspector-desc" id="rm-surf-desc">
+                        支持 sync / async、Schema 自动纠错与 HMAC 签名回调，默认只读。
+                      </p>
+                      <pre class="rm-telemetry-code" id="rm-surf-code"><code>POST /open/v1/services/ticket-triage/invoke
+{ "mode": "sync", "timeout_ms": 8000, "ticket_id": "INC-2048" }
+→ { "risk": "SLA_BREACH_2H", "draft_reply": "...", "webhook_hmac": "sha256=..." }</code></pre>
+                    </div>
+                  </div>
+
+                  <!-- Right: Phase 1 Capabilities & Reusability Benchmark -->
+                  <div class="rm-detail-col">
+                    <div class="rm-detail-head">
+                      <span class="rm-chip rm-chip--violet mono" data-i18n="rm.p0.k">AGENT SERVICEIZATION</span>
+                      <h3 data-i18n="rm.p0.h">一次发布，业务系统无痛接入。</h3>
+                      <p data-i18n="rm.p0.p">
+                        Agent 定义能力，版本锁定配置，服务约定边界。员工留在既有业务系统即可原生使用 AI。
+                      </p>
+                    </div>
+
+                    <div class="rm-feature-stack">
+                      <article class="rm-feature-item">
+                        <div class="rm-feature-num mono">01</div>
+                        <div>
+                          <h4 data-i18n="rm.p0.f1.t">极简一键发布</h4>
+                          <p data-i18n="rm.p0.f1.d">复用不可变版本底座，免建团队即可生成服务地址、API 示例与嵌入代码。</p>
+                        </div>
+                      </article>
+
+                      <article class="rm-feature-item">
+                        <div class="rm-feature-num mono">02</div>
+                        <div>
+                          <h4 data-i18n="rm.p0.f2.t">应用级配额熔断</h4>
+                          <p data-i18n="rm.p0.f2.d">按 AppClient 管控并发上限、RPM 限流与日/月 Token 熔断配额。</p>
+                        </div>
+                      </article>
+
+                      <article class="rm-feature-item">
+                        <div class="rm-feature-num mono">03</div>
+                        <div>
+                          <h4 data-i18n="rm.p0.f3.t">原子轻能力共面输出</h4>
+                          <p data-i18n="rm.p0.f3.d">同套鉴权与审计按需开放知识检索、语义问数与受控 MCP 出口。</p>
+                        </div>
+                      </article>
+                    </div>
+
+                    <div class="rm-benchmark-box">
+                      <span class="rm-benchmark-label mono" data-i18n="rm.p0.benchLabel">REUSABILITY BENCHMARK · 复用标尺</span>
+                      <p data-i18n="rm.p0.benchText">
+                        第二个系统仅凭配置、授权与标准接口接入，零核心代码改动。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="cta-receipt-rows">
-              <div class="cta-receipt-row">
-                <span data-i18n="cta.r.k1">业务工具</span>
-                <strong>procure.budget_adjust@v1.2</strong>
-              </div>
-              <div class="cta-receipt-row">
-                <span data-i18n="cta.r.k2">源端单号</span>
-                <strong>PO-2026-9001</strong>
-              </div>
-              <div class="cta-receipt-row">
-                <span data-i18n="cta.r.k3">执行门禁</span>
-                <strong data-i18n="cta.r.v3">提案冻结 → 确认 → 源端回查</strong>
-              </div>
-              <div class="cta-receipt-row">
-                <span data-i18n="cta.r.k4">幂等防重发</span>
-                <strong>do_not_retry=true</strong>
+
+            <!-- ============================================================
+                 TRACK 02: Managed Agents 托管运行时 (Programmable Control Plane)
+                 ============================================================ -->
+            <div role="tabpanel" id="rm-panel-1" aria-labelledby="rm-tab-1" data-rm-panel="1" hidden="until-found">
+              <div class="rm-panel-inner">
+                <div class="rm-grid">
+                  <!-- Left: Interactive Resumable Long-Task Control Plane -->
+                  <div class="rm-blueprint-card">
+                    <div class="rm-card-bar">
+                      <div class="rm-card-bar-left">
+                        <span class="rm-led rm-led--cyan" aria-hidden="true"></span>
+                        <span class="mono" data-i18n="rm.p1.bar">MANAGED RUNTIME · RESUMABLE</span>
+                      </div>
+                      <span class="rm-chip rm-chip--cyan" data-i18n="rm.p1.hint">点击查看中断与恢复</span>
+                    </div>
+
+                    <!-- Interactive 4-Step Lifecycle Track -->
+                    <div class="rm-lifecycle" role="group" aria-label="托管运行时长任务生命周期">
+                      <button type="button" class="rm-life-step is-active" data-rm-life="0" aria-pressed="true">
+                        <span class="rm-life-idx mono">01</span>
+                        <strong data-i18n="rm.l0.t">启动托管运行</strong>
+                        <span class="rm-life-state mono">RUNNING</span>
+                      </button>
+                      <button type="button" class="rm-life-step" data-rm-life="1" aria-pressed="false">
+                        <span class="rm-life-idx mono">02</span>
+                        <strong data-i18n="rm.l1.t">缺件触发中断</strong>
+                        <span class="rm-life-state mono">INTERRUPTED</span>
+                      </button>
+                      <button type="button" class="rm-life-step" data-rm-life="2" aria-pressed="false">
+                        <span class="rm-life-idx mono">03</span>
+                        <strong data-i18n="rm.l2.t">补件原地恢复</strong>
+                        <span class="rm-life-state mono">RESUMED</span>
+                      </button>
+                      <button type="button" class="rm-life-step" data-rm-life="3" aria-pressed="false">
+                        <span class="rm-life-idx mono">04</span>
+                        <strong data-i18n="rm.l3.t">续接交付成果</strong>
+                        <span class="rm-life-state mono">DELIVERED</span>
+                      </button>
+                    </div>
+
+                    <div class="rm-inspector" aria-live="polite">
+                      <div class="rm-inspector-head">
+                        <strong id="rm-life-title">跨页合同审查 · 创建托管会话</strong>
+                        <span class="rm-chip rm-chip--violet mono" id="rm-life-badge">POST /open/v1/sessions</span>
+                      </div>
+                      <p class="rm-inspector-desc" id="rm-life-desc">
+                        平台托管执行环境与检查点，隔离应用与员工上下文，返回稳定 session_id / run_id。
+                      </p>
+                      <pre class="rm-telemetry-code" id="rm-life-code"><code>event: run.started
+data: { "session_id": "ses_94a1", "run_id": "run_81f0", "env": "sandbox.isolated" }
+event: progress
+data: { "step": "clause_scan", "matched_risks": 4, "missing_docs": ["annex_b.pdf"] }</code></pre>
+                    </div>
+
+                    <div class="rm-sdk-bar">
+                      <span class="rm-sdk-label mono" data-i18n="rm.p1.sdkLabel">DEVELOPER INTERFACES</span>
+                      <div class="rm-sdk-pills">
+                        <span class="mono">REST API</span>
+                        <span class="mono">SSE Stream</span>
+                        <span class="mono">Webhooks</span>
+                        <span class="mono">Web SDK</span>
+                        <span class="mono">Java / Python</span>
+                        <span class="mono">Governed MCP</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right: 4 Managed Runtime Objects -->
+                  <div class="rm-detail-col">
+                    <div class="rm-detail-head">
+                      <span class="rm-chip rm-chip--cyan mono" data-i18n="rm.p1.k">MANAGED AGENTS</span>
+                      <h3 data-i18n="rm.p1.h">托管环境与状态，按需开放运行控制。</h3>
+                      <p data-i18n="rm.p1.p">
+                        面向跨页长任务、人工补充与断线恢复场景，按需开放四大标准化托管对象。
+                      </p>
+                    </div>
+
+                    <div class="rm-objects-grid">
+                      <article class="rm-obj-card">
+                        <div class="rm-obj-head">
+                          <strong data-i18n="rm.o1.t">Agent · 版本与服务</strong>
+                          <span class="mono">IMMUTABLE</span>
+                        </div>
+                        <p data-i18n="rm.o1.d">API 编排版本，严守获准 Schema 与资源边界。</p>
+                      </article>
+
+                      <article class="rm-obj-card">
+                        <div class="rm-obj-head">
+                          <strong data-i18n="rm.o2.t">会话 Session</strong>
+                          <span class="mono">ISOLATED</span>
+                        </div>
+                        <p data-i18n="rm.o2.d">隔离应用与员工上下文，按需掌控可见历史。</p>
+                      </article>
+
+                      <article class="rm-obj-card">
+                        <div class="rm-obj-head">
+                          <strong data-i18n="rm.o3.t">运行 Run &amp; 事件</strong>
+                          <span class="mono">RESUMABLE</span>
+                        </div>
+                        <p data-i18n="rm.o3.d">订阅续接事件流，支持取消、人工介入与恢复。</p>
+                      </article>
+
+                      <article class="rm-obj-card">
+                        <div class="rm-obj-head">
+                          <strong data-i18n="rm.o4.t">成果与沙箱环境</strong>
+                          <span class="mono">SANDBOXED</span>
+                        </div>
+                        <p data-i18n="rm.o4.d">按权限交付报告文件，选用获准隔离沙箱。</p>
+                      </article>
+                    </div>
+
+                    <div class="rm-benchmark-box">
+                      <span class="rm-benchmark-label mono" data-i18n="rm.p1.pledgeLabel">LONG-TERM COMPATIBILITY · 平滑兼容</span>
+                      <p data-i18n="rm.p1.pledgeText">
+                        既有 Invoke、Chat 与 Embed 接口长期保留，简单场景零升级负担。
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <p class="cta-deploy-note" data-i18n="cta.note">
-              部署模式：企业私有化部署 · 支持多用户权限隔离与源系统既定审批边界。
-            </p>
+
+            <!-- ============================================================
+                 TRACK 03: aiwp-harness 自主内核与可合可拆网关
+                 ============================================================ -->
+            <div role="tabpanel" id="rm-panel-2" aria-labelledby="rm-tab-2" data-rm-panel="2" hidden="until-found">
+              <div class="rm-panel-inner">
+                <div class="rm-grid">
+                  <!-- Left: Splittable Architecture Topology Blueprint -->
+                  <div class="rm-blueprint-card">
+                    <div class="rm-card-bar">
+                      <div class="rm-card-bar-left">
+                        <span class="rm-led rm-led--emerald" aria-hidden="true"></span>
+                        <span class="mono" data-i18n="rm.p2.bar">SPLITTABLE TOPOLOGY</span>
+                      </div>
+                      <div class="rm-topo-toggle" role="group" aria-label="部署拓扑切换">
+                        <button type="button" class="rm-topo-btn is-active" data-rm-topo="merged" aria-pressed="true" data-i18n="rm.topo.merged">单机一体交付</button>
+                        <button type="button" class="rm-topo-btn" data-rm-topo="split" aria-pressed="false" data-i18n="rm.topo.split">独立弹性拆分</button>
+                      </div>
+                    </div>
+
+                    <div class="rm-topo-canvas" id="rm-topo-canvas" data-topo-mode="merged">
+                      <!-- Layer 1: Dual Entry -->
+                      <div class="rm-topo-layer">
+                        <div class="rm-topo-layer-label mono" data-i18n="rm.topo.l1">L1 · 双入口层（可合可拆）</div>
+                        <div class="rm-topo-dual">
+                          <div class="rm-topo-node rm-topo-node--entry">
+                            <span class="mono">app / workbench</span>
+                            <strong data-i18n="rm.topo.wb.t">员工交互工作台</strong>
+                            <span data-i18n="rm.topo.wb.d">浏览器会话 · 管理台 · /org</span>
+                          </div>
+                          <div class="rm-topo-bridge" aria-hidden="true">
+                            <span class="mono" id="rm-topo-bridge-label">Nginx 统一路由</span>
+                          </div>
+                          <div class="rm-topo-node rm-topo-node--open">
+                            <span class="mono">open_gateway</span>
+                            <strong data-i18n="rm.topo.og.t">独立开放网关</strong>
+                            <span data-i18n="rm.topo.og.d">AppClient · Embed · Invoke / Chat</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="rm-topo-arrow" aria-hidden="true"><span></span></div>
+
+                      <!-- Layer 2: Shared Platform Core -->
+                      <div class="rm-topo-layer">
+                        <div class="rm-topo-layer-label mono" data-i18n="rm.topo.l2">L2 · 共享控制面（资产零分裂）</div>
+                        <div class="rm-topo-node rm-topo-node--core">
+                          <div class="rm-topo-core-top">
+                            <div>
+                              <span class="mono">packages/aiwp-core</span>
+                              <strong data-i18n="rm.topo.core.t">统一控制面 · 共享 PostgreSQL 资产库</strong>
+                            </div>
+                            <span class="rm-chip rm-chip--emerald mono" data-i18n="rm.topo.core.tag">维护一次 · 实时发布</span>
+                          </div>
+                          <div class="rm-topo-chips">
+                            <span data-i18n="rm.topo.c1">统一鉴权</span>
+                            <span data-i18n="rm.topo.c2">模型中心</span>
+                            <span data-i18n="rm.topo.c3">语义与数据</span>
+                            <span data-i18n="rm.topo.c4">原生知识库</span>
+                            <span data-i18n="rm.topo.c5">连接器与审计</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="rm-topo-arrow" aria-hidden="true"><span></span></div>
+
+                      <!-- Layer 3: Autonomous Kernel -->
+                      <div class="rm-topo-layer">
+                        <div class="rm-topo-layer-label mono" data-i18n="rm.topo.l3">L3 · 独立自主内核（零反向耦合）</div>
+                        <div class="rm-topo-node rm-topo-node--kernel">
+                          <div class="rm-topo-core-top">
+                            <div>
+                              <span class="mono">packages/aiwp-harness</span>
+                              <strong data-i18n="rm.topo.kern.t">aiwp-harness 自主执行内核</strong>
+                            </div>
+                            <span class="rm-chip rm-chip--violet mono" data-i18n="rm.topo.kern.tag">独立解耦 · 平滑升级</span>
+                          </div>
+                          <p data-i18n="rm.topo.kern.d">
+                            专注 Agent 装配、执行循环、沙箱与中断恢复；与对外接口解耦，内核演进零侵入业务系统。
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rm-topo-caption" id="rm-topo-caption" aria-live="polite">
+                      <strong>单机一体交付：</strong>工作台与 <code class="rm-code">open_gateway</code> 经 Nginx 合并部署，零额外运维门槛。
+                    </div>
+                  </div>
+
+                  <!-- Right: 5 Enterprise Kernel Contracts -->
+                  <div class="rm-detail-col">
+                    <div class="rm-detail-head">
+                      <span class="rm-chip rm-chip--emerald mono" data-i18n="rm.p2.k">AUTONOMOUS KERNEL</span>
+                      <h3 data-i18n="rm.p2.h">自主内核，无损承接 5 项企业契约。</h3>
+                      <p data-i18n="rm.p2.p">
+                        开放网关新链路率先验证，评测达标后平滑反哺全平台。
+                      </p>
+                    </div>
+
+                    <ol class="rm-contracts-list">
+                      <li class="rm-contract-item">
+                        <span class="rm-contract-idx mono">C1</span>
+                        <div>
+                          <strong data-i18n="rm.c1.t">模型工厂与限流冷却</strong>
+                          <span data-i18n="rm.c1.d">对接企业模型中心、凭据隔离与 429 冷却调度。</span>
+                        </div>
+                      </li>
+                      <li class="rm-contract-item">
+                        <span class="rm-contract-idx mono">C2</span>
+                        <div>
+                          <strong data-i18n="rm.c2.t">工具动态加载与实时鉴权</strong>
+                          <span data-i18n="rm.c2.d">按需发现工具，执行前实时复核服务端权限与配额。</span>
+                        </div>
+                      </li>
+                      <li class="rm-contract-item">
+                        <span class="rm-contract-idx mono">C3</span>
+                        <div>
+                          <strong data-i18n="rm.c3.t">瞬态证据注入与落盘剥离</strong>
+                          <span data-i18n="rm.c3.d">仅物理请求注入知识证据，落盘剥离防跨权泄露。</span>
+                        </div>
+                      </li>
+                      <li class="rm-contract-item">
+                        <span class="rm-contract-idx mono">C4</span>
+                        <div>
+                          <strong data-i18n="rm.c4.t">统一中断恢复与事件流</strong>
+                          <span data-i18n="rm.c4.d">一套协议贯通写确认、侧边栏确认卡与长任务恢复。</span>
+                        </div>
+                      </li>
+                      <li class="rm-contract-item">
+                        <span class="rm-contract-idx mono">C5</span>
+                        <div>
+                          <strong data-i18n="rm.c5.t">可插拔沙箱与存储后端</strong>
+                          <span data-i18n="rm.c5.d">分层适配隔离容器池与企业级持久化存储。</span>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Horizon Strip: 4 Shared Enterprise Capabilities -->
+        <div class="rm-shared-block">
+          <div class="rm-shared-head">
+            <span class="mono rm-shared-kicker" data-i18n="rm.sh.k">SHARED ENGINES</span>
+            <h3 data-i18n="rm.sh.t">四大共享底座，持续演进</h3>
+          </div>
+
+          <div class="rm-shared-grid">
+            <article class="rm-shared-card">
+              <div class="rm-shared-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-book"/></svg>
+              </div>
+              <div class="rm-shared-meta mono">PostgreSQL + pgvector</div>
+              <h4 data-i18n="rm.sh1.t">原生知识检索内核</h4>
+              <p data-i18n="rm.sh1.d">原生解析、混合检索与重排溯源，开放独立检索 API。</p>
+            </article>
+
+            <article class="rm-shared-card">
+              <div class="rm-shared-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-db"/></svg>
+              </div>
+              <div class="rm-shared-meta mono">Semantic BI API</div>
+              <h4 data-i18n="rm.sh2.t">语义问数直驱驾驶舱</h4>
+              <p data-i18n="rm.sh2.d">向经营看板输出可渲染指标、图表数据与口径出处。</p>
+            </article>
+
+            <article class="rm-shared-card">
+              <div class="rm-shared-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-shield"/></svg>
+              </div>
+              <div class="rm-shared-meta mono">M2M &amp; On-Behalf-Of</div>
+              <h4 data-i18n="rm.sh3.t">双态身份与交集鉴权</h4>
+              <p data-i18n="rm.sh3.d">取应用与员工实时权限交集，坚守草稿回填与写确认。</p>
+            </article>
+
+            <article class="rm-shared-card">
+              <div class="rm-shared-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#i-zap"/></svg>
+              </div>
+              <div class="rm-shared-meta mono">Automation &amp; Eval</div>
+              <h4 data-i18n="rm.sh4.t">主动触达与评测飞轮</h4>
+              <p data-i18n="rm.sh4.d">多渠道阈值主动推送，按版本度量准确率与任务成本。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Crisp Horizon Closing Strip -->
+        <div class="rm-horizon-cta">
+          <div class="rm-horizon-cta-copy">
+            <strong data-i18n="rm.foot.t">演进边界清晰，私有化投入长期复利。</strong>
+            <span data-i18n="rm.foot.d">按业务试点稳健落地，保护现有集成零返工。</span>
+          </div>
+          <div class="rm-horizon-cta-actions">
+            <a class="btn btn--white" href="http://124.223.65.238" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="rm.foot.btn1">立即访问</span>
+              <svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost-dark" href="/docs/" data-i18n="rm.foot.btn2">查看文档</a>
           </div>
         </div>
       </div>
@@ -2662,6 +3197,7 @@
               <li><a href="#ecosystem" data-i18n="ftr.l6">模型连接与能力扩展</a></li>
               <li><a href="#architecture" data-i18n="ftr.l7">平台技术架构</a></li>
               <li><a href="#scenarios" data-i18n="ftr.l8">业务落地场景</a></li>
+              <li><a href="#roadmap" data-i18n="ftr.roadmap">平台未来规划</a></li>
               <li><a href="/docs/" data-i18n="hdr.docs">使用文档</a></li>
               <li><a href="#home" data-i18n="ftr.l9">返回顶部 ↑</a></li>
             </ul>
