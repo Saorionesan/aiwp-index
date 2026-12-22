@@ -588,6 +588,7 @@
     'scen.s5.del': '<strong>Deliverables:</strong> Root-cause evidence trail, cited SLA runbook, and an on-call confirmed ticket escalation.',
     'scen.s5.chain': '1. Read ticket context and linked change records → 2. Knowledge Center retrieves runbook &amp; SLA credit policy → 3. Freeze single escalation proposal → 4. On-call confirms idempotent write-back &amp; receipt check.',
 
+    'rm.eyebrow': 'FUTURE ROADMAP',
     'rm.title': 'From Business Platform to an Open Agent Runtime.',
     'rm.lead': 'Adopt published Agents in existing apps with zero rewrites, add programmable run control on demand, and evolve an autonomous <code class="rm-code">aiwp-harness</code> kernel.',
     'rm.m1': 'Publish Once, Reuse Everywhere',

@@ -4287,13 +4287,13 @@ a, button, summary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 15px;
   border-radius: var(--radius-pill);
   background: rgba(104, 95, 255, 0.16);
   border: 1px solid rgba(165, 160, 255, 0.34);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #d6d3ff;
 }
 
@@ -4825,7 +4825,8 @@ a, button, summary {
 
 .rm-feature-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
   padding: 13px 14px;
   border-radius: 14px;
@@ -4837,10 +4838,13 @@ a, button, summary {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 11.5px;
   font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: #7dd3fc;
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.28);
@@ -5177,35 +5181,39 @@ a, button, summary {
 
 .rm-contract-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: 11px;
-  padding: 11px 13px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(195, 192, 255, 0.14);
 }
 
 .rm-contract-idx {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
   font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: #6ee7b7;
   background: rgba(52, 211, 153, 0.12);
   border: 1px solid rgba(52, 211, 153, 0.3);
 }
 
-.rm-contract-item strong {
+.rm-contract-item > div > strong {
   display: block;
   font-size: 13.5px;
   font-weight: 630;
   color: #ffffff;
 }
 
-.rm-contract-item span {
+.rm-contract-item > div > span {
   display: block;
   margin-top: 2px;
   font-size: 12.3px;
